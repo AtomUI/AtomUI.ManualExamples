@@ -8,7 +8,7 @@
       "description": "The five basic AtomUI button types.",
       "category": "Button",
       "project": "entries/controls/button/basic/AtomUI.ManualExamples.Controls.Button.Basic.csproj",
-      "previewHeight": 420,
+      "preview": { "minWidth": 1280, "minHeight": 420 },
       "source": {
         "primary": "entries/controls/button/basic/MainView.axaml",
         "files": [
