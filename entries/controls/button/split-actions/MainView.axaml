@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Button.SplitActions.MainView">
+    <VisualLayerManager x:Name="PreviewLayers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock FontSize="20" FontWeight="SemiBold" Text="Order actions" />
+                <StackPanel Orientation="Horizontal" Spacing="18">
+                    <atom:DropdownButton Content="More actions" TriggerType="Click">
+                        <atom:DropdownButton.DropdownFlyout>
+                            <atom:MenuFlyout>
+                                <atom:MenuItem Header="Preview order" Tag="Preview order" Click="RunMenuAction" />
+                            </atom:MenuFlyout>
+                        </atom:DropdownButton.DropdownFlyout>
+                    </atom:DropdownButton>
+                    <atom:SplitButton x:Name="Split" Content="Save draft" TriggerType="Click"
+                                      Focusable="True" AutomationProperties.Name="Save draft and options">
+                        <atom:SplitButton.Flyout>
+                            <atom:MenuFlyout>
+                                <atom:MenuItem Header="Save a copy" Tag="Save a copy" Click="RunMenuAction" />
+                            </atom:MenuFlyout>
+                        </atom:SplitButton.Flyout>
+                    </atom:SplitButton>
+                </StackPanel>
+                <TextBlock x:Name="Result" Text="Actions run: 0" Margin="0,46,0,0" />
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

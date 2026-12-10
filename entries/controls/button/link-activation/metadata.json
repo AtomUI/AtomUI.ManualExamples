@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "HyperLinkButton_Activate",
+  "title": "Link activation",
+  "description": "Open an in-preview section and inspect the focused link and its target.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.Button.LinkActivation.MainView",
+  "preview": {
+    "width": 640,
+    "height": 275,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

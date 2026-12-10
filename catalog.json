@@ -124,6 +124,96 @@
           "entries/controls/layout/nested-scrolling/MainView.axaml.cs"
         ]
       }
+    },
+    {
+      "key": "Button_SaveCommand",
+      "title": "Save command",
+      "description": "Execute the same save command, switch design language, and compare a scoped content style.",
+      "category": "Button",
+      "project": "entries/controls/button/save-command/AtomUI.ManualExamples.Controls.Button.SaveCommand.csproj",
+      "preview": {
+        "minWidth": 760,
+        "minHeight": 400
+      },
+      "source": {
+        "primary": "entries/controls/button/save-command/MainView.axaml",
+        "files": [
+          "entries/controls/button/save-command/MainView.axaml",
+          "entries/controls/button/save-command/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "IconButton_Toggle",
+      "title": "Icon buttons",
+      "description": "Activate a standalone icon and toggle a pinned state using the keyboard or pointer.",
+      "category": "Button",
+      "project": "entries/controls/button/icon-toggle/AtomUI.ManualExamples.Controls.Button.IconToggle.csproj",
+      "preview": {
+        "minWidth": 650,
+        "minHeight": 280
+      },
+      "source": {
+        "primary": "entries/controls/button/icon-toggle/MainView.axaml",
+        "files": [
+          "entries/controls/button/icon-toggle/MainView.axaml",
+          "entries/controls/button/icon-toggle/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "HyperLinkButton_Activate",
+      "title": "Link activation",
+      "description": "Open an in-preview section and inspect the focused link and its target.",
+      "category": "Button",
+      "project": "entries/controls/button/link-activation/AtomUI.ManualExamples.Controls.Button.LinkActivation.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 275
+      },
+      "source": {
+        "primary": "entries/controls/button/link-activation/MainView.axaml",
+        "files": [
+          "entries/controls/button/link-activation/MainView.axaml",
+          "entries/controls/button/link-activation/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "SplitButton_Actions",
+      "title": "Button action menus",
+      "description": "Use a dropdown menu, the primary split-button command, and a secondary menu action.",
+      "category": "Button",
+      "project": "entries/controls/button/split-actions/AtomUI.ManualExamples.Controls.Button.SplitActions.csproj",
+      "preview": {
+        "minWidth": 660,
+        "minHeight": 320
+      },
+      "source": {
+        "primary": "entries/controls/button/split-actions/MainView.axaml",
+        "files": [
+          "entries/controls/button/split-actions/MainView.axaml",
+          "entries/controls/button/split-actions/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "FloatButton_Scroll",
+      "title": "Floating actions",
+      "description": "Use an anchored floating action, an expandable group, and a back-to-top button.",
+      "category": "Button",
+      "project": "entries/controls/button/float-scroll/AtomUI.ManualExamples.Controls.Button.FloatScroll.csproj",
+      "preview": {
+        "minWidth": 680,
+        "minHeight": 420
+      },
+      "source": {
+        "primary": "entries/controls/button/float-scroll/MainView.axaml",
+        "files": [
+          "entries/controls/button/float-scroll/MainView.axaml",
+          "entries/controls/button/float-scroll/MainView.axaml.cs"
+        ]
+      }
     }
   ]
 }

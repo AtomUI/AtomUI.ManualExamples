@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:icons="https://atomui.net/icons/antdesign"
+             x:Class="AtomUI.ManualExamples.Controls.Button.FloatScroll.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <Grid RowDefinitions="Auto,*" RowSpacing="12">
+            <StackPanel Spacing="7">
+                <TextBlock FontSize="20" FontWeight="SemiBold" Text="Floating order tools" />
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <TextBlock x:Name="LastAction" Text="No action selected" />
+                    <TextBlock x:Name="ScrollStatus" Text="Scroll offset: 0 DIP" />
+                </StackPanel>
+            </StackPanel>
+            <atom:ScrollViewer x:Name="Orders" Grid.Row="1" VerticalScrollBarVisibility="Visible"
+                               IsLiteMode="False">
+                <Panel>
+                    <StackPanel x:Name="Rows" Spacing="6" Margin="0,0,10,0" />
+                    <atom:FloatButtonHost x:Name="Help" Placement="BottomRight"
+                                          FloatOffsetX="20" FloatOffsetY="128"
+                                          Icon="{icons:AntDesignIconProvider QuestionCircleOutlined}"
+                                          Tooltip="Order help" />
+                    <atom:FloatButtonGroupHost x:Name="Actions" Placement="BottomRight" Trigger="Click"
+                                               MenuPlacement="Left" FloatOffsetX="20" FloatOffsetY="72"
+                                               Icon="{icons:AntDesignIconProvider AppstoreOutlined}">
+                        <atom:FloatButton x:Name="Search" Icon="{icons:AntDesignIconProvider SearchOutlined}"
+                                          Tooltip="Find an order" />
+                        <atom:FloatButton x:Name="Copy" Icon="{icons:AntDesignIconProvider CopyOutlined}"
+                                          Tooltip="Copy order number" />
+                    </atom:FloatButtonGroupHost>
+                    <atom:BackTopFloatButtonHost Placement="BottomRight" VisibilityHeight="120"
+                                                 FloatOffsetX="20" FloatOffsetY="16" IsShowProgress="True" />
+                </Panel>
+            </atom:ScrollViewer>
+        </Grid>
+    </Border>
+</UserControl>

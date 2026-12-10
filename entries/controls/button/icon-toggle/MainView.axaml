@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:icons="https://atomui.net/icons/antdesign"
+             xmlns:local="using:AtomUI.ManualExamples.Controls.Button.IconToggle"
+             x:Class="AtomUI.ManualExamples.Controls.Button.IconToggle.MainView"
+             x:DataType="local:IconState">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="14">
+            <TextBlock FontSize="20" FontWeight="SemiBold" Text="Refresh an order or pin it" />
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <atom:IconButton Width="42" Height="36" IconWidth="20" IconHeight="20"
+                                 Icon="{icons:AntDesignIconProvider ReloadOutlined}"
+                                 AutomationProperties.Name="Refresh orders" ToolTip.Tip="Refresh orders"
+                                 IsEnabled="{Binding RefreshEnabled}" Click="Refresh" />
+                <TextBlock Text="{Binding RefreshCount, StringFormat='Refreshes: {0}'}" VerticalAlignment="Center" />
+                <atom:Button Content="Toggle refresh availability" Click="ToggleAvailability" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <atom:ToggleIconButton Width="42" Height="36" IconWidth="20" IconHeight="20"
+                                       UnCheckedIcon="{icons:AntDesignIconProvider StarOutlined}"
+                                       CheckedIcon="{icons:AntDesignIconProvider StarFilled}"
+                                       AutomationProperties.Name="Pin order" ToolTip.Tip="Pin order"
+                                       IsChecked="{Binding IsPinned, Mode=TwoWay}" />
+                <atom:CheckBox Content="Pinned" IsChecked="{Binding IsPinned, Mode=TwoWay}"
+                               VerticalAlignment="Center" />
+                <TextBlock Text="{Binding PinLabel}" VerticalAlignment="Center" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

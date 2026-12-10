@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Button.LinkActivation.MainView">
+    <UserControl.Styles>
+        <Style Selector="Border.link-focus">
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="Border.link-focus:focus-within">
+            <Setter Property="BorderBrush" Value="{atom:SharedTokenResource ColorPrimary}" />
+        </Style>
+    </UserControl.Styles>
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="12">
+            <TextBlock FontSize="20" FontWeight="SemiBold" Text="Open related information" />
+            <Border Classes="link-focus" BorderThickness="1"
+                    CornerRadius="4" HorizontalAlignment="Left">
+                <atom:HyperLinkButton x:Name="GuideLink" Content="Show delivery guide" Click="ShowGuide" />
+            </Border>
+            <TextBlock Text="Target: delivery guide panel" />
+            <Border x:Name="InfoPanel" IsVisible="False" Padding="12" CornerRadius="6"
+                    Background="{atom:SharedTokenResource ColorFillSecondary}">
+                <StackPanel Spacing="6">
+                    <TextBlock FontWeight="SemiBold" Text="Delivery guide" />
+                    <TextBlock Text="Check the shipping label before dispatch." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Border>
+</UserControl>

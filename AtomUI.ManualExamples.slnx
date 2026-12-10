@@ -1,6 +1,11 @@
 <Solution>
   <Folder Name="/entries/controls/button/">
     <Project Path="entries/controls/button/basic/AtomUI.ManualExamples.Controls.Button.Basic.csproj" />
+    <Project Path="entries/controls/button/save-command/AtomUI.ManualExamples.Controls.Button.SaveCommand.csproj" />
+    <Project Path="entries/controls/button/icon-toggle/AtomUI.ManualExamples.Controls.Button.IconToggle.csproj" />
+    <Project Path="entries/controls/button/link-activation/AtomUI.ManualExamples.Controls.Button.LinkActivation.csproj" />
+    <Project Path="entries/controls/button/split-actions/AtomUI.ManualExamples.Controls.Button.SplitActions.csproj" />
+    <Project Path="entries/controls/button/float-scroll/AtomUI.ManualExamples.Controls.Button.FloatScroll.csproj" />
   </Folder>
   <Folder Name="/entries/controls/layout/">
     <Project Path="entries/controls/layout/responsive/AtomUI.ManualExamples.Controls.Layout.Responsive.csproj" />

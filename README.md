@@ -29,6 +29,11 @@ Official, independently buildable Avalonia Browser entries used by the AtomUI ma
 | `Masonry_Resize` | [`controls/layout/masonry`](entries/controls/layout/masonry/) | `6.3.3` |
 | `Splitter_Resize` | [`controls/layout/splitter`](entries/controls/layout/splitter/) | `6.3.3` |
 | `ScrollViewer_NestedScroll` | [`controls/layout/nested-scrolling`](entries/controls/layout/nested-scrolling/) | `6.3.3` |
+| `Button_SaveCommand` | [`controls/button/save-command`](entries/controls/button/save-command/) | `6.3.3` |
+| `IconButton_Toggle` | [`controls/button/icon-toggle`](entries/controls/button/icon-toggle/) | `6.3.3` |
+| `HyperLinkButton_Activate` | [`controls/button/link-activation`](entries/controls/button/link-activation/) | `6.3.3` |
+| `SplitButton_Actions` | [`controls/button/split-actions`](entries/controls/button/split-actions/) | `6.3.3` |
+| `FloatButton_Scroll` | [`controls/button/float-scroll`](entries/controls/button/float-scroll/) | `6.3.3` |
 
 ## Build one entry
 

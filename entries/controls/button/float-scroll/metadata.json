@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "FloatButton_Scroll",
+  "title": "Floating actions",
+  "description": "Use an anchored floating action, an expandable group, and a back-to-top button.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.Button.FloatScroll.MainView",
+  "preview": {
+    "width": 680,
+    "height": 420,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

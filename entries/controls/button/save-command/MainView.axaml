@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:common="using:AtomUI.Controls.Commons"
+             xmlns:local="using:AtomUI.ManualExamples.Controls.Button.SaveCommand"
+             x:Class="AtomUI.ManualExamples.Controls.Button.SaveCommand.MainView"
+             x:DataType="local:SaveState">
+    <UserControl.Styles>
+        <Style Selector="atom|Button.emphasized-label">
+            <atom:ButtonContentStyle x:SetterTargetType="ContentPresenter">
+                <Setter Property="Foreground" Value="#7544C6" />
+                <Setter Property="FontWeight" Value="Bold" />
+            </atom:ButtonContentStyle>
+        </Style>
+    </UserControl.Styles>
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="16">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <atom:Button Content="Ant Design" Click="SelectAntDesign" />
+                <atom:Button Content="Shadcn" Click="SelectShadcn" />
+                <TextBlock x:Name="Language" Text="Light / Ant Design" VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Spacing="8">
+                <TextBlock Text="Button variants" FontWeight="SemiBold" />
+                <atom:Space ItemSpacing="8" LineSpacing="8">
+                    <atom:Button ButtonType="Primary" Content="Primary" />
+                    <atom:Button ButtonType="Default" Content="Default" />
+                    <atom:Button ButtonType="Dashed" Content="Dashed" />
+                    <atom:Button ButtonType="Text" Content="Text" />
+                    <atom:Button ButtonType="Link" Content="Link" />
+                    <atom:Button ButtonType="Primary" IsDanger="True" Content="Danger" />
+                    <common:SimpleButton Content="SimpleButton" Command="{Binding Save}">
+                        <common:SimpleButton.Template>
+                            <ControlTemplate>
+                                <Border BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                                        BorderThickness="1" CornerRadius="4" Padding="10,4">
+                                    <ContentPresenter Content="{TemplateBinding Content}" />
+                                </Border>
+                            </ControlTemplate>
+                        </common:SimpleButton.Template>
+                    </common:SimpleButton>
+                </atom:Space>
+            </StackPanel>
+            <StackPanel Spacing="8">
+                <TextBlock Text="One save command" FontWeight="SemiBold" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <atom:Button x:Name="SaveButton" ButtonType="Primary" Content="Save draft"
+                                 Command="{Binding Save}" IsLoading="{Binding IsBusy}" />
+                    <atom:Button Content="Toggle loading" Click="ToggleLoading" />
+                    <atom:Button Content="Reset" Click="Reset" />
+                    <TextBlock Text="{Binding Count, StringFormat='Saved: {0}'}" VerticalAlignment="Center" />
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Spacing="8">
+                <TextBlock Text="Semantic content style" FontWeight="SemiBold" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <atom:Button x:Name="StyleTarget" Width="144" Content="Review order" />
+                    <atom:Button Width="144" Content="Review order" />
+                    <atom:Button Content="Toggle label style" Click="ToggleLabelStyle" />
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>
