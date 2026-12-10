@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Mentions_Trigger",
+  "title": "Mention a reviewer",
+  "description": "Open candidates with @ and commit an option inside the current note.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.Input.Mentions.MainView",
+  "preview": {
+    "width": 680,
+    "height": 360,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

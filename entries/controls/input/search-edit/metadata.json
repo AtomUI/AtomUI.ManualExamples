@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "SearchEdit_Requests",
+  "title": "Order search requests",
+  "description": "Compare Enter and search-button requests, then clear the results.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.Input.SearchEdit.MainView",
+  "preview": {
+    "width": 660,
+    "height": 300,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

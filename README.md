@@ -40,6 +40,12 @@ Official, independently buildable Avalonia Browser entries used by the AtomUI ma
 | `Steps_Status` | [`controls/navigation/steps-status`](entries/controls/navigation/steps-status/) | `6.3.4` |
 | `Tabs_Selection` | [`controls/navigation/tabs-selection`](entries/controls/navigation/tabs-selection/) | `6.3.4` |
 | `Pagination_PageAndSize` | [`controls/navigation/pagination-page-size`](entries/controls/navigation/pagination-page-size/) | `6.3.4` |
+| `TextEdit_Input` | [`controls/input/text-edit`](entries/controls/input/text-edit/) | `6.3.4` |
+| `SearchEdit_Requests` | [`controls/input/search-edit`](entries/controls/input/search-edit/) | `6.3.4` |
+| `AutoComplete_Commit` | [`controls/input/auto-complete`](entries/controls/input/auto-complete/) | `6.3.4` |
+| `Mentions_Trigger` | [`controls/input/mentions`](entries/controls/input/mentions/) | `6.3.4` |
+| `NumericInput_Step` | [`controls/input/numeric-input`](entries/controls/input/numeric-input/) | `6.3.4` |
+| `SliderAndRate_Value` | [`controls/input/slider-and-rate`](entries/controls/input/slider-and-rate/) | `6.3.4` |
 
 ## Build one entry
 

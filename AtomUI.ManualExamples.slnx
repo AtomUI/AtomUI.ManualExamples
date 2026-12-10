@@ -23,4 +23,12 @@
     <Project Path="entries/controls/navigation/tabs-selection/AtomUI.ManualExamples.Controls.Navigation.TabsSelection.csproj" />
     <Project Path="entries/controls/navigation/pagination-page-size/AtomUI.ManualExamples.Controls.Navigation.PaginationPageSize.csproj" />
   </Folder>
+  <Folder Name="/entries/controls/input/">
+    <Project Path="entries/controls/input/text-edit/AtomUI.ManualExamples.Controls.Input.TextEdit.csproj" />
+    <Project Path="entries/controls/input/search-edit/AtomUI.ManualExamples.Controls.Input.SearchEdit.csproj" />
+    <Project Path="entries/controls/input/auto-complete/AtomUI.ManualExamples.Controls.Input.AutoComplete.csproj" />
+    <Project Path="entries/controls/input/mentions/AtomUI.ManualExamples.Controls.Input.Mentions.csproj" />
+    <Project Path="entries/controls/input/numeric-input/AtomUI.ManualExamples.Controls.Input.NumericInput.csproj" />
+    <Project Path="entries/controls/input/slider-and-rate/AtomUI.ManualExamples.Controls.Input.SliderAndRate.csproj" />
+  </Folder>
 </Solution>

@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Input.TextEdit.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="14">
+            <TextBlock FontSize="20" FontWeight="SemiBold" Text="Order text fields" />
+            <StackPanel Grid.Row="1" Spacing="6">
+                <TextBlock FontWeight="SemiBold" Text="LineEdit / prefix outside the input" />
+                <atom:LineEdit x:Name="Order" Width="330" HorizontalAlignment="Left" LeftAddOn="ORD-"
+                               PlaceholderText="Order number" Text="1001" IsAllowClear="True" />
+                <TextBlock x:Name="OrderValue" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Spacing="6">
+                <TextBlock FontWeight="SemiBold" Text="TextBox / reference held in the record" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <atom:TextBox x:Name="Reference" Width="230" Text="Warehouse A" IsReadOnly="True" />
+                    <atom:Button x:Name="Mode" Content="Enable editing" Click="ToggleReferenceEditing" />
+                    <atom:Button Content="Apply" Click="ApplyReference" />
+                </StackPanel>
+                <TextBlock x:Name="Saved" Text="Applied: Warehouse A" />
+            </StackPanel>
+            <StackPanel Grid.Row="3" Spacing="6">
+                <TextBlock FontWeight="SemiBold" Text="TextArea / two rows, 60-character limit" />
+                <atom:TextArea Width="385" HorizontalAlignment="Left" Lines="2"
+                               Text="Check the carton.&#10;Confirm its label." MaxLength="60" IsShowCount="True" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

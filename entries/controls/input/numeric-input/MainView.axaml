@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Input.NumericInput.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="14">
+            <TextBlock FontSize="20" FontWeight="SemiBold" Text="Carton quantities" />
+            <StackPanel Spacing="6">
+                <TextBlock FontWeight="SemiBold" Text="NumericUpDown / 0-10, step 2" />
+                <atom:NumericUpDown x:Name="Quantity" Width="190" HorizontalAlignment="Left"
+                                    Minimum="0" Maximum="10" Increment="2" Value="8" />
+                <TextBlock x:Name="QuantityValue" />
+            </StackPanel>
+            <StackPanel Spacing="6">
+                <TextBlock FontWeight="SemiBold" Text="ButtonSpinner / application manages the value" />
+                <atom:ButtonSpinner x:Name="Spinner" Width="190" HorizontalAlignment="Left" Spin="OnSpin">
+                    <TextBlock x:Name="SpinnerValue" />
+                </atom:ButtonSpinner>
+                <TextBlock x:Name="SpinState" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

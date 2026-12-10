@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Input.Mentions.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock FontSize="20" FontWeight="SemiBold" Text="Mention a reviewer" />
+                <TextBlock Text="Place the caret between ‘with ’ and ‘ today’. Type @a." />
+                <atom:Mentions x:Name="Note" Width="420" HorizontalAlignment="Left" Lines="3"
+                               ShouldUseOverlayPopup="True" Value="Follow up with  today" />
+                <Border Background="{atom:SharedTokenResource ColorFillAlter}" Padding="12" CornerRadius="6"
+                        Margin="0,102,0,0">
+                    <TextBlock x:Name="Current" />
+                </Border>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

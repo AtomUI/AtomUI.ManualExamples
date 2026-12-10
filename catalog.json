@@ -322,6 +322,114 @@
           "entries/controls/navigation/pagination-page-size/MainView.axaml.cs"
         ]
       }
+    },
+    {
+      "key": "TextEdit_Input",
+      "title": "Order text fields",
+      "description": "Compare decorated single-line input, read-only text, and a length-limited note.",
+      "category": "Input",
+      "project": "entries/controls/input/text-edit/AtomUI.ManualExamples.Controls.Input.TextEdit.csproj",
+      "preview": {
+        "minWidth": 680,
+        "minHeight": 410
+      },
+      "source": {
+        "primary": "entries/controls/input/text-edit/MainView.axaml",
+        "files": [
+          "entries/controls/input/text-edit/MainView.axaml",
+          "entries/controls/input/text-edit/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "SearchEdit_Requests",
+      "title": "Order search requests",
+      "description": "Compare Enter and search-button requests, then clear the results.",
+      "category": "Input",
+      "project": "entries/controls/input/search-edit/AtomUI.ManualExamples.Controls.Input.SearchEdit.csproj",
+      "preview": {
+        "minWidth": 660,
+        "minHeight": 300
+      },
+      "source": {
+        "primary": "entries/controls/input/search-edit/MainView.axaml",
+        "files": [
+          "entries/controls/input/search-edit/MainView.axaml",
+          "entries/controls/input/search-edit/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "AutoComplete_Commit",
+      "title": "Out-of-order suggestions",
+      "description": "Deliver two suggestion requests in reverse order and confirm a candidate.",
+      "category": "Input",
+      "project": "entries/controls/input/auto-complete/AtomUI.ManualExamples.Controls.Input.AutoComplete.csproj",
+      "preview": {
+        "minWidth": 740,
+        "minHeight": 470
+      },
+      "source": {
+        "primary": "entries/controls/input/auto-complete/MainView.axaml",
+        "files": [
+          "entries/controls/input/auto-complete/MainView.axaml",
+          "entries/controls/input/auto-complete/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Mentions_Trigger",
+      "title": "Mention a reviewer",
+      "description": "Open candidates with @ and commit an option inside the current note.",
+      "category": "Input",
+      "project": "entries/controls/input/mentions/AtomUI.ManualExamples.Controls.Input.Mentions.csproj",
+      "preview": {
+        "minWidth": 680,
+        "minHeight": 360
+      },
+      "source": {
+        "primary": "entries/controls/input/mentions/MainView.axaml",
+        "files": [
+          "entries/controls/input/mentions/MainView.axaml",
+          "entries/controls/input/mentions/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "NumericInput_Step",
+      "title": "Quantity and step limits",
+      "description": "Edit a quantity and compare the numeric input with its separate spinner.",
+      "category": "Input",
+      "project": "entries/controls/input/numeric-input/AtomUI.ManualExamples.Controls.Input.NumericInput.csproj",
+      "preview": {
+        "minWidth": 680,
+        "minHeight": 350
+      },
+      "source": {
+        "primary": "entries/controls/input/numeric-input/MainView.axaml",
+        "files": [
+          "entries/controls/input/numeric-input/MainView.axaml",
+          "entries/controls/input/numeric-input/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "SliderAndRate_Value",
+      "title": "Slider and rating",
+      "description": "Read the current marked slider position, half-star rating, and read-only reference.",
+      "category": "Input",
+      "project": "entries/controls/input/slider-and-rate/AtomUI.ManualExamples.Controls.Input.SliderAndRate.csproj",
+      "preview": {
+        "minWidth": 680,
+        "minHeight": 365
+      },
+      "source": {
+        "primary": "entries/controls/input/slider-and-rate/MainView.axaml",
+        "files": [
+          "entries/controls/input/slider-and-rate/MainView.axaml",
+          "entries/controls/input/slider-and-rate/MainView.axaml.cs"
+        ]
+      }
     }
   ]
 }

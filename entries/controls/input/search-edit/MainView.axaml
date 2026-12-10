@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Input.SearchEdit.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="14">
+            <TextBlock FontSize="20" FontWeight="SemiBold" Text="Search orders" />
+            <atom:SearchEdit x:Name="Search" Width="400" HorizontalAlignment="Left"
+                             SearchButtonStyle="Primary" SearchButtonText="Search" IsAllowClear="True"
+                             PlaceholderText="Try tape or labels" SearchRequested="RunSearch" />
+            <TextBlock x:Name="Requests" Text="Requests: 0" />
+            <Border Background="{atom:SharedTokenResource ColorFillAlter}" CornerRadius="6" Padding="14">
+                <StackPanel Spacing="8">
+                    <TextBlock x:Name="Result" FontWeight="SemiBold" Text="No active results" />
+                    <TextBlock x:Name="Matches" Text="Type a keyword, then press Enter or click Search." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Border>
+</UserControl>

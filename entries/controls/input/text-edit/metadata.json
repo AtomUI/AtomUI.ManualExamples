@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "TextEdit_Input",
+  "title": "Order text fields",
+  "description": "Compare decorated single-line input, read-only text, and a length-limited note.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.Input.TextEdit.MainView",
+  "preview": {
+    "width": 680,
+    "height": 410,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

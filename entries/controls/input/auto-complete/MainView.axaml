@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Input.AutoComplete.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,*" ColumnSpacing="28" RowSpacing="20">
+                <TextBlock Grid.ColumnSpan="2" FontSize="20" FontWeight="SemiBold"
+                           Text="Order suggestions" />
+                <StackPanel Grid.Row="1" Spacing="10">
+                    <TextBlock FontWeight="SemiBold" Text="AutoComplete / response order" />
+                    <TextBlock Text="Type p, wait for the request, then type a." />
+                    <atom:AutoComplete x:Name="Queued" HorizontalAlignment="Stretch" IsCompletionEnabled="False"
+                                       ShouldUseOverlayPopup="True" PlaceholderText="Type p then a"
+                                       AsyncLoadDebounce="0:0:0" AsyncLoadTimeout="0:1:0" />
+                    <StackPanel Margin="0,106,0,0" Spacing="6">
+                        <TextBlock x:Name="Requested" Text="Requested: none" />
+                        <TextBlock x:Name="Returned" Text="Returned: none" />
+                        <TextBlock x:Name="Applied" Text="Applied: none" />
+                        <TextBlock x:Name="Committed" Text="Committed: none" FontWeight="SemiBold" />
+                        <atom:Button Content="Reset race" HorizontalAlignment="Left" Click="ResetRace" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1" Spacing="10">
+                    <TextBlock FontWeight="SemiBold" Text="AutoCompleteSearchEdit / search" />
+                    <atom:AutoCompleteSearchEdit x:Name="SearchInput" HorizontalAlignment="Stretch" IsCompletionEnabled="False"
+                                                 ShouldUseOverlayPopup="True" SearchButtonStyle="Primary"
+                                                 PlaceholderText="Try pa to find an order" SearchRequested="RunSearch" />
+                    <TextBlock x:Name="SearchSummary" Text="Search: none" />
+                    <TextBlock Margin="0,18,0,0" FontWeight="SemiBold" Text="AutoCompleteTextArea / full note" />
+                    <atom:AutoCompleteTextArea x:Name="NoteInput" HorizontalAlignment="Stretch" IsCompletionEnabled="False"
+                                               ShouldUseOverlayPopup="True" Lines="3"
+                                               PlaceholderText="Try pa to find a packing note" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </VisualLayerManager>
+</UserControl>
