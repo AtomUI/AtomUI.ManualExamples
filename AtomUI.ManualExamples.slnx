@@ -47,4 +47,11 @@
     <Project Path="entries/controls/date-and-time/time-picker/AtomUI.ManualExamples.Controls.DateAndTime.TimePicker.csproj" />
     <Project Path="entries/controls/date-and-time/calendar/AtomUI.ManualExamples.Controls.DateAndTime.Calendar.csproj" />
   </Folder>
+  <Folder Name="/entries/controls/color-selection/">
+    <Project Path="entries/controls/color-selection/color-picker/AtomUI.ManualExamples.Controls.ColorSelection.ColorPicker.csproj" />
+    <Project Path="entries/controls/color-selection/color-picker-view/AtomUI.ManualExamples.Controls.ColorSelection.ColorPickerView.csproj" />
+  </Folder>
+  <Folder Name="/entries/controls/upload/">
+    <Project Path="entries/controls/upload/queue/AtomUI.ManualExamples.Controls.Upload.Queue.csproj" />
+  </Folder>
 </Solution>

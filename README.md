@@ -58,6 +58,9 @@ Official, independently buildable Avalonia Browser entries used by the AtomUI ma
 | `DateViewer_Inline` | [`controls/date-and-time/date-viewer`](entries/controls/date-and-time/date-viewer/) | `6.3.4` |
 | `TimePicker_Intervals` | [`controls/date-and-time/time-picker`](entries/controls/date-and-time/time-picker/) | `6.3.4` |
 | `Calendar_Month` | [`controls/date-and-time/calendar`](entries/controls/date-and-time/calendar/) | `6.3.4` |
+| `ColorPicker_Gradient` | [`controls/color-selection/color-picker`](entries/controls/color-selection/color-picker/) | `6.3.4` |
+| `ColorPicker_Inline` | [`controls/color-selection/color-picker-view`](entries/controls/color-selection/color-picker-view/) | `6.3.4` |
+| `Upload_Queue` | [`controls/upload/queue`](entries/controls/upload/queue/) | `6.3.4` |
 
 ## Build one entry
 

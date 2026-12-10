@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.ColorSelection.ColorPicker.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock Text="Choose a solid color or gradient" FontSize="20" FontWeight="SemiBold" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="24">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="ColorPicker / solid" FontWeight="SemiBold" />
+                    <atom:ColorPicker x:Name="Solid" HorizontalAlignment="Left"
+                                          IsPaletteGroupEnabled="True" IsNeedConfirm="True" Format="Hex"
+                                          ShouldUseOverlayPopup="True" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="8">
+                        <TextBlock Text="GradientColorPicker / three stops" FontWeight="SemiBold" />
+                        <atom:GradientColorPicker x:Name="Gradient" HorizontalAlignment="Left" IsTextVisible="True"
+                                                  IsPaletteGroupEnabled="True" IsNeedConfirm="True" Format="Hex"
+                                                  ShouldUseOverlayPopup="True" />
+                    </StackPanel>
+                </Grid>
+                <Grid Margin="0,332,0,0" ColumnDefinitions="*,*" ColumnSpacing="24">
+                    <StackPanel Spacing="8">
+                        <Border x:Name="SolidPreview" Height="24" CornerRadius="4" />
+                        <TextBlock x:Name="SolidState" FontWeight="SemiBold" />
+                        <atom:Button Content="Toggle HEX / RGB" HorizontalAlignment="Left" Click="ToggleFormat" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="8">
+                        <Border x:Name="GradientPreview" Height="24" CornerRadius="4" />
+                        <TextBlock x:Name="GradientState" TextWrapping="Wrap" FontWeight="SemiBold" />
+                        <atom:Button Content="Reset colors" HorizontalAlignment="Left" Click="ResetColors" />
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

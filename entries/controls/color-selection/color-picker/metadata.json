@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "ColorPicker_Gradient",
+  "title": "Choose a solid color or gradient",
+  "description": "Compare solid and gradient values, including preview, cancel, confirmation, and reset.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.ColorSelection.ColorPicker.MainView",
+  "preview": {
+    "width": 780,
+    "height": 616,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

@@ -646,6 +646,61 @@
           "entries/controls/date-and-time/calendar/MainView.axaml.cs"
         ]
       }
+    },
+    {
+      "key": "ColorPicker_Gradient",
+      "title": "Choose a solid color or gradient",
+      "description": "Compare solid and gradient values, including preview, cancel, confirmation, and reset.",
+      "category": "Color Selection",
+      "project": "entries/controls/color-selection/color-picker/AtomUI.ManualExamples.Controls.ColorSelection.ColorPicker.csproj",
+      "preview": {
+        "minWidth": 780,
+        "minHeight": 616
+      },
+      "source": {
+        "primary": "entries/controls/color-selection/color-picker/MainView.axaml",
+        "files": [
+          "entries/controls/color-selection/color-picker/MainView.axaml",
+          "entries/controls/color-selection/color-picker/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "ColorPicker_Inline",
+      "title": "Edit a badge palette",
+      "description": "Edit a solid swatch and a gradient inline, then apply the draft to an independent preview.",
+      "category": "Color Selection",
+      "project": "entries/controls/color-selection/color-picker-view/AtomUI.ManualExamples.Controls.ColorSelection.ColorPickerView.csproj",
+      "preview": {
+        "minWidth": 1140,
+        "minHeight": 594
+      },
+      "source": {
+        "primary": "entries/controls/color-selection/color-picker-view/MainView.axaml",
+        "files": [
+          "entries/controls/color-selection/color-picker-view/MainView.axaml",
+          "entries/controls/color-selection/color-picker-view/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Upload_Queue",
+      "title": "Order attachments",
+      "description": "Add small text files, inspect admission and progress, and retry a failed upload with a local sample transport.",
+      "category": "Upload",
+      "project": "entries/controls/upload/queue/AtomUI.ManualExamples.Controls.Upload.Queue.csproj",
+      "preview": {
+        "minWidth": 760,
+        "minHeight": 594
+      },
+      "source": {
+        "primary": "entries/controls/upload/queue/MainView.axaml",
+        "files": [
+          "entries/controls/upload/queue/MainView.axaml",
+          "entries/controls/upload/queue/MainView.axaml.cs",
+          "entries/controls/upload/queue/SampleUploadTransport.cs"
+        ]
+      }
     }
   ]
 }
