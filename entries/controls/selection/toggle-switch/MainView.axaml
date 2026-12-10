@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Selection.ToggleSwitch.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="14">
+            <TextBlock Text="Delivery alerts" FontSize="20" FontWeight="SemiBold" />
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="24">
+                <StackPanel Spacing="12">
+                    <TextBlock FontWeight="SemiBold" Text="Email alerts" />
+                    <atom:ToggleSwitch x:Name="Alerts" OnContent="On" OffContent="Off" HorizontalAlignment="Left" />
+                    <TextBlock x:Name="Summary" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="12">
+                    <TextBlock FontWeight="SemiBold" Text="Saving changes" />
+                    <atom:ToggleSwitch IsChecked="True" IsLoading="True" OnContent="On" OffContent="Off"
+                                       HorizontalAlignment="Left" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Spacing="12">
+                    <TextBlock FontWeight="SemiBold" Text="Policy locked" />
+                    <atom:ToggleSwitch IsEnabled="False" OnContent="On" OffContent="Off" HorizontalAlignment="Left" />
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </Border>
+</UserControl>

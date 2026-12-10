@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Selection.Cascader.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock Text="Choose a delivery area" FontSize="20" FontWeight="SemiBold" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Cascader / dropdown" FontWeight="SemiBold" />
+                        <atom:Cascader x:Name="PopupPicker" PlaceholderText="Choose a delivery area"
+                                       HorizontalAlignment="Stretch" ShouldUseOverlayPopup="True"
+                                       IsAllowSelectParent="False" />
+                        <TextBlock x:Name="PopupPath" Margin="0,206,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="10">
+                        <TextBlock Text="CascaderView / inline" FontWeight="SemiBold" />
+                        <atom:CascaderView x:Name="InlinePicker" Height="218" HorizontalAlignment="Stretch"
+                                           IsAllowSelectParent="False" />
+                        <TextBlock x:Name="InlinePath" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock Text="Expand Coastal, then choose Harbor or Riverside." />
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

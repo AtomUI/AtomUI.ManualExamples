@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.DateAndTime.DatePicker.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock Text="Filter orders by date" FontSize="20" FontWeight="SemiBold" />
+                <Grid ColumnDefinitions="226,*" ColumnSpacing="22">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="DatePicker / single date" FontWeight="SemiBold" />
+                        <atom:DatePicker x:Name="Single" HorizontalAlignment="Stretch"
+                             PlaceholderText="Pick a day" IsNeedConfirm="False" Format="yyyy-MM-dd" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="8">
+                        <TextBlock Text="RangeDatePicker / confirm each endpoint" FontWeight="SemiBold" />
+                        <atom:RangeDatePicker x:Name="Dates" HorizontalAlignment="Stretch"
+                                              PlaceholderText="Start date" SecondaryPlaceholderText="End date"
+                                      IsNeedConfirm="True" IsShowTime="False" Format="yyyy-MM-dd" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock Margin="0,360,0,0" Text="Pick December 3 and 8. Use OK after each endpoint." />
+                <TextBlock x:Name="SelectedDay" />
+                <TextBlock x:Name="Confirmed" FontWeight="SemiBold" />
+                <TextBlock x:Name="Results" TextWrapping="Wrap" />
+                <atom:Button Content="Clear range" HorizontalAlignment="Left" Click="ClearRange" />
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

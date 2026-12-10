@@ -31,4 +31,20 @@
     <Project Path="entries/controls/input/numeric-input/AtomUI.ManualExamples.Controls.Input.NumericInput.csproj" />
     <Project Path="entries/controls/input/slider-and-rate/AtomUI.ManualExamples.Controls.Input.SliderAndRate.csproj" />
   </Folder>
+  <Folder Name="/entries/controls/selection/">
+    <Project Path="entries/controls/selection/check-box/AtomUI.ManualExamples.Controls.Selection.CheckBox.csproj" />
+    <Project Path="entries/controls/selection/radio-option/AtomUI.ManualExamples.Controls.Selection.RadioOption.csproj" />
+    <Project Path="entries/controls/selection/toggle-switch/AtomUI.ManualExamples.Controls.Selection.ToggleSwitch.csproj" />
+    <Project Path="entries/controls/selection/segmented/AtomUI.ManualExamples.Controls.Selection.Segmented.csproj" />
+    <Project Path="entries/controls/selection/combo-box-and-select/AtomUI.ManualExamples.Controls.Selection.ComboBoxAndSelect.csproj" />
+    <Project Path="entries/controls/selection/cascader/AtomUI.ManualExamples.Controls.Selection.Cascader.csproj" />
+    <Project Path="entries/controls/selection/tree-select/AtomUI.ManualExamples.Controls.Selection.TreeSelect.csproj" />
+    <Project Path="entries/controls/selection/transfer/AtomUI.ManualExamples.Controls.Selection.Transfer.csproj" />
+  </Folder>
+  <Folder Name="/entries/controls/date-and-time/">
+    <Project Path="entries/controls/date-and-time/date-picker/AtomUI.ManualExamples.Controls.DateAndTime.DatePicker.csproj" />
+    <Project Path="entries/controls/date-and-time/date-viewer/AtomUI.ManualExamples.Controls.DateAndTime.DateViewer.csproj" />
+    <Project Path="entries/controls/date-and-time/time-picker/AtomUI.ManualExamples.Controls.DateAndTime.TimePicker.csproj" />
+    <Project Path="entries/controls/date-and-time/calendar/AtomUI.ManualExamples.Controls.DateAndTime.Calendar.csproj" />
+  </Folder>
 </Solution>

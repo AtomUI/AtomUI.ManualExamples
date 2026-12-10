@@ -430,6 +430,222 @@
           "entries/controls/input/slider-and-rate/MainView.axaml.cs"
         ]
       }
+    },
+    {
+      "key": "CheckBox_Selection",
+      "title": "Packing checklist",
+      "description": "Compare independent checkboxes with a group and its select-all state.",
+      "category": "Selection",
+      "project": "entries/controls/selection/check-box/AtomUI.ManualExamples.Controls.Selection.CheckBox.csproj",
+      "preview": {
+        "minWidth": 660,
+        "minHeight": 320
+      },
+      "source": {
+        "primary": "entries/controls/selection/check-box/MainView.axaml",
+        "files": [
+          "entries/controls/selection/check-box/MainView.axaml",
+          "entries/controls/selection/check-box/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "RadioOption_Exclusive",
+      "title": "Delivery speed choices",
+      "description": "Compare two presentations of an exclusive choice.",
+      "category": "Selection",
+      "project": "entries/controls/selection/radio-option/AtomUI.ManualExamples.Controls.Selection.RadioOption.csproj",
+      "preview": {
+        "minWidth": 680,
+        "minHeight": 340
+      },
+      "source": {
+        "primary": "entries/controls/selection/radio-option/MainView.axaml",
+        "files": [
+          "entries/controls/selection/radio-option/MainView.axaml",
+          "entries/controls/selection/radio-option/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "ToggleSwitch_States",
+      "title": "Delivery alerts",
+      "description": "Toggle alerts and compare loading and disabled controls.",
+      "category": "Selection",
+      "project": "entries/controls/selection/toggle-switch/AtomUI.ManualExamples.Controls.Selection.ToggleSwitch.csproj",
+      "preview": {
+        "minWidth": 660,
+        "minHeight": 280
+      },
+      "source": {
+        "primary": "entries/controls/selection/toggle-switch/MainView.axaml",
+        "files": [
+          "entries/controls/selection/toggle-switch/MainView.axaml",
+          "entries/controls/selection/toggle-switch/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Segmented_Switch",
+      "title": "Order views",
+      "description": "Switch between order views and compare the disabled archive.",
+      "category": "Selection",
+      "project": "entries/controls/selection/segmented/AtomUI.ManualExamples.Controls.Selection.Segmented.csproj",
+      "preview": {
+        "minWidth": 660,
+        "minHeight": 280
+      },
+      "source": {
+        "primary": "entries/controls/selection/segmented/MainView.axaml",
+        "files": [
+          "entries/controls/selection/segmented/MainView.axaml",
+          "entries/controls/selection/segmented/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Select_FilterAndCommit",
+      "title": "Choose a warehouse",
+      "description": "Filter local warehouse choices and compare editing with committing a choice.",
+      "category": "Selection",
+      "project": "entries/controls/selection/combo-box-and-select/AtomUI.ManualExamples.Controls.Selection.ComboBoxAndSelect.csproj",
+      "preview": {
+        "minWidth": 760,
+        "minHeight": 460
+      },
+      "source": {
+        "primary": "entries/controls/selection/combo-box-and-select/MainView.axaml",
+        "files": [
+          "entries/controls/selection/combo-box-and-select/MainView.axaml",
+          "entries/controls/selection/combo-box-and-select/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Cascader_SelectPath",
+      "title": "Choose a delivery area",
+      "description": "Compare a dropdown path with an inline cascade.",
+      "category": "Selection",
+      "project": "entries/controls/selection/cascader/AtomUI.ManualExamples.Controls.Selection.Cascader.csproj",
+      "preview": {
+        "minWidth": 760,
+        "minHeight": 475
+      },
+      "source": {
+        "primary": "entries/controls/selection/cascader/MainView.axaml",
+        "files": [
+          "entries/controls/selection/cascader/MainView.axaml",
+          "entries/controls/selection/cascader/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "TreeSelect_Filter",
+      "title": "Choose a reporting queue",
+      "description": "Filter tree nodes, inspect the ancestor path, and select a queue.",
+      "category": "Selection",
+      "project": "entries/controls/selection/tree-select/AtomUI.ManualExamples.Controls.Selection.TreeSelect.csproj",
+      "preview": {
+        "minWidth": 700,
+        "minHeight": 474
+      },
+      "source": {
+        "primary": "entries/controls/selection/tree-select/MainView.axaml",
+        "files": [
+          "entries/controls/selection/tree-select/MainView.axaml",
+          "entries/controls/selection/tree-select/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Transfer_MoveItems",
+      "title": "Assign packing stations",
+      "description": "Move keyed packing stations between source and target lists and trees.",
+      "category": "Selection",
+      "project": "entries/controls/selection/transfer/AtomUI.ManualExamples.Controls.Selection.Transfer.csproj",
+      "preview": {
+        "minWidth": 760,
+        "minHeight": 730
+      },
+      "source": {
+        "primary": "entries/controls/selection/transfer/MainView.axaml",
+        "files": [
+          "entries/controls/selection/transfer/MainView.axaml",
+          "entries/controls/selection/transfer/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "RangeDatePicker_Confirm",
+      "title": "Filter orders by date",
+      "description": "Compare pending date-range picks with committed order filters.",
+      "category": "Date and Time",
+      "project": "entries/controls/date-and-time/date-picker/AtomUI.ManualExamples.Controls.DateAndTime.DatePicker.csproj",
+      "preview": {
+        "minWidth": 860,
+        "minHeight": 700
+      },
+      "source": {
+        "primary": "entries/controls/date-and-time/date-picker/MainView.axaml",
+        "files": [
+          "entries/controls/date-and-time/date-picker/MainView.axaml",
+          "entries/controls/date-and-time/date-picker/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "DateViewer_Inline",
+      "title": "Plan a pickup date",
+      "description": "Select a date and a range in inline panels with a business cutoff.",
+      "category": "Date and Time",
+      "project": "entries/controls/date-and-time/date-viewer/AtomUI.ManualExamples.Controls.DateAndTime.DateViewer.csproj",
+      "preview": {
+        "minWidth": 1110,
+        "minHeight": 550
+      },
+      "source": {
+        "primary": "entries/controls/date-and-time/date-viewer/MainView.axaml",
+        "files": [
+          "entries/controls/date-and-time/date-viewer/MainView.axaml",
+          "entries/controls/date-and-time/date-viewer/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "TimePicker_Intervals",
+      "title": "Schedule a pickup time",
+      "description": "Choose a pickup time and confirm a time window using fixed minute intervals.",
+      "category": "Date and Time",
+      "project": "entries/controls/date-and-time/time-picker/AtomUI.ManualExamples.Controls.DateAndTime.TimePicker.csproj",
+      "preview": {
+        "minWidth": 760,
+        "minHeight": 535
+      },
+      "source": {
+        "primary": "entries/controls/date-and-time/time-picker/MainView.axaml",
+        "files": [
+          "entries/controls/date-and-time/time-picker/MainView.axaml",
+          "entries/controls/date-and-time/time-picker/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Calendar_Month",
+      "title": "Compare calendar views",
+      "description": "Browse the same month in Calendar and LunarCalendar with a custom audit cell.",
+      "category": "Date and Time",
+      "project": "entries/controls/date-and-time/calendar/AtomUI.ManualExamples.Controls.DateAndTime.Calendar.csproj",
+      "preview": {
+        "minWidth": 970,
+        "minHeight": 545
+      },
+      "source": {
+        "primary": "entries/controls/date-and-time/calendar/MainView.axaml",
+        "files": [
+          "entries/controls/date-and-time/calendar/MainView.axaml",
+          "entries/controls/date-and-time/calendar/MainView.axaml.cs"
+        ]
+      }
     }
   ]
 }

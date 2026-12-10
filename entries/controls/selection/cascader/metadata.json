@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Cascader_SelectPath",
+  "title": "Choose a delivery area",
+  "description": "Compare a dropdown path with an inline cascade.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.Selection.Cascader.MainView",
+  "preview": {
+    "width": 760,
+    "height": 475,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.DateAndTime.Calendar.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock Text="Compare calendar views" FontSize="20" FontWeight="SemiBold" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="24">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Calendar / audit day" FontWeight="SemiBold" />
+                        <atom:Calendar x:Name="Solar" Fullscreen="True" Height="386" HorizontalAlignment="Stretch" />
+                        <TextBlock x:Name="SolarState" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="10">
+                        <TextBlock Text="LunarCalendar / lunar labels" FontWeight="SemiBold" />
+                        <atom:LunarCalendar x:Name="Lunar" Fullscreen="True" Height="386" HorizontalAlignment="Stretch"
+                                            ShowTraditionalFestivals="True" ShowSolarTerms="True" ShowHolidays="False" />
+                        <TextBlock x:Name="LunarState" />
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

@@ -46,6 +46,18 @@ Official, independently buildable Avalonia Browser entries used by the AtomUI ma
 | `Mentions_Trigger` | [`controls/input/mentions`](entries/controls/input/mentions/) | `6.3.4` |
 | `NumericInput_Step` | [`controls/input/numeric-input`](entries/controls/input/numeric-input/) | `6.3.4` |
 | `SliderAndRate_Value` | [`controls/input/slider-and-rate`](entries/controls/input/slider-and-rate/) | `6.3.4` |
+| `CheckBox_Selection` | [`controls/selection/check-box`](entries/controls/selection/check-box/) | `6.3.4` |
+| `RadioOption_Exclusive` | [`controls/selection/radio-option`](entries/controls/selection/radio-option/) | `6.3.4` |
+| `ToggleSwitch_States` | [`controls/selection/toggle-switch`](entries/controls/selection/toggle-switch/) | `6.3.4` |
+| `Segmented_Switch` | [`controls/selection/segmented`](entries/controls/selection/segmented/) | `6.3.4` |
+| `Select_FilterAndCommit` | [`controls/selection/combo-box-and-select`](entries/controls/selection/combo-box-and-select/) | `6.3.4` |
+| `Cascader_SelectPath` | [`controls/selection/cascader`](entries/controls/selection/cascader/) | `6.3.4` |
+| `TreeSelect_Filter` | [`controls/selection/tree-select`](entries/controls/selection/tree-select/) | `6.3.4` |
+| `Transfer_MoveItems` | [`controls/selection/transfer`](entries/controls/selection/transfer/) | `6.3.4` |
+| `RangeDatePicker_Confirm` | [`controls/date-and-time/date-picker`](entries/controls/date-and-time/date-picker/) | `6.3.4` |
+| `DateViewer_Inline` | [`controls/date-and-time/date-viewer`](entries/controls/date-and-time/date-viewer/) | `6.3.4` |
+| `TimePicker_Intervals` | [`controls/date-and-time/time-picker`](entries/controls/date-and-time/time-picker/) | `6.3.4` |
+| `Calendar_Month` | [`controls/date-and-time/calendar`](entries/controls/date-and-time/calendar/) | `6.3.4` |
 
 ## Build one entry
 

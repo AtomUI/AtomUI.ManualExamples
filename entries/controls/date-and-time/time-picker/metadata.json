@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "TimePicker_Intervals",
+  "title": "Schedule a pickup time",
+  "description": "Choose a pickup time and confirm a time window using fixed minute intervals.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.DateAndTime.TimePicker.MainView",
+  "preview": {
+    "width": 760,
+    "height": 535,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

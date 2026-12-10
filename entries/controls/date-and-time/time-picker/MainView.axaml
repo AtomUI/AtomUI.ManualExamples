@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.DateAndTime.TimePicker.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock Text="Schedule a pickup time" FontSize="20" FontWeight="SemiBold" />
+                <Grid ColumnDefinitions="240,*" ColumnSpacing="24">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="TimePicker / 24-hour clock" FontWeight="SemiBold" />
+                        <atom:TimePicker x:Name="Pickup" HorizontalAlignment="Stretch" IsNeedConfirm="True"
+                                         ClockIdentifier="HourClock24" MinuteIncrement="15" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="8">
+                        <TextBlock Text="RangeTimePicker / 12-hour clock" FontWeight="SemiBold" />
+                        <atom:RangeTimePicker x:Name="Window" HorizontalAlignment="Stretch" IsNeedConfirm="True"
+                                              ClockIdentifier="HourClock12" MinuteIncrement="30" />
+                    </StackPanel>
+                </Grid>
+                <StackPanel Margin="0,288,0,0" Spacing="8">
+                    <TextBlock Text="Pickup: 15-minute steps. Window: 30-minute steps." />
+                    <TextBlock x:Name="PickupState" FontWeight="SemiBold" />
+                    <TextBlock x:Name="WindowState" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

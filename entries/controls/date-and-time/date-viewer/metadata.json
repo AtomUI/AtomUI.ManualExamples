@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "DateViewer_Inline",
+  "title": "Plan a pickup date",
+  "description": "Select a date and a range in inline panels with a business cutoff.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.DateAndTime.DateViewer.MainView",
+  "preview": {
+    "width": 1110,
+    "height": 550,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

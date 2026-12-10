@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Calendar_Month",
+  "title": "Compare calendar views",
+  "description": "Browse the same month in Calendar and LunarCalendar with a custom audit cell.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.DateAndTime.Calendar.MainView",
+  "preview": {
+    "width": 970,
+    "height": 545,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

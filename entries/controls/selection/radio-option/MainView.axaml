@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Selection.RadioOption.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="14">
+            <TextBlock Text="Delivery speed choices" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock FontWeight="SemiBold" Text="RadioButtonGroup" />
+            <atom:RadioButtonGroup x:Name="RadioChoices" ItemSpacing="18">
+                <atom:RadioButton x:Name="StandardRadio" Content="Standard" />
+                <atom:RadioButton Content="Express" />
+                <atom:RadioButton Content="Overnight" IsEnabled="False" />
+            </atom:RadioButtonGroup>
+            <TextBlock x:Name="RadioSummary" />
+            <TextBlock Margin="0,8,0,0" FontWeight="SemiBold" Text="OptionButtonGroup" />
+            <atom:OptionButtonGroup x:Name="Options" ButtonStyle="Outline" HorizontalAlignment="Left">
+                <atom:OptionButton Content="Standard" IsChecked="True" />
+                <atom:OptionButton Content="Express" />
+                <atom:OptionButton Content="Overnight" IsEnabled="False" />
+            </atom:OptionButtonGroup>
+            <TextBlock x:Name="OptionSummary" />
+        </StackPanel>
+    </Border>
+</UserControl>

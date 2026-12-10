@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "RangeDatePicker_Confirm",
+  "title": "Filter orders by date",
+  "description": "Compare pending date-range picks with committed order filters.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.DateAndTime.DatePicker.MainView",
+  "preview": {
+    "width": 860,
+    "height": 700,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

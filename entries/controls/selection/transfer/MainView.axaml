@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Selection.Transfer.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="14">
+            <TextBlock Text="Assign packing stations" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="ListTransfer / move a station" FontWeight="SemiBold" />
+            <atom:ListTransfer x:Name="List" IsStretchView="True" ListHeight="156" IsFilterEnabled="True"
+                               FilterPlaceholderText="Find a station" SourceTitle="Available" TargetTitle="Assigned" />
+            <TextBlock x:Name="ListState" />
+            <TextBlock Margin="0,6,0,0" Text="TreeTransfer / move a station by area" FontWeight="SemiBold" />
+            <atom:TreeTransfer x:Name="Tree" IsStretchView="True" ListHeight="177"
+                               SourceTitle="Available by area" TargetTitle="Assigned">
+                <atom:TreeTransfer.SourceView>
+                    <atom:TransferTreeView IsDefaultExpandAll="True" />
+                </atom:TreeTransfer.SourceView>
+            </atom:TreeTransfer>
+            <TextBlock x:Name="TreeState" />
+        </StackPanel>
+    </Border>
+</UserControl>

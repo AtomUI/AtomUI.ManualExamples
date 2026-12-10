@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.DateAndTime.DateViewer.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="14">
+            <TextBlock Text="Plan a pickup date" FontSize="20" FontWeight="SemiBold" />
+            <Grid ColumnDefinitions="360,*" ColumnSpacing="22">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="DateViewer / one pickup day" FontWeight="SemiBold" />
+                    <atom:DateViewer x:Name="Day" HorizontalAlignment="Stretch" FirstDayOfWeek="Monday"
+                                     Presentation="Compact" />
+                    <TextBlock x:Name="SelectedDay" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="10">
+                    <TextBlock Text="RangeDateViewer / pickup window" FontWeight="SemiBold" />
+                    <atom:RangeDateViewer x:Name="Window" HorizontalAlignment="Stretch" FirstDayOfWeek="Monday"
+                                          Presentation="Compact" />
+                    <TextBlock x:Name="SelectedWindow" />
+                </StackPanel>
+            </Grid>
+            <TextBlock Text="December 15 is the last available day. Both panels stay open." />
+        </StackPanel>
+    </Border>
+</UserControl>

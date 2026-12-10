@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Transfer_MoveItems",
+  "title": "Assign packing stations",
+  "description": "Move keyed packing stations between source and target lists and trees.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.Selection.Transfer.MainView",
+  "preview": {
+    "width": 760,
+    "height": 730,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

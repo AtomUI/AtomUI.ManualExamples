@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Segmented_Switch",
+  "title": "Order views",
+  "description": "Switch between order views and compare the disabled archive.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.Selection.Segmented.MainView",
+  "preview": {
+    "width": 660,
+    "height": 280,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

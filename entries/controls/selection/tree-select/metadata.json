@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "TreeSelect_Filter",
+  "title": "Choose a reporting queue",
+  "description": "Filter tree nodes, inspect the ancestor path, and select a queue.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.Selection.TreeSelect.MainView",
+  "preview": {
+    "width": 700,
+    "height": 474,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

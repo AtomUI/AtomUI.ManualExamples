@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Selection.ComboBoxAndSelect.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock Text="Choose a warehouse" FontSize="20" FontWeight="SemiBold" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="24">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="ComboBox / editable text" FontWeight="SemiBold" />
+                        <atom:ComboBox x:Name="Combo" IsEditable="True" IsFilterEnabled="True" SelectedIndex="0"
+                                       ShouldUseOverlayPopup="True" HorizontalAlignment="Stretch">
+                            <atom:ComboBoxItem Content="North dock" Tag="north" />
+                            <atom:ComboBoxItem Content="East dock" Tag="east" />
+                            <atom:ComboBoxItem Content="West annex" Tag="west" />
+                        </atom:ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="10">
+                        <TextBlock Text="Select / search existing options" FontWeight="SemiBold" />
+                        <atom:Select x:Name="Picker" Mode="Single" HorizontalAlignment="Stretch" IsFilterEnabled="True"
+                                     ShouldUseOverlayPopup="True" />
+                    </StackPanel>
+                </Grid>
+                <Grid Margin="0,150,0,0" ColumnDefinitions="*,*" ColumnSpacing="24">
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Name="EditText" />
+                        <TextBlock x:Name="ComboSelection" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="8">
+                        <TextBlock x:Name="FilterText" />
+                        <TextBlock x:Name="SelectSelection" />
+                    </StackPanel>
+                </Grid>
+                <TextBlock x:Name="SourceCount" />
+                <TextBlock Text="Filter by 'east'. Press Esc to cancel, or choose East dock to commit." TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>
