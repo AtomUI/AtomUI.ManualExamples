@@ -23,6 +23,12 @@ Official, independently buildable Avalonia Browser entries used by the AtomUI ma
 | Key | Source | AtomUI |
 | --- | --- | --- |
 | `Button_Basic` | [`controls/button/basic`](entries/controls/button/basic/) | `6.1.2` |
+| `Layout_Responsive` | [`controls/layout/responsive`](entries/controls/layout/responsive/) | `6.3.3` |
+| `Space_Compact` | [`controls/layout/space-compact`](entries/controls/layout/space-compact/) | `6.3.3` |
+| `Separator_Basic` | [`controls/layout/separator`](entries/controls/layout/separator/) | `6.3.3` |
+| `Masonry_Resize` | [`controls/layout/masonry`](entries/controls/layout/masonry/) | `6.3.3` |
+| `Splitter_Resize` | [`controls/layout/splitter`](entries/controls/layout/splitter/) | `6.3.3` |
+| `ScrollViewer_NestedScroll` | [`controls/layout/nested-scrolling`](entries/controls/layout/nested-scrolling/) | `6.3.3` |
 
 ## Build one entry
 

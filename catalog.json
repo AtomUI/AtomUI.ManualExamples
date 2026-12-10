@@ -8,12 +8,120 @@
       "description": "The five basic AtomUI button types.",
       "category": "Button",
       "project": "entries/controls/button/basic/AtomUI.ManualExamples.Controls.Button.Basic.csproj",
-      "preview": { "minWidth": 1280, "minHeight": 420 },
+      "preview": { "minWidth": 1280, "minHeight": 120 },
       "source": {
         "primary": "entries/controls/button/basic/MainView.axaml",
         "files": [
           "entries/controls/button/basic/MainView.axaml",
           "entries/controls/button/basic/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Layout_Responsive",
+      "title": "Responsive layout",
+      "description": "Resize one container and observe the grid, flex rows, and resolved breakpoint.",
+      "category": "Layout",
+      "project": "entries/controls/layout/responsive/AtomUI.ManualExamples.Controls.Layout.Responsive.csproj",
+      "preview": {
+        "minWidth": 780,
+        "minHeight": 435
+      },
+      "source": {
+        "primary": "entries/controls/layout/responsive/MainView.axaml",
+        "files": [
+          "entries/controls/layout/responsive/MainView.axaml",
+          "entries/controls/layout/responsive/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Space_Compact",
+      "title": "Space and compact groups",
+      "description": "Compare spaced operations with a connected input group.",
+      "category": "Layout",
+      "project": "entries/controls/layout/space-compact/AtomUI.ManualExamples.Controls.Layout.SpaceCompact.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 360
+      },
+      "source": {
+        "primary": "entries/controls/layout/space-compact/MainView.axaml",
+        "files": [
+          "entries/controls/layout/space-compact/MainView.axaml",
+          "entries/controls/layout/space-compact/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Separator_Basic",
+      "title": "Horizontal and vertical separators",
+      "description": "Compare a plain line, a titled separator, and an inline vertical separator.",
+      "category": "Layout",
+      "project": "entries/controls/layout/separator/AtomUI.ManualExamples.Controls.Layout.Separator.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 370
+      },
+      "source": {
+        "primary": "entries/controls/layout/separator/MainView.axaml",
+        "files": [
+          "entries/controls/layout/separator/MainView.axaml",
+          "entries/controls/layout/separator/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Masonry_Resize",
+      "title": "Masonry columns",
+      "description": "Change the available width and compare how six cards occupy the columns.",
+      "category": "Layout",
+      "project": "entries/controls/layout/masonry/AtomUI.ManualExamples.Controls.Layout.Masonry.csproj",
+      "preview": {
+        "minWidth": 680,
+        "minHeight": 490
+      },
+      "source": {
+        "primary": "entries/controls/layout/masonry/MainView.axaml",
+        "files": [
+          "entries/controls/layout/masonry/MainView.axaml",
+          "entries/controls/layout/masonry/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Splitter_Resize",
+      "title": "Splitter resize and collapse",
+      "description": "Drag the handle within its limits, collapse a panel, and restore it.",
+      "category": "Layout",
+      "project": "entries/controls/layout/splitter/AtomUI.ManualExamples.Controls.Layout.Splitter.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 275
+      },
+      "source": {
+        "primary": "entries/controls/layout/splitter/MainView.axaml",
+        "files": [
+          "entries/controls/layout/splitter/MainView.axaml",
+          "entries/controls/layout/splitter/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "ScrollViewer_NestedScroll",
+      "title": "Nested scrolling",
+      "description": "Reach the inner edge and observe how the next wheel input advances the outer viewport.",
+      "category": "Layout",
+      "project": "entries/controls/layout/nested-scrolling/AtomUI.ManualExamples.Controls.Layout.NestedScrolling.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 410
+      },
+      "source": {
+        "primary": "entries/controls/layout/nested-scrolling/MainView.axaml",
+        "files": [
+          "entries/controls/layout/nested-scrolling/MainView.axaml",
+          "entries/controls/layout/nested-scrolling/MainView.axaml.cs"
         ]
       }
     }

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Masonry_Resize",
+  "title": "Masonry columns",
+  "description": "Change the available width and compare how six cards occupy the columns.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.Layout.Masonry.MainView",
+  "preview": {
+    "width": 680,
+    "height": 490,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

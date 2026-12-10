@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Layout.NestedScrolling.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <Grid RowDefinitions="Auto,270" RowSpacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <atom:Button Content="Reset" Click="Reset" />
+                <atom:Button x:Name="ChainButton" Content="Chaining on" Click="ToggleChaining" />
+                <TextBlock x:Name="Offsets" VerticalAlignment="Center" />
+            </StackPanel>
+            <atom:ScrollViewer x:Name="Outer" Grid.Row="1" VerticalScrollBarVisibility="Visible"
+                               IsLiteMode="False">
+                <StackPanel Spacing="12" Margin="0,0,12,0">
+                    <TextBlock Text="Outer list starts here" />
+                    <atom:ScrollViewer x:Name="Inner" Height="180" VerticalScrollBarVisibility="Visible"
+                                       IsLiteMode="False" IsScrollChainingEnabled="True">
+                        <StackPanel x:Name="Rows" />
+                    </atom:ScrollViewer>
+                    <Border Background="{atom:SharedTokenResource ColorFillSecondary}" Height="260" Padding="12">
+                        <TextBlock Text="More outer content" />
+                    </Border>
+                </StackPanel>
+            </atom:ScrollViewer>
+        </Grid>
+    </Border>
+</UserControl>

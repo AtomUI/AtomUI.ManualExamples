@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Layout.Masonry.MainView">
+    <UserControl.Styles>
+        <Style Selector="Border.parcel">
+            <Setter Property="Background" Value="{atom:SharedTokenResource ColorFillSecondary}" />
+            <Setter Property="BorderBrush" Value="{atom:SharedTokenResource ColorBorderSecondary}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+    </UserControl.Styles>
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <atom:Button Content="Narrow" Click="SetNarrow" />
+                <atom:Button Content="Wide" Click="SetWide" />
+            </StackPanel>
+            <TextBlock x:Name="Status" FontWeight="SemiBold" />
+            <atom:Masonry x:Name="Packages" MinColumnWidth="148" MaxColumnCount="3"
+                          ColumnGap="12" RowGap="12" MaxWidth="560" SizeChanged="UpdateWidth">
+                <Border Classes="parcel" Height="86"><TextBlock Text="A · Labels" /></Border>
+                <Border Classes="parcel" Height="142"><TextBlock Text="B · Cartons" /></Border>
+                <Border Classes="parcel" Height="112"><TextBlock Text="C · Tape" /></Border>
+                <Border Classes="parcel" Height="126"><TextBlock Text="D · Sleeves" /></Border>
+                <Border Classes="parcel" Height="92"><TextBlock Text="E · Tags" /></Border>
+                <Border Classes="parcel" Height="118"><TextBlock Text="F · Envelopes" /></Border>
+            </atom:Masonry>
+        </StackPanel>
+    </Border>
+</UserControl>

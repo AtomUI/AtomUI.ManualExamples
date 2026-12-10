@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Layout.Separator.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="14">
+            <TextBlock FontSize="20" FontWeight="SemiBold" Text="Section dividers" />
+            <TextBlock Text="Order details" />
+            <atom:Separator />
+            <TextBlock Text="Payment method" />
+            <atom:Separator x:Name="Heading" Title="Delivery" TitlePosition="Center" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock VerticalAlignment="Center" Text="Standard" />
+                <atom:VerticalSeparator Height="18" />
+                <TextBlock VerticalAlignment="Center" Text="Express" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <atom:DashedBorder BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                                   BorderThickness="1" StrokeDashArray="4,2" CornerRadius="6" Padding="8">
+                    <TextBlock Text="Dashed edge" />
+                </atom:DashedBorder>
+                <atom:PixelAlignedBorder BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                                         BorderThickness="1" CornerRadius="6" Padding="8">
+                    <TextBlock Text="Aligned edge" />
+                </atom:PixelAlignedBorder>
+            </StackPanel>
+            <atom:Button Content="Move title" HorizontalAlignment="Left" Click="MoveTitle" />
+        </StackPanel>
+    </Border>
+</UserControl>

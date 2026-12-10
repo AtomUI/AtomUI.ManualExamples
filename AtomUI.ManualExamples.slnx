@@ -2,4 +2,12 @@
   <Folder Name="/entries/controls/button/">
     <Project Path="entries/controls/button/basic/AtomUI.ManualExamples.Controls.Button.Basic.csproj" />
   </Folder>
+  <Folder Name="/entries/controls/layout/">
+    <Project Path="entries/controls/layout/responsive/AtomUI.ManualExamples.Controls.Layout.Responsive.csproj" />
+    <Project Path="entries/controls/layout/space-compact/AtomUI.ManualExamples.Controls.Layout.SpaceCompact.csproj" />
+    <Project Path="entries/controls/layout/separator/AtomUI.ManualExamples.Controls.Layout.Separator.csproj" />
+    <Project Path="entries/controls/layout/masonry/AtomUI.ManualExamples.Controls.Layout.Masonry.csproj" />
+    <Project Path="entries/controls/layout/splitter/AtomUI.ManualExamples.Controls.Layout.Splitter.csproj" />
+    <Project Path="entries/controls/layout/nested-scrolling/AtomUI.ManualExamples.Controls.Layout.NestedScrolling.csproj" />
+  </Folder>
 </Solution>
