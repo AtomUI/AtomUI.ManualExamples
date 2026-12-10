@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Navigation.TabsSelection.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <atom:Button Content="Narrow card tabs" Click="NarrowTabs" />
+                    <atom:Button Content="Wide card tabs" Click="WideTabs" />
+                    <atom:Button Content="Close selected card tab" Click="CloseSelected" />
+                </StackPanel>
+                <StackPanel Spacing="6">
+                    <TextBlock Text="CardTabControl / hosted content" FontWeight="SemiBold" />
+                    <atom:CardTabControl x:Name="Cards" Width="660" HorizontalAlignment="Left"
+                                         IsShowAddTabButton="True" IsTabClosable="True"
+                                         IsTabAutoHideCloseButton="False" AddTabRequest="AddCardTab" />
+                    <TextBlock x:Name="CardStatus" />
+                </StackPanel>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="22">
+                    <StackPanel Spacing="8">
+                        <TextBlock FontWeight="SemiBold" Text="TabControl / hosted content" />
+                        <atom:TabControl SelectedIndex="0">
+                            <atom:TabItem Header="Summary" Content="Order summary" />
+                            <atom:TabItem Header="Items" Content="Order item list" />
+                        </atom:TabControl>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="8">
+                        <TextBlock FontWeight="SemiBold" Text="TabStrip / application content" />
+                        <atom:TabStrip x:Name="Filters">
+                            <atom:TabStripItem Content="Open" />
+                            <atom:TabStripItem Content="Closed" />
+                        </atom:TabStrip>
+                        <TextBlock FontWeight="SemiBold" Text="CardTabStrip / application content" />
+                        <atom:CardTabStrip x:Name="Groups">
+                            <atom:TabStripItem Content="Local" />
+                            <atom:TabStripItem Content="Remote" />
+                        </atom:CardTabStrip>
+                        <Border Background="{atom:SharedTokenResource ColorFillAlter}" Padding="10" CornerRadius="5">
+                            <TextBlock x:Name="ExternalContent" />
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

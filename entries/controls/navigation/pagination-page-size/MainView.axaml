@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Navigation.PaginationPageSize.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="17">
+                <TextBlock FontSize="20" FontWeight="SemiBold" Text="Order query" />
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Pagination / page size and numbered pages" FontWeight="SemiBold" />
+                    <atom:Pagination x:Name="Full" IsShowSizeChanger="True" IsShowTotalInfo="True" />
+                </StackPanel>
+                <StackPanel Spacing="8">
+                    <TextBlock Text="SimplePagination / direct page input" FontWeight="SemiBold" />
+                    <atom:SimplePagination x:Name="Simple" IsReadOnly="False" />
+                </StackPanel>
+                <Border Background="{atom:SharedTokenResource ColorFillAlter}" Padding="14" CornerRadius="6">
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Name="Query" FontWeight="SemiBold" />
+                        <TextBlock x:Name="RangeLabel" />
+                        <TextBlock x:Name="SampleRows" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

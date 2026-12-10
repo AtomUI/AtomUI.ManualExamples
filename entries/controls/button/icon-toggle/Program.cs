@@ -18,7 +18,7 @@ internal static class Program
         .WithFontAlibabaSans()
         .UseAtomUI(builder =>
         {
-            builder.WithDefaultFontFamily("fonts:AlibabaSans#Alibaba Sans, $Default");
+            builder.WithDefaultFontFamily(AlibabaSansFontConstants.FontFamily);
             builder.UseDesktopControls();
             builder.UseAntDesign(language => language.AddDesktopControls());
             builder.WithInitialTheme(ThemeSelection.Of<AntDesignLanguage>().FollowSystemAppearance());

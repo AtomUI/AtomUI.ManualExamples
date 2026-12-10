@@ -14,7 +14,7 @@ Official, independently buildable Avalonia Browser entries used by the AtomUI ma
 - Every entry is an independent executable project with its own `.csproj`, `Program.cs`, `App.axaml`, dependencies, and lock file.
 - The root solution is an IDE catalog only. Build an entry by targeting its project file directly.
 - Entries do not share an executable Browser host. Shared class libraries are allowed only when registered in `catalog.json`.
-- Every entry references `AtomUI.Fonts.AlibabaSans` and registers Alibaba Sans as its default Latin font.
+- Every entry references `AtomUI.Fonts.AlibabaSans` 6.3.2 and registers Alibaba Sans as its default Latin font. Pass `AlibabaSansFontConstants.FontFamily` directly to `WithDefaultFontFamily`. In the Browser theme compiler, a composite value with `$Default` can resolve to the Noto Mono fallback.
 - Entries must not reference Chinese font packages or Chinese system font families.
 - Published artifacts are generated offline and loaded lazily by the manual application.
 
@@ -34,6 +34,12 @@ Official, independently buildable Avalonia Browser entries used by the AtomUI ma
 | `HyperLinkButton_Activate` | [`controls/button/link-activation`](entries/controls/button/link-activation/) | `6.3.3` |
 | `SplitButton_Actions` | [`controls/button/split-actions`](entries/controls/button/split-actions/) | `6.3.3` |
 | `FloatButton_Scroll` | [`controls/button/float-scroll`](entries/controls/button/float-scroll/) | `6.3.3` |
+| `Menu_CommandPaths` | [`controls/navigation/menu-command-paths`](entries/controls/navigation/menu-command-paths/) | `6.3.4` |
+| `NavMenu_Path` | [`controls/navigation/navigation-path`](entries/controls/navigation/navigation-path/) | `6.3.4` |
+| `Breadcrumb_Path` | [`controls/navigation/breadcrumb-path`](entries/controls/navigation/breadcrumb-path/) | `6.3.4` |
+| `Steps_Status` | [`controls/navigation/steps-status`](entries/controls/navigation/steps-status/) | `6.3.4` |
+| `Tabs_Selection` | [`controls/navigation/tabs-selection`](entries/controls/navigation/tabs-selection/) | `6.3.4` |
+| `Pagination_PageAndSize` | [`controls/navigation/pagination-page-size`](entries/controls/navigation/pagination-page-size/) | `6.3.4` |
 
 ## Build one entry
 

@@ -15,4 +15,12 @@
     <Project Path="entries/controls/layout/splitter/AtomUI.ManualExamples.Controls.Layout.Splitter.csproj" />
     <Project Path="entries/controls/layout/nested-scrolling/AtomUI.ManualExamples.Controls.Layout.NestedScrolling.csproj" />
   </Folder>
+  <Folder Name="/entries/controls/navigation/">
+    <Project Path="entries/controls/navigation/menu-command-paths/AtomUI.ManualExamples.Controls.Navigation.MenuCommandPaths.csproj" />
+    <Project Path="entries/controls/navigation/navigation-path/AtomUI.ManualExamples.Controls.Navigation.NavigationPath.csproj" />
+    <Project Path="entries/controls/navigation/breadcrumb-path/AtomUI.ManualExamples.Controls.Navigation.BreadcrumbPath.csproj" />
+    <Project Path="entries/controls/navigation/steps-status/AtomUI.ManualExamples.Controls.Navigation.StepsStatus.csproj" />
+    <Project Path="entries/controls/navigation/tabs-selection/AtomUI.ManualExamples.Controls.Navigation.TabsSelection.csproj" />
+    <Project Path="entries/controls/navigation/pagination-page-size/AtomUI.ManualExamples.Controls.Navigation.PaginationPageSize.csproj" />
+  </Folder>
 </Solution>

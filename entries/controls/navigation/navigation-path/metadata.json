@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "NavMenu_Path",
+  "title": "Navigation paths",
+  "description": "Compare sidebar expansion with top navigation and inspect the selected destination.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.Navigation.NavigationPath.MainView",
+  "preview": {
+    "width": 740,
+    "height": 400,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

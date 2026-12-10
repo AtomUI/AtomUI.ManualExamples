@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Navigation.NavigationPath.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <Grid RowDefinitions="Auto,Auto,*" RowSpacing="14">
+                <atom:TopNav x:Name="Top" NodeSelected="OnTopSelected" />
+                <Border Grid.Row="1" Background="{atom:SharedTokenResource ColorFillSecondary}"
+                        Height="1" />
+                <Grid Grid.Row="2" ColumnDefinitions="220,*" ColumnSpacing="22">
+                    <atom:SideNav x:Name="Side" NodeSelected="OnSideSelected" />
+                    <Border Grid.Column="1" Background="{atom:SharedTokenResource ColorFillAlter}"
+                            Padding="18" CornerRadius="8" MinHeight="214">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Order workspace" FontSize="20" FontWeight="SemiBold" />
+                            <TextBlock x:Name="SideSelection" />
+                            <TextBlock x:Name="TopSelection" Text="Top: no destination" />
+                            <atom:Button Content="Select Packing" Click="SelectPacking" HorizontalAlignment="Left" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

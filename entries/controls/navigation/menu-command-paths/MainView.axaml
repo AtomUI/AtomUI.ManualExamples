@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Navigation.MenuCommandPaths.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock FontSize="20" FontWeight="SemiBold" Text="Order commands" />
+                <atom:Menu ShouldUseOverlayPopup="True">
+                    <atom:MenuItem Header="Orders">
+                        <atom:MenuItem Header="Review">
+                            <atom:MenuItem Header="Open draft" Click="RunMenuAction" />
+                        </atom:MenuItem>
+                        <atom:MenuItemGroup Header="History">
+                            <atom:MenuItem Header="Recent orders" Click="RunMenuAction" />
+                        </atom:MenuItemGroup>
+                    </atom:MenuItem>
+                    <atom:MenuItem Header="Help">
+                        <atom:MenuItem Header="Order shortcuts" Click="RunMenuAction" />
+                    </atom:MenuItem>
+                </atom:Menu>
+                <atom:Button x:Name="OrderRow" Content="ORD-1001 / right-click for actions"
+                             AutomationProperties.Name="Order ORD-1001 context actions" HorizontalAlignment="Left">
+                    <atom:Button.ContextMenu>
+                        <atom:ContextMenu ShouldUseOverlayPopup="True">
+                            <atom:MenuItem Header="Inspect ORD-1001" Click="RunContextAction" />
+                            <atom:MenuSeparator />
+                            <atom:MenuItem Header="Rename draft" Click="RunContextAction" />
+                        </atom:ContextMenu>
+                    </atom:Button.ContextMenu>
+                </atom:Button>
+                <TextBlock x:Name="Result" Text="Actions run: 0" Margin="0,66,0,0" />
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

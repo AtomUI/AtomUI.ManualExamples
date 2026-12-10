@@ -18,8 +18,8 @@
 
   <ItemGroup>
     <PackageReference Include="AtomUI.Desktop.Controls" Version="6.1.2" />
-    <PackageReference Include="AtomUI.Fonts.AlibabaSans" Version="6.1.2" />
-    <PackageReference Include="Avalonia.Browser" Version="12.1.0" />
+    <PackageReference Include="AtomUI.Fonts.AlibabaSans" Version="6.3.2" />
+    <PackageReference Include="Avalonia.Browser" Version="12.2.1" />
   </ItemGroup>
 
   <Target Name="DeduplicateBrowserWasmStaticWebAssets"

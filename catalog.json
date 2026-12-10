@@ -61,7 +61,7 @@
       "project": "entries/controls/layout/separator/AtomUI.ManualExamples.Controls.Layout.Separator.csproj",
       "preview": {
         "minWidth": 640,
-        "minHeight": 370
+        "minHeight": 414
       },
       "source": {
         "primary": "entries/controls/layout/separator/MainView.axaml",
@@ -212,6 +212,114 @@
         "files": [
           "entries/controls/button/float-scroll/MainView.axaml",
           "entries/controls/button/float-scroll/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Menu_CommandPaths",
+      "title": "Order command menus",
+      "description": "Use a menu-bar command and an order-specific context menu.",
+      "category": "Navigation",
+      "project": "entries/controls/navigation/menu-command-paths/AtomUI.ManualExamples.Controls.Navigation.MenuCommandPaths.csproj",
+      "preview": {
+        "minWidth": 680,
+        "minHeight": 320
+      },
+      "source": {
+        "primary": "entries/controls/navigation/menu-command-paths/MainView.axaml",
+        "files": [
+          "entries/controls/navigation/menu-command-paths/MainView.axaml",
+          "entries/controls/navigation/menu-command-paths/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "NavMenu_Path",
+      "title": "Navigation paths",
+      "description": "Compare sidebar expansion with top navigation and inspect the selected destination.",
+      "category": "Navigation",
+      "project": "entries/controls/navigation/navigation-path/AtomUI.ManualExamples.Controls.Navigation.NavigationPath.csproj",
+      "preview": {
+        "minWidth": 740,
+        "minHeight": 400
+      },
+      "source": {
+        "primary": "entries/controls/navigation/navigation-path/MainView.axaml",
+        "files": [
+          "entries/controls/navigation/navigation-path/MainView.axaml",
+          "entries/controls/navigation/navigation-path/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Breadcrumb_Path",
+      "title": "Breadcrumb path",
+      "description": "Return to a parent location and observe which path segment represents the current page.",
+      "category": "Navigation",
+      "project": "entries/controls/navigation/breadcrumb-path/AtomUI.ManualExamples.Controls.Navigation.BreadcrumbPath.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 285
+      },
+      "source": {
+        "primary": "entries/controls/navigation/breadcrumb-path/MainView.axaml",
+        "files": [
+          "entries/controls/navigation/breadcrumb-path/MainView.axaml",
+          "entries/controls/navigation/breadcrumb-path/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Steps_Status",
+      "title": "Order preparation steps",
+      "description": "Change the current step and inspect completion, in-progress, and error states.",
+      "category": "Navigation",
+      "project": "entries/controls/navigation/steps-status/AtomUI.ManualExamples.Controls.Navigation.StepsStatus.csproj",
+      "preview": {
+        "minWidth": 700,
+        "minHeight": 330
+      },
+      "source": {
+        "primary": "entries/controls/navigation/steps-status/MainView.axaml",
+        "files": [
+          "entries/controls/navigation/steps-status/MainView.axaml",
+          "entries/controls/navigation/steps-status/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Tabs_Selection",
+      "title": "Tab selection and overflow",
+      "description": "Switch, add, and close tabs, and select a tab that overflows the visible header.",
+      "category": "Navigation",
+      "project": "entries/controls/navigation/tabs-selection/AtomUI.ManualExamples.Controls.Navigation.TabsSelection.csproj",
+      "preview": {
+        "minWidth": 780,
+        "minHeight": 520
+      },
+      "source": {
+        "primary": "entries/controls/navigation/tabs-selection/MainView.axaml",
+        "files": [
+          "entries/controls/navigation/tabs-selection/MainView.axaml",
+          "entries/controls/navigation/tabs-selection/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Pagination_PageAndSize",
+      "title": "Pages and page size",
+      "description": "Change the page and page size while both controls reflect one order query.",
+      "category": "Navigation",
+      "project": "entries/controls/navigation/pagination-page-size/AtomUI.ManualExamples.Controls.Navigation.PaginationPageSize.csproj",
+      "preview": {
+        "minWidth": 760,
+        "minHeight": 390
+      },
+      "source": {
+        "primary": "entries/controls/navigation/pagination-page-size/MainView.axaml",
+        "files": [
+          "entries/controls/navigation/pagination-page-size/MainView.axaml",
+          "entries/controls/navigation/pagination-page-size/MainView.axaml.cs"
         ]
       }
     }

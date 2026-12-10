@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Steps_Status",
+  "title": "Order preparation steps",
+  "description": "Change the current step and inspect completion, in-progress, and error states.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.Navigation.StepsStatus.MainView",
+  "preview": {
+    "width": 700,
+    "height": 330,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

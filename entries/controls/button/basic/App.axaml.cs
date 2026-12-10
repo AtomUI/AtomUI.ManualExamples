@@ -14,8 +14,7 @@ public partial class App : Application
         this.UseAtomUI(builder =>
         {
             builder.WithInitialTheme(IThemeManager.DEFAULT_THEME_ID);
-            builder.UseAlibabaSansFont();
-            builder.WithDefaultFontFamily("fonts:AlibabaSans#Alibaba Sans, $Default");
+            builder.WithDefaultFontFamily(AlibabaSansFontConstants.FontFamily);
             builder.UseDesktopControls();
         });
     }

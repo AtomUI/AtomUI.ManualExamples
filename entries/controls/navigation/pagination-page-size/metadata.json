@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Pagination_PageAndSize",
+  "title": "Pages and page size",
+  "description": "Change the page and page size while both controls reflect one order query.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.Navigation.PaginationPageSize.MainView",
+  "preview": {
+    "width": 760,
+    "height": 390,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

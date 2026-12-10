@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Navigation.BreadcrumbPath.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="15">
+            <TextBlock FontSize="20" FontWeight="SemiBold" Text="Order location" />
+            <atom:Breadcrumb x:Name="PathBar" NavigateRequest="GoToAncestor" />
+            <Border Background="{atom:SharedTokenResource ColorFillAlter}" Padding="14" CornerRadius="6">
+                <TextBlock x:Name="LocationLabel" />
+            </Border>
+            <atom:Button Content="Open ORD-1001" HorizontalAlignment="Left" Click="OpenOrder" />
+        </StackPanel>
+    </Border>
+</UserControl>
