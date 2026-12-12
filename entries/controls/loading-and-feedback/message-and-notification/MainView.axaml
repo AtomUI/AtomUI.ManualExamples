@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.LoadingAndFeedback.MessageAndNotification.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock Text="Dispatch feedback" FontSize="20" FontWeight="SemiBold" />
+                <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <atom:Button Content="Show message" Click="ShowMessage" />
+                    <atom:Button Content="Show review notice" Click="ShowReviewNotice" />
+                    <atom:Button Content="Show timed notice" Click="ShowTimedNotice" />
+                </WrapPanel>
+                <Border Padding="16" CornerRadius="8" Background="{atom:SharedTokenResource ColorFillQuaternary}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Order ORD-1001" FontWeight="SemiBold" />
+                        <TextBlock x:Name="ReviewState" Text="Review pending" />
+                        <TextBlock x:Name="ClosedMessages" Text="Messages closed: 0" />
+                        <TextBlock x:Name="ClosedNotices" Text="Notices closed: 0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

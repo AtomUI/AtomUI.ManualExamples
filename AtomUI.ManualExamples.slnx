@@ -1,6 +1,5 @@
 <Solution>
   <Folder Name="/entries/controls/button/">
-    <Project Path="entries/controls/button/basic/AtomUI.ManualExamples.Controls.Button.Basic.csproj" />
     <Project Path="entries/controls/button/save-command/AtomUI.ManualExamples.Controls.Button.SaveCommand.csproj" />
     <Project Path="entries/controls/button/icon-toggle/AtomUI.ManualExamples.Controls.Button.IconToggle.csproj" />
     <Project Path="entries/controls/button/link-activation/AtomUI.ManualExamples.Controls.Button.LinkActivation.csproj" />
@@ -13,6 +12,7 @@
     <Project Path="entries/controls/layout/separator/AtomUI.ManualExamples.Controls.Layout.Separator.csproj" />
     <Project Path="entries/controls/layout/masonry/AtomUI.ManualExamples.Controls.Layout.Masonry.csproj" />
     <Project Path="entries/controls/layout/splitter/AtomUI.ManualExamples.Controls.Layout.Splitter.csproj" />
+    <Project Path="entries/controls/layout/split-view/AtomUI.ManualExamples.Controls.Layout.SplitView.csproj" />
     <Project Path="entries/controls/layout/nested-scrolling/AtomUI.ManualExamples.Controls.Layout.NestedScrolling.csproj" />
   </Folder>
   <Folder Name="/entries/controls/navigation/">
@@ -28,6 +28,7 @@
     <Project Path="entries/controls/input/search-edit/AtomUI.ManualExamples.Controls.Input.SearchEdit.csproj" />
     <Project Path="entries/controls/input/auto-complete/AtomUI.ManualExamples.Controls.Input.AutoComplete.csproj" />
     <Project Path="entries/controls/input/mentions/AtomUI.ManualExamples.Controls.Input.Mentions.csproj" />
+    <Project Path="entries/controls/input/otp-line-edit/AtomUI.ManualExamples.Controls.Input.OtpLineEdit.csproj" />
     <Project Path="entries/controls/input/numeric-input/AtomUI.ManualExamples.Controls.Input.NumericInput.csproj" />
     <Project Path="entries/controls/input/slider-and-rate/AtomUI.ManualExamples.Controls.Input.SliderAndRate.csproj" />
   </Folder>
@@ -53,5 +54,78 @@
   </Folder>
   <Folder Name="/entries/controls/upload/">
     <Project Path="entries/controls/upload/queue/AtomUI.ManualExamples.Controls.Upload.Queue.csproj" />
+  </Folder>
+  <Folder Name="/entries/controls/forms/">
+    <Project Path="entries/controls/forms/basics/AtomUI.ManualExamples.Controls.Forms.Basics.csproj" />
+  </Folder>
+  <Folder Name="/entries/controls/text-and-images/">
+    <Project Path="entries/controls/text-and-images/text/AtomUI.ManualExamples.Controls.TextAndImages.Text.csproj" />
+    <Project Path="entries/controls/text-and-images/long-text/AtomUI.ManualExamples.Controls.TextAndImages.LongText.csproj" />
+    <Project Path="entries/controls/text-and-images/icons/AtomUI.ManualExamples.Controls.TextAndImages.Icons.csproj" />
+    <Project Path="entries/controls/text-and-images/async-image/AtomUI.ManualExamples.Controls.TextAndImages.AsyncImage.csproj" />
+    <Project Path="entries/controls/text-and-images/image-preview/AtomUI.ManualExamples.Controls.TextAndImages.ImagePreview.csproj" />
+    <Project Path="entries/controls/text-and-images/avatar/AtomUI.ManualExamples.Controls.TextAndImages.Avatar.csproj" />
+    <Project Path="entries/controls/text-and-images/qr-and-watermark/AtomUI.ManualExamples.Controls.TextAndImages.QrAndWatermark.csproj" />
+    <Project Path="entries/controls/text-and-images/text-motion/AtomUI.ManualExamples.Controls.TextAndImages.TextMotion.csproj" />
+  </Folder>
+  <Folder Name="/entries/controls/content-display/">
+    <Project Path="entries/controls/content-display/card-and-group-box/AtomUI.ManualExamples.Controls.ContentDisplay.CardAndGroupBox.csproj" />
+    <Project Path="entries/controls/content-display/descriptions/AtomUI.ManualExamples.Controls.ContentDisplay.Descriptions.csproj" />
+    <Project Path="entries/controls/content-display/expand-and-collapse/AtomUI.ManualExamples.Controls.ContentDisplay.ExpandAndCollapse.csproj" />
+    <Project Path="entries/controls/content-display/tag/AtomUI.ManualExamples.Controls.ContentDisplay.Tag.csproj" />
+    <Project Path="entries/controls/content-display/badge/AtomUI.ManualExamples.Controls.ContentDisplay.Badge.csproj" />
+    <Project Path="entries/controls/content-display/statistic/AtomUI.ManualExamples.Controls.ContentDisplay.Statistic.csproj" />
+    <Project Path="entries/controls/content-display/carousel/AtomUI.ManualExamples.Controls.ContentDisplay.Carousel.csproj" />
+    <Project Path="entries/controls/content-display/timeline/AtomUI.ManualExamples.Controls.ContentDisplay.Timeline.csproj" />
+    <Project Path="entries/controls/content-display/border-beam/AtomUI.ManualExamples.Controls.ContentDisplay.BorderBeam.csproj" />
+  </Folder>
+  <Folder Name="/entries/controls/lists-and-trees/">
+    <Project Path="entries/controls/lists-and-trees/list-box/AtomUI.ManualExamples.Controls.ListsAndTrees.ListBox.csproj" />
+    <Project Path="entries/controls/lists-and-trees/list-view/AtomUI.ManualExamples.Controls.ListsAndTrees.ListView.csproj" />
+    <Project Path="entries/controls/lists-and-trees/tree-view/AtomUI.ManualExamples.Controls.ListsAndTrees.TreeView.csproj" />
+    <Project Path="entries/controls/lists-and-trees/floatable-tree-view/AtomUI.ManualExamples.Controls.ListsAndTrees.FloatableTreeView.csproj" />
+  </Folder>
+  <Folder Name="/entries/controls/data-grid/">
+    <Project Path="entries/controls/data-grid/basic/AtomUI.ManualExamples.Controls.DataGrid.Basics.csproj" />
+    <Project Path="entries/controls/data-grid/columns-and-headers/AtomUI.ManualExamples.Controls.DataGrid.Columns.csproj" />
+    <Project Path="entries/controls/data-grid/selection-and-navigation/AtomUI.ManualExamples.Controls.DataGrid.Selection.csproj" />
+    <Project Path="entries/controls/data-grid/row-editing/AtomUI.ManualExamples.Controls.DataGrid.RowEditing.csproj" />
+    <Project Path="entries/controls/data-grid/row-details-and-order/AtomUI.ManualExamples.Controls.DataGrid.RowDetails.csproj" />
+    <Project Path="entries/controls/data-grid/remote-source/AtomUI.ManualExamples.Controls.DataGrid.RangeQuery.csproj" />
+    <Project Path="entries/controls/data-grid/appearance/AtomUI.ManualExamples.Controls.DataGrid.Appearance.csproj" />
+  </Folder>
+  <Folder Name="/entries/controls/loading-and-feedback/">
+    <Project Path="entries/controls/loading-and-feedback/loading-and-skeleton/AtomUI.ManualExamples.Controls.LoadingAndFeedback.LoadingAndSkeleton.csproj" />
+    <Project Path="entries/controls/loading-and-feedback/progress/AtomUI.ManualExamples.Controls.LoadingAndFeedback.Progress.csproj" />
+    <Project Path="entries/controls/loading-and-feedback/empty-and-result/AtomUI.ManualExamples.Controls.LoadingAndFeedback.EmptyAndResult.csproj" />
+    <Project Path="entries/controls/loading-and-feedback/alert/AtomUI.ManualExamples.Controls.LoadingAndFeedback.Alert.csproj" />
+    <Project Path="entries/controls/loading-and-feedback/message-and-notification/AtomUI.ManualExamples.Controls.LoadingAndFeedback.MessageAndNotification.csproj" />
+    <Project Path="entries/controls/loading-and-feedback/tour/AtomUI.ManualExamples.Controls.LoadingAndFeedback.Tour.csproj" />
+  </Folder>
+  <Folder Name="/entries/controls/overlays-and-dialogs/">
+    <Project Path="entries/controls/overlays-and-dialogs/tooltip/AtomUI.ManualExamples.Controls.OverlaysAndDialogs.ToolTip.csproj" />
+    <Project Path="entries/controls/overlays-and-dialogs/popups-and-flyouts/AtomUI.ManualExamples.Controls.OverlaysAndDialogs.PopupsAndFlyouts.csproj" />
+    <Project Path="entries/controls/overlays-and-dialogs/menu-and-tree-flyouts/AtomUI.ManualExamples.Controls.OverlaysAndDialogs.MenuAndTreeFlyouts.csproj" />
+    <Project Path="entries/controls/overlays-and-dialogs/popup-confirm/AtomUI.ManualExamples.Controls.OverlaysAndDialogs.PopupConfirm.csproj" />
+    <Project Path="entries/controls/overlays-and-dialogs/drawer/AtomUI.ManualExamples.Controls.OverlaysAndDialogs.Drawer.csproj" />
+    <Project Path="entries/controls/overlays-and-dialogs/dialog-and-message-box/AtomUI.ManualExamples.Controls.OverlaysAndDialogs.DialogAndMessageBox.csproj" />
+  </Folder>
+  <Folder Name="/entries/controls/desktop-windows/">
+    <Project Path="entries/controls/desktop-windows/splash/AtomUI.ManualExamples.Controls.DesktopWindows.Splash.csproj" />
+  </Folder>
+  <Folder Name="/entries/theming-and-localization/">
+    <Project Path="entries/theming-and-localization/design-languages/AtomUI.ManualExamples.ThemingAndLocalization.DesignLanguages.csproj" />
+    <Project Path="entries/theming-and-localization/scoped-theme/AtomUI.ManualExamples.ThemingAndLocalization.ScopedTheme.csproj" />
+    <Project Path="entries/theming-and-localization/semantic-parts/AtomUI.ManualExamples.ThemingAndLocalization.SemanticParts.csproj" />
+    <Project Path="entries/theming-and-localization/motion-and-transitions/AtomUI.ManualExamples.ThemingAndLocalization.MotionAndTransitions.csproj" />
+    <Project Path="entries/theming-and-localization/fonts-and-icons/AtomUI.ManualExamples.ThemingAndLocalization.FontsAndIcons.csproj" />
+    <Project Path="entries/theming-and-localization/localization/AtomUI.ManualExamples.ThemingAndLocalization.Localization.csproj" />
+  </Folder>
+  <Folder Name="/entries/order-workbench/">
+    <Project Path="entries/order-workbench/query/AtomUI.ManualExamples.OrderWorkbench.Query.csproj" />
+    <Project Path="entries/order-workbench/edit/AtomUI.ManualExamples.OrderWorkbench.Edit.csproj" />
+  </Folder>
+  <Folder Name="/entries/ai-support/">
+    <Project Path="entries/ai-support/conversation-stream/AtomUI.ManualExamples.AISupport.ConversationStream.csproj" />
   </Folder>
 </Solution>

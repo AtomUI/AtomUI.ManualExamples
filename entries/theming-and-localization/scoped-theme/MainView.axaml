@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.ThemingAndLocalization.ScopedTheme.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock Text="Dispatch workbench" FontSize="22" FontWeight="SemiBold" />
+                <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <atom:Button x:Name="GlobalBrandButton" Content="Toggle global brand" Click="ToggleGlobalBrand" />
+                    <atom:Button Content="Use local purple" Click="UsePurple" />
+                    <atom:Button Content="Use local Shadcn" Click="UseShadcn" />
+                    <atom:Button Content="Clear override" Click="ClearOverride" />
+                </WrapPanel>
+                <Grid ColumnDefinitions="*,16,*">
+                    <atom:ThemeConfigProvider x:Name="PackingTheme">
+                        <Border Padding="16" Height="262"
+                                CornerRadius="10" BorderThickness="1"
+                                BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                                Background="{atom:SharedTokenResource ColorBgContainer}">
+                            <StackPanel Spacing="11">
+                                <TextBlock Text="Packing station" FontSize="17" FontWeight="SemiBold" />
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Border Width="12" Height="12" CornerRadius="3"
+                                            Background="{atom:SharedTokenResource ColorPrimary}" />
+                                    <TextBlock x:Name="PackingStatus" Text="Inherits application brand" />
+                                </StackPanel>
+                                <atom:Button x:Name="PackingTrigger" Content="Open packing note"
+                                             ButtonType="Primary" HorizontalAlignment="Left" Click="OpenPackingNote" />
+                                <atom:Popup x:Name="PackingPopup" PlacementTarget="{Binding #PackingTrigger}"
+                                            RequestedPlacement="BottomEdgeAlignedLeft" ShouldUseOverlayLayer="True"
+                                            IsLightDismissEnabled="True">
+                                    <Border Width="262" Padding="12" CornerRadius="8" BorderThickness="1"
+                                            BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                                            Background="{atom:SharedTokenResource ColorBgElevated}">
+                                        <StackPanel Spacing="8">
+                                            <TextBlock Text="Packing note" FontWeight="SemiBold" />
+                                            <atom:LineEdit x:Name="PackingNote" Text="Check seal on ORD-1001"
+                                                           AutomationProperties.Name="Packing note"
+                                                           KeyDown="HandleNoteKeyDown" />
+                                            <atom:Button Content="Done" ButtonType="Primary"
+                                                         HorizontalAlignment="Left" Click="ClosePackingNote" />
+                                        </StackPanel>
+                                    </Border>
+                                </atom:Popup>
+                            </StackPanel>
+                        </Border>
+                    </atom:ThemeConfigProvider>
+                    <Border Grid.Column="2" Padding="16" Height="262"
+                            CornerRadius="10" BorderThickness="1"
+                            BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                            Background="{atom:SharedTokenResource ColorBgContainer}">
+                        <StackPanel Spacing="11">
+                            <TextBlock Text="Order queue" FontSize="17" FontWeight="SemiBold" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Border Width="12" Height="12" CornerRadius="3"
+                                        Background="{atom:SharedTokenResource ColorPrimary}" />
+                                <TextBlock x:Name="RootStatus" Text="Application brand: Blue" />
+                            </StackPanel>
+                            <atom:Button Content="Review queue" ButtonType="Primary"
+                                         HorizontalAlignment="Left" Click="ReviewQueue" />
+                            <TextBlock x:Name="QueueStatus" Text="ORD-1001 is ready for review." />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                <TextBlock x:Name="FocusStatus" Text="Open the packing note to check focus."
+                           AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

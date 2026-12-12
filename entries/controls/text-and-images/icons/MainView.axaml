@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:antdicons="https://atomui.net/icons/antdesign"
+             x:Class="AtomUI.ManualExamples.Controls.TextAndImages.Icons.MainView">
+    <UserControl.Resources>
+        <atom:IconTemplate x:Key="SearchGlyph">
+            <antdicons:SearchOutlined />
+        </atom:IconTemplate>
+    </UserControl.Resources>
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24" MaxWidth="592" Spacing="16">
+                <TextBlock Text="Search icons" FontSize="20" FontWeight="SemiBold" />
+                <Grid ColumnDefinitions="*,*,*">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Direct icon" />
+                        <antdicons:SearchOutlined x:Name="Direct" Width="24" Height="24"
+                                                  HorizontalAlignment="Left"
+                                  StrokeBrush="{atom:SharedTokenResource ColorPrimary}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="10">
+                        <TextBlock Text="Presenter" />
+                        <atom:IconPresenter x:Name="Presented" Width="24" Height="24" HorizontalAlignment="Left"
+                                            IconBrush="{atom:SharedTokenResource ColorPrimary}"
+                                            Icon="{antdicons:AntDesignIconProvider SearchOutlined}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="10">
+                        <TextBlock Text="Template" />
+                        <atom:IconTemplatePresenter x:Name="Templated" Width="24" Height="24" HorizontalAlignment="Left"
+                                                    IconBrush="{atom:SharedTokenResource ColorPrimary}"
+                                                    IconTemplate="{StaticResource SearchGlyph}" />
+                    </StackPanel>
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <atom:Button Content="Change size" Click="ChangeSize" />
+                    <TextBlock x:Name="SizeLabel" Text="24 DIP" VerticalAlignment="Center" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

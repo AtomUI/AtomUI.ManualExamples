@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Forms.Basics.MainView">
+    <UserControl.Styles>
+        <!-- AtomUI 6.3.5 lets the decorative frame take keyboard focus on a pointer press.
+             Remove this rule once the package includes the LineEdit template fix. -->
+        <Style Selector="atom|LineEdit:not(:disabled) /template/ :is(Control)#PART_AddOnDecoratedBox">
+            <Setter Property="Focusable" Value="False" />
+        </Style>
+    </UserControl.Styles>
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24" MaxWidth="512" Spacing="20">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Edit order ORD-1001" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock Text="Edit the draft, then submit to see its field values." TextWrapping="Wrap" />
+                </StackPanel>
+
+                <atom:Form x:Name="OrderForm" FormLayout="Vertical"
+                           ValidateTrigger="OnSubmit" IsValidateFeedbackEnabled="True"
+                           Submitted="OnSubmitted" SubmitFailed="OnSubmitFailed"
+                           ResetCompleted="OnResetCompleted">
+                    <atom:FormItem FieldName="name" LabelText="Order name" IsRequired="True">
+                        <atom:FormItem.Validators>
+                            <atom:FormValidatorProvider>
+                                <atom:FormStringNotEmptyValidator Message="Enter an order name." />
+                                <atom:FormStringLengthValidator MaximumLength="24"
+                                                                Message="Use 24 characters or fewer." />
+                            </atom:FormValidatorProvider>
+                        </atom:FormItem.Validators>
+                        <atom:LineEdit x:Name="OrderName" HorizontalAlignment="Stretch"
+                                       AutomationProperties.Name="Order name" />
+                    </atom:FormItem>
+                    <atom:FormItem FieldName="note" LabelText="Review note">
+                        <atom:FormItemDecorator HorizontalAlignment="Stretch">
+                            <atom:LineEdit Width="224"
+                                           AutomationProperties.Name="Review note" />
+                            <atom:FormItemDecorator.Extra>
+                                <TextBlock Text="Internal only" VerticalAlignment="Center" />
+                            </atom:FormItemDecorator.Extra>
+                        </atom:FormItemDecorator>
+                    </atom:FormItem>
+                    <atom:FormActionsItem>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <atom:SubmitButton Content="Submit" />
+                            <atom:ResetButton Content="Reset" />
+                        </StackPanel>
+                    </atom:FormActionsItem>
+                </atom:Form>
+
+                <Border Padding="12" CornerRadius="6"
+                        Background="{atom:SharedTokenResource ColorFillQuaternary}">
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Name="ActionStatus" Text="Draft loaded" FontWeight="SemiBold"
+                                   AutomationProperties.LiveSetting="Polite" />
+                        <TextBlock x:Name="SubmittedValues" Text="No submission yet."
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

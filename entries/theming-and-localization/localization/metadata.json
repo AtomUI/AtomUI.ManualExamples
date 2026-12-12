@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "key": "Localization_OrderLayout",
+  "title": "Localized order details",
+  "description": "Switch order language and regional formats, then compare the same navigation and anchored popup in LTR and RTL.",
+  "entryControlType": "AtomUI.ManualExamples.ThemingAndLocalization.Localization.MainView",
+  "preview": {
+    "width": 840,
+    "height": 490,
+    "supportsDarkMode": false
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    },
+    {
+      "path": "Program.cs",
+      "displayName": "Program.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 30
+    },
+    {
+      "path": "Localization/Order/OrderLangResourceKind.cs",
+      "displayName": "Localization/Order/OrderLangResourceKind.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 40
+    },
+    {
+      "path": "Localization/Order/en-US.xlf",
+      "displayName": "Localization/Order/en-US.xlf",
+      "language": "xml",
+      "primary": false,
+      "order": 50
+    },
+    {
+      "path": "Localization/Order/zh-CN.xlf",
+      "displayName": "Localization/Order/zh-CN.xlf",
+      "language": "xml",
+      "primary": false,
+      "order": 60
+    },
+    {
+      "path": "Localization/Overrides/en-GB.xlf",
+      "displayName": "Localization/Overrides/en-GB.xlf",
+      "language": "xml",
+      "primary": false,
+      "order": 70
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

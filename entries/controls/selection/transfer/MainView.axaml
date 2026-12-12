@@ -11,6 +11,7 @@
             <TextBlock x:Name="ListState" />
             <TextBlock Margin="0,6,0,0" Text="TreeTransfer / move a station by area" FontWeight="SemiBold" />
             <atom:TreeTransfer x:Name="Tree" IsStretchView="True" ListHeight="177"
+                               IsFilterEnabled="True" FilterPlaceholderText="Find a station"
                                SourceTitle="Available by area" TargetTitle="Assigned">
                 <atom:TreeTransfer.SourceView>
                     <atom:TransferTreeView IsDefaultExpandAll="True" />

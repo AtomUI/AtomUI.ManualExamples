@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "key": "Theme_DesignLanguages",
+  "title": "Design languages",
+  "description": "Run one save command across design languages, adjust theme variants, and restore your preference.",
+  "entryControlType": "AtomUI.ManualExamples.ThemingAndLocalization.DesignLanguages.MainView",
+  "preview": {
+    "width": 760,
+    "height": 450,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    },
+    {
+      "path": "Program.cs",
+      "displayName": "Program.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 30
+    },
+    {
+      "path": "ThemePreference.cs",
+      "displayName": "ThemePreference.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 40
+    },
+    {
+      "path": "wwwroot/main.js",
+      "displayName": "wwwroot/main.js",
+      "language": "javascript",
+      "primary": false,
+      "order": 50
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

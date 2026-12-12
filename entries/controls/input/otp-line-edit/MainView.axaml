@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Input.OtpLineEdit.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="14">
+            <TextBlock Text="Verification code" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="Type 482619 or paste A4-82619Z into the first cell." TextWrapping="Wrap" />
+            <atom:OtpLineEdit x:Name="Code" Length="6" InputMode="Numeric" IsAllowClear="True"
+                              CellWidth="42" HorizontalAlignment="Left" Completed="OnCompleted"
+                              AutomationProperties.Name="Six-digit sample code" />
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="Entered" Text="Entered: 0 / 6" />
+                <TextBlock x:Name="Completion" Text="Completed events: 0" AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
+            <TextBlock FontWeight="SemiBold" Text="Character input" />
+            <atom:OtpLineEdit x:Name="Characters" Length="4" InputMode="Text" IsAllowClear="True"
+                              CellWidth="42" HorizontalAlignment="Left"
+                              AutomationProperties.Name="Four-character sample" />
+            <TextBlock x:Name="CharacterCount" Text="Characters entered: 0" />
+            <atom:Button Content="Reset" Click="Reset" HorizontalAlignment="Left" />
+        </StackPanel>
+    </Border>
+</UserControl>

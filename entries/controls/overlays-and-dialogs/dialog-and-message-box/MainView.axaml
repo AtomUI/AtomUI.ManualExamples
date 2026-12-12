@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.OverlaysAndDialogs.DialogAndMessageBox.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock Text="Confirm a dispatch handoff" FontSize="20" FontWeight="SemiBold" />
+                <WrapPanel ItemSpacing="10">
+                    <atom:Button x:Name="DialogAnchor" Content="Open overlay dialog" Click="OpenDialog" />
+                    <atom:Button x:Name="MessageAnchor" Content="Open message box" Click="OpenMessageBox" />
+                </WrapPanel>
+                <Border Padding="16" CornerRadius="8" Background="{atom:SharedTokenResource ColorFillQuaternary}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Order ORD-1001" FontWeight="SemiBold" />
+                        <TextBlock x:Name="ResultText" Text="Result: pending" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

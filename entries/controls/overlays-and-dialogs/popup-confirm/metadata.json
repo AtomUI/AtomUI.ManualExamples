@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "PopupConfirm_ConfirmCancel",
+  "title": "Confirm a dispatch action",
+  "description": "Compare cancellation with confirmation and observe which path executes the archive action.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.OverlaysAndDialogs.PopupConfirm.MainView",
+  "preview": {
+    "width": 640,
+    "height": 354,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

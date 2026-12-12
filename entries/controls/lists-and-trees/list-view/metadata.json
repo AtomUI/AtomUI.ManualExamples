@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "key": "ListView_Groups",
+  "title": "Warehouse shipments",
+  "description": "Select records by key, expand a row detail, and change pages in a grouped shipment list.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.ListsAndTrees.ListView.MainView",
+  "preview": {
+    "width": 640,
+    "height": 505,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    },
+    {
+      "path": "ShipmentRow.cs",
+      "displayName": "ShipmentRow.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 30
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

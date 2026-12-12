@@ -3,21 +3,6 @@
   "libraryKey": "AtomUIManualExamples",
   "entries": [
     {
-      "key": "Button_Basic",
-      "title": "Button Types",
-      "description": "The five basic AtomUI button types.",
-      "category": "Button",
-      "project": "entries/controls/button/basic/AtomUI.ManualExamples.Controls.Button.Basic.csproj",
-      "preview": { "minWidth": 1280, "minHeight": 120 },
-      "source": {
-        "primary": "entries/controls/button/basic/MainView.axaml",
-        "files": [
-          "entries/controls/button/basic/MainView.axaml",
-          "entries/controls/button/basic/MainView.axaml.cs"
-        ]
-      }
-    },
-    {
       "key": "Layout_Responsive",
       "title": "Responsive layout",
       "description": "Resize one container and observe the grid, flex rows, and resolved breakpoint.",
@@ -104,6 +89,25 @@
         "files": [
           "entries/controls/layout/splitter/MainView.axaml",
           "entries/controls/layout/splitter/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "SplitView_Toggle",
+      "title": "Order sidebar",
+      "description": "Open and close an order sidebar and compare the content width in Inline and Overlay modes.",
+      "category": "Layout",
+      "project": "entries/controls/layout/split-view/AtomUI.ManualExamples.Controls.Layout.SplitView.csproj",
+      "preview": {
+        "minWidth": 660,
+        "minHeight": 296
+      },
+      "source": {
+        "primary": "entries/controls/layout/split-view/MainView.axaml",
+        "files": [
+          "entries/controls/layout/split-view/MainView.axaml",
+          "entries/controls/layout/split-view/MainView.axaml.cs",
+          "entries/controls/layout/split-view/Program.cs"
         ]
       }
     },
@@ -396,6 +400,25 @@
       }
     },
     {
+      "key": "OtpLineEdit_Paste",
+      "title": "Verification code",
+      "description": "Type or paste a synthetic code and check filtered digits, completion events, and character input.",
+      "category": "Input",
+      "project": "entries/controls/input/otp-line-edit/AtomUI.ManualExamples.Controls.Input.OtpLineEdit.csproj",
+      "preview": {
+        "minWidth": 660,
+        "minHeight": 402
+      },
+      "source": {
+        "primary": "entries/controls/input/otp-line-edit/MainView.axaml",
+        "files": [
+          "entries/controls/input/otp-line-edit/MainView.axaml",
+          "entries/controls/input/otp-line-edit/MainView.axaml.cs",
+          "entries/controls/input/otp-line-edit/Program.cs"
+        ]
+      }
+    },
+    {
       "key": "NumericInput_Step",
       "title": "Quantity and step limits",
       "description": "Edit a quantity and compare the numeric input with its separate spinner.",
@@ -560,12 +583,12 @@
     {
       "key": "Transfer_MoveItems",
       "title": "Assign packing stations",
-      "description": "Move keyed packing stations between source and target lists and trees.",
+      "description": "Search each side and move keyed packing stations between source and target lists and trees.",
       "category": "Selection",
       "project": "entries/controls/selection/transfer/AtomUI.ManualExamples.Controls.Selection.Transfer.csproj",
       "preview": {
         "minWidth": 760,
-        "minHeight": 730
+        "minHeight": 776
       },
       "source": {
         "primary": "entries/controls/selection/transfer/MainView.axaml",
@@ -699,6 +722,957 @@
           "entries/controls/upload/queue/MainView.axaml",
           "entries/controls/upload/queue/MainView.axaml.cs",
           "entries/controls/upload/queue/SampleUploadTransport.cs"
+        ]
+      }
+    },
+    {
+      "key": "Form_Basics",
+      "title": "Edit an order",
+      "description": "Inspect the initial values, correct a validation error, submit the draft, and reset the form.",
+      "category": "Forms",
+      "project": "entries/controls/forms/basics/AtomUI.ManualExamples.Controls.Forms.Basics.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 450
+      },
+      "source": {
+        "primary": "entries/controls/forms/basics/MainView.axaml",
+        "files": [
+          "entries/controls/forms/basics/MainView.axaml",
+          "entries/controls/forms/basics/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Text_Variants",
+      "title": "Order text",
+      "description": "Select an order number, change the highlight term, and activate a detail link.",
+      "category": "Text and Images",
+      "project": "entries/controls/text-and-images/text/AtomUI.ManualExamples.Controls.TextAndImages.Text.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 455
+      },
+      "source": {
+        "primary": "entries/controls/text-and-images/text/MainView.axaml",
+        "files": [
+          "entries/controls/text-and-images/text/MainView.axaml",
+          "entries/controls/text-and-images/text/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Text_Overflow",
+      "title": "Long warehouse instructions",
+      "description": "Widen and narrow two text viewports, then check when a tooltip is available.",
+      "category": "Text and Images",
+      "project": "entries/controls/text-and-images/long-text/AtomUI.ManualExamples.Controls.TextAndImages.LongText.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 360
+      },
+      "source": {
+        "primary": "entries/controls/text-and-images/long-text/MainView.axaml",
+        "files": [
+          "entries/controls/text-and-images/long-text/MainView.axaml",
+          "entries/controls/text-and-images/long-text/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Icon_Presentation",
+      "title": "Search icons",
+      "description": "Compare a direct icon, a presenter, and a reusable icon template at the same size.",
+      "category": "Text and Images",
+      "project": "entries/controls/text-and-images/icons/AtomUI.ManualExamples.Controls.TextAndImages.Icons.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 320
+      },
+      "source": {
+        "primary": "entries/controls/text-and-images/icons/MainView.axaml",
+        "files": [
+          "entries/controls/text-and-images/icons/MainView.axaml",
+          "entries/controls/text-and-images/icons/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "AsyncImage_Load",
+      "title": "Parcel image loading",
+      "description": "Hold an image in the loading state, simulate a decode failure, and replace the source.",
+      "category": "Text and Images",
+      "project": "entries/controls/text-and-images/async-image/AtomUI.ManualExamples.Controls.TextAndImages.AsyncImage.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 445
+      },
+      "source": {
+        "primary": "entries/controls/text-and-images/async-image/MainView.axaml",
+        "files": [
+          "entries/controls/text-and-images/async-image/MainView.axaml",
+          "entries/controls/text-and-images/async-image/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "ImagePreviewer_Zoom",
+      "title": "Parcel image preview",
+      "description": "Open one parcel image to zoom, or open the group to switch between two views.",
+      "category": "Text and Images",
+      "project": "entries/controls/text-and-images/image-preview/AtomUI.ManualExamples.Controls.TextAndImages.ImagePreview.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 535
+      },
+      "source": {
+        "primary": "entries/controls/text-and-images/image-preview/MainView.axaml",
+        "files": [
+          "entries/controls/text-and-images/image-preview/MainView.axaml",
+          "entries/controls/text-and-images/image-preview/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Avatar_Variants",
+      "title": "Review team avatars",
+      "description": "Compare image, text, icon, and failure fallback, then reveal the folded members.",
+      "category": "Text and Images",
+      "project": "entries/controls/text-and-images/avatar/AtomUI.ManualExamples.Controls.TextAndImages.Avatar.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 365
+      },
+      "source": {
+        "primary": "entries/controls/text-and-images/avatar/MainView.axaml",
+        "files": [
+          "entries/controls/text-and-images/avatar/MainView.axaml",
+          "entries/controls/text-and-images/avatar/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "QrAndWatermark_Render",
+      "title": "Order QR code and draft watermark",
+      "description": "Change the encoded order number and resize the area covered by the draft watermark.",
+      "category": "Text and Images",
+      "project": "entries/controls/text-and-images/qr-and-watermark/AtomUI.ManualExamples.Controls.TextAndImages.QrAndWatermark.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 590
+      },
+      "source": {
+        "primary": "entries/controls/text-and-images/qr-and-watermark/MainView.axaml",
+        "files": [
+          "entries/controls/text-and-images/qr-and-watermark/MainView.axaml",
+          "entries/controls/text-and-images/qr-and-watermark/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "TextMotion_Preview",
+      "title": "Order status motion",
+      "description": "Replay a heading, switch short labels, and stop or reduce motion on a work status.",
+      "category": "Text and Images",
+      "project": "entries/controls/text-and-images/text-motion/AtomUI.ManualExamples.Controls.TextAndImages.TextMotion.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 470
+      },
+      "source": {
+        "primary": "entries/controls/text-and-images/text-motion/MainView.axaml",
+        "files": [
+          "entries/controls/text-and-images/text-motion/MainView.axaml",
+          "entries/controls/text-and-images/text-motion/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "CardAndGroup_Content",
+      "title": "Packing review",
+      "description": "Toggle the order notes, mark the card as reviewed, and move the title of the input group.",
+      "category": "Content Display",
+      "project": "entries/controls/content-display/card-and-group-box/AtomUI.ManualExamples.Controls.ContentDisplay.CardAndGroupBox.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 560
+      },
+      "source": {
+        "primary": "entries/controls/content-display/card-and-group-box/MainView.axaml",
+        "files": [
+          "entries/controls/content-display/card-and-group-box/MainView.axaml",
+          "entries/controls/content-display/card-and-group-box/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Descriptions_FieldLayout",
+      "title": "Order fields",
+      "description": "Compare a two-column description list with the same fields in a narrow layout.",
+      "category": "Content Display",
+      "project": "entries/controls/content-display/descriptions/AtomUI.ManualExamples.Controls.ContentDisplay.Descriptions.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 595
+      },
+      "source": {
+        "primary": "entries/controls/content-display/descriptions/MainView.axaml",
+        "files": [
+          "entries/controls/content-display/descriptions/MainView.axaml",
+          "entries/controls/content-display/descriptions/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "ExpanderCollapse_Toggle",
+      "title": "Packing panels",
+      "description": "Keep a check value while folding one region, then compare multi-open and accordion panels.",
+      "category": "Content Display",
+      "project": "entries/controls/content-display/expand-and-collapse/AtomUI.ManualExamples.Controls.ContentDisplay.ExpandAndCollapse.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 520
+      },
+      "source": {
+        "primary": "entries/controls/content-display/expand-and-collapse/MainView.axaml",
+        "files": [
+          "entries/controls/content-display/expand-and-collapse/MainView.axaml",
+          "entries/controls/content-display/expand-and-collapse/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Tag_Selection",
+      "title": "Order tags",
+      "description": "Remove a temporary notice, compare active and disabled tags, and inspect the selected option keys.",
+      "category": "Content Display",
+      "project": "entries/controls/content-display/tag/AtomUI.ManualExamples.Controls.ContentDisplay.Tag.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 405
+      },
+      "source": {
+        "primary": "entries/controls/content-display/tag/MainView.axaml",
+        "files": [
+          "entries/controls/content-display/tag/MainView.axaml",
+          "entries/controls/content-display/tag/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Badge_Targets",
+      "title": "Warehouse signals",
+      "description": "Cycle a queue count, toggle a scanner status dot, and resize the card under a ribbon.",
+      "category": "Content Display",
+      "project": "entries/controls/content-display/badge/AtomUI.ManualExamples.Controls.ContentDisplay.Badge.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 430
+      },
+      "source": {
+        "primary": "entries/controls/content-display/badge/MainView.axaml",
+        "files": [
+          "entries/controls/content-display/badge/MainView.axaml",
+          "entries/controls/content-display/badge/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Statistic_Variants",
+      "title": "Warehouse statistics",
+      "description": "Change a formatted weight, animate a packed total, and run a five-second countdown.",
+      "category": "Content Display",
+      "project": "entries/controls/content-display/statistic/AtomUI.ManualExamples.Controls.ContentDisplay.Statistic.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 380
+      },
+      "source": {
+        "primary": "entries/controls/content-display/statistic/MainView.axaml",
+        "files": [
+          "entries/controls/content-display/statistic/MainView.axaml",
+          "entries/controls/content-display/statistic/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Carousel_Navigation",
+      "title": "Dispatch carousel",
+      "description": "Switch two pages using the arrows, then compare autoplay with and without a pointer press on a page.",
+      "category": "Content Display",
+      "project": "entries/controls/content-display/carousel/AtomUI.ManualExamples.Controls.ContentDisplay.Carousel.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 420
+      },
+      "source": {
+        "primary": "entries/controls/content-display/carousel/MainView.axaml",
+        "files": [
+          "entries/controls/content-display/carousel/MainView.axaml",
+          "entries/controls/content-display/carousel/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Timeline_Events",
+      "title": "Dispatch timeline",
+      "description": "Read three ordered events, mark the parcel loaded, and alternate the layout around the rail.",
+      "category": "Content Display",
+      "project": "entries/controls/content-display/timeline/AtomUI.ManualExamples.Controls.ContentDisplay.Timeline.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 400
+      },
+      "source": {
+        "primary": "entries/controls/content-display/timeline/MainView.axaml",
+        "files": [
+          "entries/controls/content-display/timeline/MainView.axaml",
+          "entries/controls/content-display/timeline/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "BorderBeam_States",
+      "title": "Review card border",
+      "description": "Watch the moving border, switch to a stationary beam, then hide the effect without hiding the card.",
+      "category": "Content Display",
+      "project": "entries/controls/content-display/border-beam/AtomUI.ManualExamples.Controls.ContentDisplay.BorderBeam.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 405
+      },
+      "source": {
+        "primary": "entries/controls/content-display/border-beam/MainView.axaml",
+        "files": [
+          "entries/controls/content-display/border-beam/MainView.axaml",
+          "entries/controls/content-display/border-beam/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "ListBox_Selection",
+      "title": "Choose a review queue",
+      "description": "Use the keyboard to select a queue, then compare the selected row with a disabled row.",
+      "category": "Lists and Trees",
+      "project": "entries/controls/lists-and-trees/list-box/AtomUI.ManualExamples.Controls.ListsAndTrees.ListBox.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 408
+      },
+      "source": {
+        "primary": "entries/controls/lists-and-trees/list-box/MainView.axaml",
+        "files": [
+          "entries/controls/lists-and-trees/list-box/MainView.axaml",
+          "entries/controls/lists-and-trees/list-box/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "ListView_Groups",
+      "title": "Warehouse shipments",
+      "description": "Select records by key, expand a row detail, and change pages in a grouped shipment list.",
+      "category": "Lists and Trees",
+      "project": "entries/controls/lists-and-trees/list-view/AtomUI.ManualExamples.Controls.ListsAndTrees.ListView.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 505
+      },
+      "source": {
+        "primary": "entries/controls/lists-and-trees/list-view/MainView.axaml",
+        "files": [
+          "entries/controls/lists-and-trees/list-view/MainView.axaml",
+          "entries/controls/lists-and-trees/list-view/MainView.axaml.cs",
+          "entries/controls/lists-and-trees/list-view/ShipmentRow.cs"
+        ]
+      }
+    },
+    {
+      "key": "TreeView_LazySelection",
+      "title": "Load warehouse routes",
+      "description": "Expand the same branch while its loader is held, then release the children and select one with the keyboard.",
+      "category": "Lists and Trees",
+      "project": "entries/controls/lists-and-trees/tree-view/AtomUI.ManualExamples.Controls.ListsAndTrees.TreeView.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 465
+      },
+      "source": {
+        "primary": "entries/controls/lists-and-trees/tree-view/MainView.axaml",
+        "files": [
+          "entries/controls/lists-and-trees/tree-view/MainView.axaml",
+          "entries/controls/lists-and-trees/tree-view/MainView.axaml.cs",
+          "entries/controls/lists-and-trees/tree-view/RouteLoader.cs"
+        ]
+      }
+    },
+    {
+      "key": "FloatableTreeView_Open",
+      "title": "Dock route flyout",
+      "description": "Open an anchored tree, choose a dock, and check which route persists after the popup closes.",
+      "category": "Lists and Trees",
+      "project": "entries/controls/lists-and-trees/floatable-tree-view/AtomUI.ManualExamples.Controls.ListsAndTrees.FloatableTreeView.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 413
+      },
+      "source": {
+        "primary": "entries/controls/lists-and-trees/floatable-tree-view/MainView.axaml",
+        "files": [
+          "entries/controls/lists-and-trees/floatable-tree-view/MainView.axaml",
+          "entries/controls/lists-and-trees/floatable-tree-view/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "DataGrid_Basics",
+      "title": "Warehouse orders",
+      "description": "Load the first three orders by stable keys and append one new order.",
+      "category": "Data Grid",
+      "project": "entries/controls/data-grid/basic/AtomUI.ManualExamples.Controls.DataGrid.Basics.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 430
+      },
+      "source": {
+        "primary": "entries/controls/data-grid/basic/MainView.axaml",
+        "files": [
+          "entries/controls/data-grid/basic/MainView.axaml",
+          "entries/controls/data-grid/basic/MainView.axaml.cs",
+          "entries/controls/data-grid/basic/OrderRow.cs"
+        ]
+      }
+    },
+    {
+      "key": "DataGrid_Columns",
+      "title": "Order columns",
+      "description": "Compare the text, numeric, checkbox, and template columns, then scroll with the order key frozen.",
+      "category": "Data Grid",
+      "project": "entries/controls/data-grid/columns-and-headers/AtomUI.ManualExamples.Controls.DataGrid.Columns.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 430
+      },
+      "source": {
+        "primary": "entries/controls/data-grid/columns-and-headers/MainView.axaml",
+        "files": [
+          "entries/controls/data-grid/columns-and-headers/MainView.axaml",
+          "entries/controls/data-grid/columns-and-headers/MainView.axaml.cs",
+          "entries/controls/data-grid/columns-and-headers/OrderRow.cs"
+        ]
+      }
+    },
+    {
+      "key": "DataGrid_Selection",
+      "title": "Order selection",
+      "description": "Move the current cell with the keyboard and toggle a row with the selection column.",
+      "category": "Data Grid",
+      "project": "entries/controls/data-grid/selection-and-navigation/AtomUI.ManualExamples.Controls.DataGrid.Selection.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 390
+      },
+      "source": {
+        "primary": "entries/controls/data-grid/selection-and-navigation/MainView.axaml",
+        "files": [
+          "entries/controls/data-grid/selection-and-navigation/MainView.axaml",
+          "entries/controls/data-grid/selection-and-navigation/MainView.axaml.cs",
+          "entries/controls/data-grid/selection-and-navigation/OrderRow.cs"
+        ]
+      }
+    },
+    {
+      "key": "DataGrid_RowEditing",
+      "title": "Edit order names",
+      "description": "Edit the first row, cancel a draft, and recover from a rejected commit.",
+      "category": "Data Grid",
+      "project": "entries/controls/data-grid/row-editing/AtomUI.ManualExamples.Controls.DataGrid.RowEditing.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 455
+      },
+      "source": {
+        "primary": "entries/controls/data-grid/row-editing/MainView.axaml",
+        "files": [
+          "entries/controls/data-grid/row-editing/MainView.axaml",
+          "entries/controls/data-grid/row-editing/MainView.axaml.cs",
+          "entries/controls/data-grid/row-editing/OrderRow.cs"
+        ]
+      }
+    },
+    {
+      "key": "DataGrid_RowDetails",
+      "title": "Dispatch details",
+      "description": "Expand order details and drag a row to a new position while keeping its key.",
+      "category": "Data Grid",
+      "project": "entries/controls/data-grid/row-details-and-order/AtomUI.ManualExamples.Controls.DataGrid.RowDetails.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 420
+      },
+      "source": {
+        "primary": "entries/controls/data-grid/row-details-and-order/MainView.axaml",
+        "files": [
+          "entries/controls/data-grid/row-details-and-order/MainView.axaml",
+          "entries/controls/data-grid/row-details-and-order/MainView.axaml.cs",
+          "entries/controls/data-grid/row-details-and-order/OrderRow.cs"
+        ]
+      }
+    },
+    {
+      "key": "DataGrid_RangeQuery",
+      "title": "Query warehouse orders",
+      "description": "Scroll through requested ranges, filter and sort data, and compare a late reply with the active query.",
+      "category": "Data Grid",
+      "project": "entries/controls/data-grid/remote-source/AtomUI.ManualExamples.Controls.DataGrid.RangeQuery.csproj",
+      "preview": {
+        "minWidth": 720,
+        "minHeight": 555
+      },
+      "source": {
+        "primary": "entries/controls/data-grid/remote-source/MainView.axaml",
+        "files": [
+          "entries/controls/data-grid/remote-source/MainView.axaml",
+          "entries/controls/data-grid/remote-source/MainView.axaml.cs",
+          "entries/controls/data-grid/remote-source/OrderRow.cs",
+          "entries/controls/data-grid/remote-source/SampleRangeSource.cs"
+        ]
+      }
+    },
+    {
+      "key": "DataGrid_Appearance",
+      "title": "Order grid appearance",
+      "description": "Toggle styles on the grid header and body cells, then check status templates and keyboard focus.",
+      "category": "Data Grid",
+      "project": "entries/controls/data-grid/appearance/AtomUI.ManualExamples.Controls.DataGrid.Appearance.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 445
+      },
+      "source": {
+        "primary": "entries/controls/data-grid/appearance/MainView.axaml",
+        "files": [
+          "entries/controls/data-grid/appearance/MainView.axaml",
+          "entries/controls/data-grid/appearance/MainView.axaml.cs",
+          "entries/controls/data-grid/appearance/OrderRow.cs"
+        ]
+      }
+    },
+    {
+      "key": "LoadingAndSkeleton_State",
+      "title": "Load a dispatch order",
+      "description": "Refresh existing dispatch data and compare a first-load skeleton in a side-by-side panel.",
+      "category": "Loading and Feedback",
+      "project": "entries/controls/loading-and-feedback/loading-and-skeleton/AtomUI.ManualExamples.Controls.LoadingAndFeedback.LoadingAndSkeleton.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 355
+      },
+      "source": {
+        "primary": "entries/controls/loading-and-feedback/loading-and-skeleton/MainView.axaml",
+        "files": [
+          "entries/controls/loading-and-feedback/loading-and-skeleton/MainView.axaml",
+          "entries/controls/loading-and-feedback/loading-and-skeleton/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Progress_Variants",
+      "title": "Dispatch progress",
+      "description": "Compare four indicators at the same value, change the line direction, and mark an interruption.",
+      "category": "Loading and Feedback",
+      "project": "entries/controls/loading-and-feedback/progress/AtomUI.ManualExamples.Controls.LoadingAndFeedback.Progress.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 456
+      },
+      "source": {
+        "primary": "entries/controls/loading-and-feedback/progress/MainView.axaml",
+        "files": [
+          "entries/controls/loading-and-feedback/progress/MainView.axaml",
+          "entries/controls/loading-and-feedback/progress/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "EmptyAndResult_States",
+      "title": "Dispatch search and export",
+      "description": "Recover from an empty search and retry a failed manifest export to reach success.",
+      "category": "Loading and Feedback",
+      "project": "entries/controls/loading-and-feedback/empty-and-result/AtomUI.ManualExamples.Controls.LoadingAndFeedback.EmptyAndResult.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 478
+      },
+      "source": {
+        "primary": "entries/controls/loading-and-feedback/empty-and-result/MainView.axaml",
+        "files": [
+          "entries/controls/loading-and-feedback/empty-and-result/MainView.axaml",
+          "entries/controls/loading-and-feedback/empty-and-result/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Alert_Actions",
+      "title": "Dispatch warning",
+      "description": "Open the seal instructions from an alert, dismiss the alert, and check that the order stays available.",
+      "category": "Loading and Feedback",
+      "project": "entries/controls/loading-and-feedback/alert/AtomUI.ManualExamples.Controls.LoadingAndFeedback.Alert.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 372
+      },
+      "source": {
+        "primary": "entries/controls/loading-and-feedback/alert/MainView.axaml",
+        "files": [
+          "entries/controls/loading-and-feedback/alert/MainView.axaml",
+          "entries/controls/loading-and-feedback/alert/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "MessageNotification_Display",
+      "title": "Dispatch feedback",
+      "description": "Publish a short message near the top and compare a persistent action notice with a timed notice.",
+      "category": "Loading and Feedback",
+      "project": "entries/controls/loading-and-feedback/message-and-notification/AtomUI.ManualExamples.Controls.LoadingAndFeedback.MessageAndNotification.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 460
+      },
+      "source": {
+        "primary": "entries/controls/loading-and-feedback/message-and-notification/MainView.axaml",
+        "files": [
+          "entries/controls/loading-and-feedback/message-and-notification/MainView.axaml",
+          "entries/controls/loading-and-feedback/message-and-notification/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Tour_StepNavigation",
+      "title": "Guide a dispatch review",
+      "description": "Navigate between three targets, close or finish the tour, and replay with text step indicators.",
+      "category": "Loading and Feedback",
+      "project": "entries/controls/loading-and-feedback/tour/AtomUI.ManualExamples.Controls.LoadingAndFeedback.Tour.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 468
+      },
+      "source": {
+        "primary": "entries/controls/loading-and-feedback/tour/MainView.axaml",
+        "files": [
+          "entries/controls/loading-and-feedback/tour/MainView.axaml",
+          "entries/controls/loading-and-feedback/tour/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "ToolTip_Trigger",
+      "title": "Dispatch tooltips",
+      "description": "Reveal a hint next to its anchor by hovering or moving keyboard focus, and dismiss it by leaving the anchor.",
+      "category": "Overlays and Dialogs",
+      "project": "entries/controls/overlays-and-dialogs/tooltip/AtomUI.ManualExamples.Controls.OverlaysAndDialogs.ToolTip.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 325
+      },
+      "source": {
+        "primary": "entries/controls/overlays-and-dialogs/tooltip/MainView.axaml",
+        "files": [
+          "entries/controls/overlays-and-dialogs/tooltip/MainView.axaml",
+          "entries/controls/overlays-and-dialogs/tooltip/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Popup_AnchorAndFocus",
+      "title": "Dispatch note popups",
+      "description": "Compare a raw Popup with a hosted Flyout and verify keyboard input and focus after closing.",
+      "category": "Overlays and Dialogs",
+      "project": "entries/controls/overlays-and-dialogs/popups-and-flyouts/AtomUI.ManualExamples.Controls.OverlaysAndDialogs.PopupsAndFlyouts.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 414
+      },
+      "source": {
+        "primary": "entries/controls/overlays-and-dialogs/popups-and-flyouts/MainView.axaml",
+        "files": [
+          "entries/controls/overlays-and-dialogs/popups-and-flyouts/MainView.axaml",
+          "entries/controls/overlays-and-dialogs/popups-and-flyouts/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Flyout_MenuAndTree",
+      "title": "Dispatch actions and routes",
+      "description": "Choose a command from a menu, then expand a route tree and choose a leaf beside its own trigger.",
+      "category": "Overlays and Dialogs",
+      "project": "entries/controls/overlays-and-dialogs/menu-and-tree-flyouts/AtomUI.ManualExamples.Controls.OverlaysAndDialogs.MenuAndTreeFlyouts.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 454
+      },
+      "source": {
+        "primary": "entries/controls/overlays-and-dialogs/menu-and-tree-flyouts/MainView.axaml",
+        "files": [
+          "entries/controls/overlays-and-dialogs/menu-and-tree-flyouts/MainView.axaml",
+          "entries/controls/overlays-and-dialogs/menu-and-tree-flyouts/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "PopupConfirm_ConfirmCancel",
+      "title": "Confirm a dispatch action",
+      "description": "Compare cancellation with confirmation and observe which path executes the archive action.",
+      "category": "Overlays and Dialogs",
+      "project": "entries/controls/overlays-and-dialogs/popup-confirm/AtomUI.ManualExamples.Controls.OverlaysAndDialogs.PopupConfirm.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 354
+      },
+      "source": {
+        "primary": "entries/controls/overlays-and-dialogs/popup-confirm/MainView.axaml",
+        "files": [
+          "entries/controls/overlays-and-dialogs/popup-confirm/MainView.axaml",
+          "entries/controls/overlays-and-dialogs/popup-confirm/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Drawer_OpenClose",
+      "title": "Dispatch workspace",
+      "description": "Open a local drawer, check nested push and restore, then drag a bottom sheet and read the bound state.",
+      "category": "Overlays and Dialogs",
+      "project": "entries/controls/overlays-and-dialogs/drawer/AtomUI.ManualExamples.Controls.OverlaysAndDialogs.Drawer.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 480
+      },
+      "source": {
+        "primary": "entries/controls/overlays-and-dialogs/drawer/MainView.axaml",
+        "files": [
+          "entries/controls/overlays-and-dialogs/drawer/MainView.axaml",
+          "entries/controls/overlays-and-dialogs/drawer/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Dialog_OverlayResult",
+      "title": "Confirm a dispatch handoff",
+      "description": "Await an overlay dialog result, retry an async close check, and read a message-box result.",
+      "category": "Overlays and Dialogs",
+      "project": "entries/controls/overlays-and-dialogs/dialog-and-message-box/AtomUI.ManualExamples.Controls.OverlaysAndDialogs.DialogAndMessageBox.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 459
+      },
+      "source": {
+        "primary": "entries/controls/overlays-and-dialogs/dialog-and-message-box/MainView.axaml",
+        "files": [
+          "entries/controls/overlays-and-dialogs/dialog-and-message-box/MainView.axaml",
+          "entries/controls/overlays-and-dialogs/dialog-and-message-box/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Splash_Inline",
+      "title": "Dispatch startup progress",
+      "description": "Switch between indeterminate progress, a measured step, and an error you can dismiss.",
+      "category": "Desktop Windows",
+      "project": "entries/controls/desktop-windows/splash/AtomUI.ManualExamples.Controls.DesktopWindows.Splash.csproj",
+      "preview": {
+        "minWidth": 640,
+        "minHeight": 376
+      },
+      "source": {
+        "primary": "entries/controls/desktop-windows/splash/MainView.axaml",
+        "files": [
+          "entries/controls/desktop-windows/splash/MainView.axaml",
+          "entries/controls/desktop-windows/splash/MainView.axaml.cs"
+        ]
+      }
+    },
+    {
+      "key": "Theme_DesignLanguages",
+      "title": "Design languages",
+      "description": "Run one save command across design languages, adjust theme variants, and restore your preference.",
+      "category": "Theming and Localization",
+      "project": "entries/theming-and-localization/design-languages/AtomUI.ManualExamples.ThemingAndLocalization.DesignLanguages.csproj",
+      "preview": {
+        "minWidth": 760,
+        "minHeight": 450
+      },
+      "source": {
+        "primary": "entries/theming-and-localization/design-languages/MainView.axaml",
+        "files": [
+          "entries/theming-and-localization/design-languages/MainView.axaml",
+          "entries/theming-and-localization/design-languages/MainView.axaml.cs",
+          "entries/theming-and-localization/design-languages/Program.cs",
+          "entries/theming-and-localization/design-languages/ThemePreference.cs",
+          "entries/theming-and-localization/design-languages/wwwroot/main.js"
+        ]
+      }
+    },
+    {
+      "key": "Theme_ScopedOverride",
+      "title": "Scoped themes",
+      "description": "Change the application brand, override one region, and inspect the theme and focus of its popup.",
+      "category": "Theming and Localization",
+      "project": "entries/theming-and-localization/scoped-theme/AtomUI.ManualExamples.ThemingAndLocalization.ScopedTheme.csproj",
+      "preview": {
+        "minWidth": 800,
+        "minHeight": 440
+      },
+      "source": {
+        "primary": "entries/theming-and-localization/scoped-theme/MainView.axaml",
+        "files": [
+          "entries/theming-and-localization/scoped-theme/MainView.axaml",
+          "entries/theming-and-localization/scoped-theme/MainView.axaml.cs",
+          "entries/theming-and-localization/scoped-theme/Program.cs"
+        ]
+      }
+    },
+    {
+      "key": "Theme_SemanticParts",
+      "title": "Semantic parts and templates",
+      "description": "Style button content and a confirmation surface, then verify the same command in a replacement template.",
+      "category": "Theming and Localization",
+      "project": "entries/theming-and-localization/semantic-parts/AtomUI.ManualExamples.ThemingAndLocalization.SemanticParts.csproj",
+      "preview": {
+        "minWidth": 800,
+        "minHeight": 450
+      },
+      "source": {
+        "primary": "entries/theming-and-localization/semantic-parts/MainView.axaml",
+        "files": [
+          "entries/theming-and-localization/semantic-parts/MainView.axaml",
+          "entries/theming-and-localization/semantic-parts/MainView.axaml.cs",
+          "entries/theming-and-localization/semantic-parts/Program.cs"
+        ]
+      }
+    },
+    {
+      "key": "Theme_MotionLifecycle",
+      "title": "Motion and transitions",
+      "description": "Open and close an animated note, reduce motion, and interrupt or detach a playing card.",
+      "category": "Theming and Localization",
+      "project": "entries/theming-and-localization/motion-and-transitions/AtomUI.ManualExamples.ThemingAndLocalization.MotionAndTransitions.csproj",
+      "preview": {
+        "minWidth": 800,
+        "minHeight": 420
+      },
+      "source": {
+        "primary": "entries/theming-and-localization/motion-and-transitions/MainView.axaml",
+        "files": [
+          "entries/theming-and-localization/motion-and-transitions/MainView.axaml",
+          "entries/theming-and-localization/motion-and-transitions/MainView.axaml.cs",
+          "entries/theming-and-localization/motion-and-transitions/Program.cs"
+        ]
+      }
+    },
+    {
+      "key": "Theme_FontsAndIcons",
+      "title": "Fonts and icons",
+      "description": "Inspect Latin and Han glyphs, vary size and line height, and activate a named search icon.",
+      "category": "Theming and Localization",
+      "project": "entries/theming-and-localization/fonts-and-icons/AtomUI.ManualExamples.ThemingAndLocalization.FontsAndIcons.csproj",
+      "preview": {
+        "minWidth": 800,
+        "minHeight": 414
+      },
+      "source": {
+        "primary": "entries/theming-and-localization/fonts-and-icons/MainView.axaml",
+        "files": [
+          "entries/theming-and-localization/fonts-and-icons/MainView.axaml",
+          "entries/theming-and-localization/fonts-and-icons/MainView.axaml.cs",
+          "entries/theming-and-localization/fonts-and-icons/Program.cs"
+        ]
+      }
+    },
+    {
+      "key": "Localization_OrderLayout",
+      "title": "Localized order details",
+      "description": "Switch order language and regional formats, then compare the same navigation and anchored popup in LTR and RTL.",
+      "category": "Theming and Localization",
+      "project": "entries/theming-and-localization/localization/AtomUI.ManualExamples.ThemingAndLocalization.Localization.csproj",
+      "preview": {
+        "minWidth": 840,
+        "minHeight": 490
+      },
+      "source": {
+        "primary": "entries/theming-and-localization/localization/MainView.axaml",
+        "files": [
+          "entries/theming-and-localization/localization/MainView.axaml",
+          "entries/theming-and-localization/localization/MainView.axaml.cs",
+          "entries/theming-and-localization/localization/Program.cs",
+          "entries/theming-and-localization/localization/Localization/Order/OrderLangResourceKind.cs",
+          "entries/theming-and-localization/localization/Localization/Order/en-US.xlf",
+          "entries/theming-and-localization/localization/Localization/Order/zh-CN.xlf",
+          "entries/theming-and-localization/localization/Localization/Overrides/en-GB.xlf"
+        ]
+      }
+    },
+    {
+      "key": "OrderWorkbench_Query",
+      "title": "Order query workbench",
+      "description": "Search three orders by name and date, switch pages, and check query cancellation, retry and restored filters.",
+      "category": "Order Workbench",
+      "project": "entries/order-workbench/query/AtomUI.ManualExamples.OrderWorkbench.Query.csproj",
+      "preview": {
+        "minWidth": 880,
+        "minHeight": 510
+      },
+      "source": {
+        "primary": "entries/order-workbench/query/MainView.axaml",
+        "files": [
+          "entries/order-workbench/query/MainView.axaml",
+          "entries/order-workbench/query/MainView.axaml.cs",
+          "entries/order-workbench/query/Program.cs",
+          "entries/order-workbench/query/Models/Order.cs",
+          "entries/order-workbench/query/Models/OrderSamples.cs",
+          "entries/order-workbench/query/Services/OrderQueries.cs"
+        ]
+      }
+    },
+    {
+      "key": "Order_Edit",
+      "title": "Order editing workbench",
+      "description": "Open a local drawer, check draft fields, cancel or save, and scroll a long form while keeping the order list visible.",
+      "category": "Order Workbench",
+      "project": "entries/order-workbench/edit/AtomUI.ManualExamples.OrderWorkbench.Edit.csproj",
+      "preview": {
+        "minWidth": 1200,
+        "minHeight": 540
+      },
+      "source": {
+        "primary": "entries/order-workbench/edit/MainView.axaml",
+        "files": [
+          "entries/order-workbench/edit/MainView.axaml",
+          "entries/order-workbench/edit/MainView.axaml.cs",
+          "entries/order-workbench/edit/MainView.OrderEditing.cs",
+          "entries/order-workbench/edit/Program.cs",
+          "entries/order-workbench/edit/Models/Order.cs",
+          "entries/order-workbench/edit/Models/OrderSamples.cs",
+          "entries/order-workbench/edit/Services/OrderQueries.cs"
+        ]
+      }
+    },
+    {
+      "key": "AI_ConversationStream",
+      "title": "Order assistant",
+      "description": "Follow a local streaming reply, stop it, retry a failed turn and switch between two independent conversations.",
+      "category": "AI Support",
+      "project": "entries/ai-support/conversation-stream/AtomUI.ManualExamples.AISupport.ConversationStream.csproj",
+      "preview": {
+        "minWidth": 720,
+        "minHeight": 502
+      },
+      "source": {
+        "primary": "entries/ai-support/conversation-stream/MainView.axaml",
+        "files": [
+          "entries/ai-support/conversation-stream/MainView.axaml",
+          "entries/ai-support/conversation-stream/MainView.axaml.cs",
+          "entries/ai-support/conversation-stream/ReplySource.cs",
+          "entries/ai-support/conversation-stream/Program.cs"
         ]
       }
     }

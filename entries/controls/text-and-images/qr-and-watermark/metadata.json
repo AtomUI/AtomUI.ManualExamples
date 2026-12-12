@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "QrAndWatermark_Render",
+  "title": "Order QR code and draft watermark",
+  "description": "Change the encoded order number and resize the area covered by the draft watermark.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.TextAndImages.QrAndWatermark.MainView",
+  "preview": {
+    "width": 640,
+    "height": 590,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

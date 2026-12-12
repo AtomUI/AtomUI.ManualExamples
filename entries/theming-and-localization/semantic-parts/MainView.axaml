@@ -1,0 +1,122 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:local="using:AtomUI.ManualExamples.ThemingAndLocalization.SemanticParts"
+             x:Class="AtomUI.ManualExamples.ThemingAndLocalization.SemanticParts.MainView"
+             x:DataType="local:MainView">
+    <UserControl.Resources>
+        <ControlTheme x:Key="ReviewButtonTheme" TargetType="atom:Button">
+            <Setter Property="Background" Value="{atom:SharedTokenResource ColorBgContainer}" />
+            <Setter Property="BorderBrush" Value="{atom:SharedTokenResource ColorBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Classes.semantic-content="True"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          Padding="{TemplateBinding Padding}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          RecognizesAccessKey="True" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{atom:SharedTokenResource ColorFillTertiary}" />
+            </Style>
+            <Style Selector="^:pressed">
+                <Setter Property="Background" Value="{atom:SharedTokenResource ColorFillSecondary}" />
+            </Style>
+            <Style Selector="^:focus-visible">
+                <Setter Property="BorderBrush" Value="{atom:SharedTokenResource ColorPrimary}" />
+            </Style>
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.45" />
+            </Style>
+        </ControlTheme>
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <Style Selector="atom|Button.review-label">
+            <atom:ButtonContentStyle x:SetterTargetType="ContentPresenter">
+                <Setter Property="Foreground" Value="#7544C6" />
+                <Setter Property="FontWeight" Value="Bold" />
+            </atom:ButtonContentStyle>
+        </Style>
+        <Style Selector="atom|PopupConfirm.review-confirmation">
+            <atom:PopupConfirmPopupContainerStyle x:SetterTargetType="Border">
+                <Setter Property="Background" Value="#F3EDFF" />
+                <Setter Property="BorderBrush" Value="#7544C6" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="16" />
+            </atom:PopupConfirmPopupContainerStyle>
+        </Style>
+    </UserControl.Styles>
+
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="Order review controls" FontSize="22" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="ORD-1001"
+                               Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                </Grid>
+                <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <atom:Button Content="Ant Design" Click="SelectAntDesign" />
+                    <atom:Button Content="Shadcn" Click="SelectShadcn" />
+                    <atom:Button Content="Toggle content style" Click="ToggleContentStyle" />
+                    <atom:Button Content="Toggle template" Click="ToggleTemplate" />
+                </WrapPanel>
+                <TextBlock x:Name="LanguageStatus" Text="Active language: Ant Design"
+                           AutomationProperties.LiveSetting="Polite" />
+                <Grid ColumnDefinitions="*,16,*">
+                    <Border Padding="16" CornerRadius="8" BorderThickness="1"
+                            BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Style target" FontWeight="SemiBold" />
+                            <atom:Button x:Name="TargetButton" Content="Review order" Width="150"
+                                         HorizontalAlignment="Left"
+                                         AutomationProperties.Name="Review order, style target"
+                                         Tag="Style target" GotFocus="ReportReviewFocus"
+                                         Command="{Binding ReviewOrder}" CommandParameter="Style target" />
+                            <TextBlock x:Name="TemplateStatus" Text="Uses the language template" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Padding="16" CornerRadius="8" BorderThickness="1"
+                            BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Reference" FontWeight="SemiBold" />
+                            <atom:Button x:Name="ReferenceButton" Content="Review order" Width="150"
+                                         HorizontalAlignment="Left"
+                                         AutomationProperties.Name="Review order, reference"
+                                         Tag="Reference" GotFocus="ReportReviewFocus"
+                                         Command="{Binding ReviewOrder}" CommandParameter="Reference" />
+                            <TextBlock Text="Uses the language template" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="18">
+                    <TextBlock x:Name="ReviewStatus" Text="Reviews: 0" AutomationProperties.LiveSetting="Polite" />
+                    <TextBlock x:Name="FocusStatus" Text="Use Tab to reach a review button." />
+                </StackPanel>
+                <atom:PopupConfirm x:Name="Confirmation" Classes="review-confirmation"
+                                   HorizontalAlignment="Left" Trigger="Click"
+                                   Placement="RightEdgeAlignedTop" ShouldUseOverlayPopup="True"
+                                   IsArrowVisible="False" Title="Mark this order reviewed?"
+                                   ConfirmContent="Update the review status for ORD-1001."
+                                   OkText="Confirm review" CancelText="Cancel"
+                                   Confirmed="ConfirmReview" Cancelled="CancelReview">
+                    <atom:Button Content="Open confirmation" />
+                </atom:PopupConfirm>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

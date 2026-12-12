@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:local="using:AtomUI.ManualExamples.Controls.DataGrid.RowEditing"
+             x:Class="AtomUI.ManualExamples.Controls.DataGrid.RowEditing.MainView">
+    <UserControl.Styles>
+        <!-- Keep pointer focus on the cell editor until the 6.3.5 frame fix ships. -->
+        <Style Selector="atom|LineEdit#CellTextBox:not(:disabled) /template/ :is(Control)#PART_AddOnDecoratedBox">
+            <Setter Property="Focusable" Value="False" />
+        </Style>
+    </UserControl.Styles>
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="12">
+                <TextBlock Text="Edit order names" FontSize="20" FontWeight="SemiBold" />
+                <atom:Button Content="Reject next save" Click="RejectNextSave" HorizontalAlignment="Left" />
+                <atom:DataGrid x:Name="Orders" x:DataType="local:OrderRow" Height="210"
+                               AutoGenerateColumns="False" IsFrameBorderVisible="True"
+                           EditCommitFailed="ReadFailure" RowEditEnding="KeepDraftWhileFocusLeaves"
+                           RowEditEnded="ReadEditEnded">
+                    <atom:DataGrid.Columns>
+                        <atom:DataGridTextColumn Header="Order" Width="126" IsReadOnly="True"
+                                                 FieldId="{x:Static local:OrderRow.NumberField}" Binding="{Binding OrderNumber}" />
+                        <atom:DataGridTextColumn Header="Name" Width="*" IsReadOnly="False"
+                                                 FieldId="{x:Static local:OrderRow.NameField}" Binding="{Binding Name}" />
+                        <atom:DataGridOperationColumn Header="Actions" Width="125" />
+                    </atom:DataGrid.Columns>
+                </atom:DataGrid>
+                <TextBlock x:Name="Status" Text="Edit the name in the first row." FontWeight="SemiBold" />
+                <TextBlock x:Name="FailedDraft" TextWrapping="Wrap" IsVisible="False" />
+                <atom:Button x:Name="Retry" Content="Retry draft" Click="RetryDraft" IsVisible="False"
+                             HorizontalAlignment="Left" />
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

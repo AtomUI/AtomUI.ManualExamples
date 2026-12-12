@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "key": "DataGrid_Columns",
+  "title": "Order columns",
+  "description": "Compare the text, numeric, checkbox, and template columns, then scroll with the order key frozen.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.DataGrid.Columns.MainView",
+  "preview": {
+    "width": 640,
+    "height": 430,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    },
+    {
+      "path": "OrderRow.cs",
+      "displayName": "OrderRow.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 30
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

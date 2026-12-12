@@ -5,7 +5,7 @@
 Add a repository-level command that builds one manual entry by its catalog key:
 
 ```bash
-./scripts/build-entry.sh Button_Basic
+./scripts/build-entry.sh Button_SaveCommand
 ```
 
 The command resolves the project through `catalog.json`, restores locked dependencies, and publishes a Release build. The root README will use this command instead of repeating the full project path.
@@ -45,10 +45,10 @@ Additional arguments are rejected with usage text. Debug builds and individual r
 
 The script reads the entry whose `key` exactly matches the supplied EntryKey. It combines that entry's `directory` and `projectFile` values to form a repository-relative project path.
 
-For `Button_Basic`, the resolved path is:
+For `Button_SaveCommand`, the resolved path is:
 
 ```text
-entries/controls/button/basic/AtomUI.ManualExamples.Controls.Button.Basic.csproj
+entries/controls/button/save-command/AtomUI.ManualExamples.Controls.Button.SaveCommand.csproj
 ```
 
 The script resolves paths from the repository root, regardless of the caller's current working directory.
@@ -74,13 +74,13 @@ The included-entry table will display a compact source link rather than the full
 ```markdown
 | Key | Source |
 | --- | --- |
-| `Button_Basic` | [`controls/button/basic`](entries/controls/button/basic/) |
+| `Button_SaveCommand` | [`controls/button/save-command`](entries/controls/button/save-command/) |
 ```
 
 The build section will become:
 
 ```bash
-./scripts/build-entry.sh Button_Basic
+./scripts/build-entry.sh Button_SaveCommand
 ```
 
 The existing direct `dotnet` commands will remain in detailed architecture documentation where the full build contract is relevant. Only the root README quick-start path is shortened.
@@ -90,7 +90,7 @@ The existing direct `dotnet` commands will remain in detailed architecture docum
 Verification will cover:
 
 - Repository structure validation through `./scripts/verify-repository.sh`.
-- Successful resolution and build of `Button_Basic`.
+- Successful resolution and build of `Button_SaveCommand`.
 - Usage failure when the argument is missing or extra arguments are supplied.
-- Unknown-key failure that lists `Button_Basic` as an available key.
+- Unknown-key failure that lists `Button_SaveCommand` as an available key.
 - Confirmation that the README no longer repeats the full project path in its quick-start build section.

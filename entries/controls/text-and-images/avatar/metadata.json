@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Avatar_Variants",
+  "title": "Review team avatars",
+  "description": "Compare image, text, icon, and failure fallback, then reveal the folded members.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.TextAndImages.Avatar.MainView",
+  "preview": {
+    "width": 640,
+    "height": 365,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

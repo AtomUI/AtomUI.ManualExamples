@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:local="using:AtomUI.ManualExamples.Controls.ListsAndTrees.TreeView"
+             x:Class="AtomUI.ManualExamples.Controls.ListsAndTrees.TreeView.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+        <StackPanel Margin="24" MaxWidth="592" Spacing="14">
+            <TextBlock Text="Load warehouse routes" FontSize="20" FontWeight="SemiBold" />
+            <atom:TreeView x:Name="Routes" Height="250" IsSelectable="True" IsShowLine="True"
+                           AsyncLoadTimeout="0:2:0" TreeItemLoaded="ReadLoadResult" SelectionChanged="ReadSelection">
+                <atom:TreeView.ItemTemplate>
+                    <TreeDataTemplate DataType="atom:ITreeItemNode" ItemsSource="{Binding Children}">
+                        <TextBlock Text="{Binding Header}" />
+                    </TreeDataTemplate>
+                </atom:TreeView.ItemTemplate>
+            </atom:TreeView>
+            <atom:Button x:Name="Release" Content="Release children" IsEnabled="False"
+                         HorizontalAlignment="Left" Click="ReleaseChildren" />
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="Requests" Text="Loader calls: 0" FontWeight="SemiBold" />
+                <TextBlock x:Name="Loading" Text="Expand Operations to request children." />
+                <TextBlock x:Name="Current" Text="Selected node: none" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

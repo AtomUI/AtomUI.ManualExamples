@@ -48,12 +48,12 @@
 | 项目 | 当前值 |
 |------|--------|
 | ProductKey | `AtomUI` |
-| AtomUI | `6.1.2` |
+| AtomUI | `6.3.5` |
 | TargetFramework | `net10.0-browser` |
 | RuntimeIdentifier | `browser-wasm` |
-| 根清单 | `catalog.json` schema 1 |
-| 条目元数据 | `metadata.json` schema 1 |
-| 字体 | Alibaba Sans 英文字体；不发布中文字体包 |
+| 根清单 | `catalog.json` 的 `showcase-catalog-v1` |
+| 条目元数据 | 以 `catalog.json` 的 `entries` 为准 |
+| 字体 | 英文统一使用 Alibaba Sans 6.3.2，包含中文内容的条目按需嵌入中文字体 |
 | 构建方式 | 离线 Docker 预编译；支持 Full 和 Entry |
 
 ## 最重要的不变量
@@ -80,8 +80,8 @@
 独立构建当前 Button 条目：
 
 ```bash
-dotnet restore entries/controls/button/basic/AtomUI.ManualExamples.Controls.Button.Basic.csproj --locked-mode
-dotnet publish entries/controls/button/basic/AtomUI.ManualExamples.Controls.Button.Basic.csproj -c Release --no-restore
+dotnet restore entries/controls/button/save-command/AtomUI.ManualExamples.Controls.Button.SaveCommand.csproj --locked-mode
+dotnet publish entries/controls/button/save-command/AtomUI.ManualExamples.Controls.Button.SaveCommand.csproj -c Release --no-restore
 ```
 
 维护者不能用“总解决方案可以编译”替代单条目验证。EntryKey 的正式构建路径必须始终可以独立执行。

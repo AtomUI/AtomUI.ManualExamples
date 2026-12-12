@@ -78,7 +78,7 @@ AtomUIManualExamples Git repository
 
 ```text
 ProductKey + Version + EntryKey
-AtomUI / 6.1.2 / Button_Basic
+AtomUI / release/6.0 / Button_SaveCommand
 ```
 
 三元组用于逻辑定位。一次实际发布和运行还具有：
@@ -129,7 +129,7 @@ Library 保存仓库平台、HTTPS 地址、默认分支、仓库根路径、cat
 
 ### 7.2 CodeCaseVersion
 
-Version 是用户手册使用的逻辑版本，例如 `6.1.2`。它绑定 Branch、Tag 或完整 Commit ref，以及一个不可变 RuntimeProfile revision。
+Version 是用户手册使用的逻辑版本，例如 `release/6.0`。它绑定 Branch、Tag 或完整 Commit ref，以及一个不可变 RuntimeProfile revision。
 
 状态：
 
@@ -217,11 +217,11 @@ Entry 发布基于当前 ActiveGeneration copy-on-write：
 
 ```text
 Generation 12
-  Button_Basic -> package A / source A
+  Button_SaveCommand -> package A / source A
   Slider_Basic -> package B / source B
 
 Generation 13
-  Button_Basic -> package C / source C
+  Button_SaveCommand -> package C / source C
   Slider_Basic -> reuse B
 ```
 
@@ -314,9 +314,9 @@ Preview 和 Source 可以通过 resolve 返回长期内容寻址 URL。RuntimeCo
 ```html
 <avalonia-project-preview
   product="AtomUI"
-  version="6.1.2"
-  key="Button_Basic"
-  height="320"
+  version="release/6.0"
+  key="Button_SaveCommand"
+  height="400"
   source="true"
 />
 ```
@@ -339,9 +339,9 @@ Preview 和 Source 可以通过 resolve 返回长期内容寻址 URL。RuntimeCo
 <span
   data-docskit-avalonia-project-preview
   data-product="AtomUI"
-  data-version="6.1.2"
-  data-key="Button_Basic"
-  data-height="320"
+  data-version="release/6.0"
+  data-key="Button_SaveCommand"
+  data-height="400"
   data-source="true">
 </span>
 ```

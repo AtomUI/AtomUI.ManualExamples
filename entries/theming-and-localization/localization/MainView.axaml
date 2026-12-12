@@ -1,0 +1,91 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:icons="https://atomui.net/icons/antdesign"
+             xmlns:orders="using:AtomUI.ManualExamples.ThemingAndLocalization.Localization"
+             x:Class="AtomUI.ManualExamples.ThemingAndLocalization.Localization.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Padding="24" Background="{atom:SharedTokenResource ColorBgContainer}">
+            <StackPanel FlowDirection="LeftToRight" Spacing="14">
+                <TextBlock Text="Order localization" FontSize="22" FontWeight="SemiBold" />
+                <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <atom:Button Content="en-US" Tag="en-US" Click="SelectLanguage" />
+                    <atom:Button Content="en-GB" Tag="en-GB" Click="SelectLanguage" />
+                    <atom:Button Content="en-IN" Tag="en-IN" Click="SelectLanguage" />
+                    <atom:Button Content="zh-CN" Tag="zh-CN" Click="SelectLanguage" />
+                    <atom:Button Content="Follow language" Margin="12,0,0,0" Click="FollowLanguage" />
+                    <atom:Button Content="LTR" Click="UseLeftToRight" />
+                    <atom:Button Content="RTL" Click="UseRightToLeft" />
+                </WrapPanel>
+                <TextBlock x:Name="LocaleStatus" AutomationProperties.LiveSetting="Polite" />
+
+                <Grid x:Name="OrderPane" ColumnDefinitions="196,16,*" MinHeight="260">
+                    <Border Padding="16" CornerRadius="8" BorderThickness="1"
+                            BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                            Background="{atom:SharedTokenResource ColorFillQuaternary}">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="{orders:OrderLangResource Orders}" FontWeight="SemiBold"
+                                       HorizontalAlignment="Left" />
+                            <atom:Button Content="{orders:OrderLangResource BackToOrders}"
+                                         HorizontalAlignment="Left"
+                                         Icon="{icons:AntDesignIconProvider ArrowLeftOutlined}"
+                                         Click="SelectOrders" />
+                            <TextBlock x:Name="NavigationStatus" IsVisible="False" TextWrapping="Wrap"
+                                       Text="{orders:OrderLangResource OrdersSelected}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Padding="16" CornerRadius="8" BorderThickness="1"
+                            BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}">
+                        <StackPanel Spacing="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="{orders:OrderLangResource Title}" FontSize="18" FontWeight="SemiBold"
+                                           HorizontalAlignment="Left" />
+                                <TextBlock Grid.Column="1" FlowDirection="LeftToRight" VerticalAlignment="Center"
+                                           Text="ORD-1001" Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                            </Grid>
+                            <TextBlock Text="{orders:OrderLangResource Status}" HorizontalAlignment="Left" />
+                            <Grid ColumnDefinitions="*,*,*">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="{orders:OrderLangResource ShipDate}" FontWeight="SemiBold"
+                                               HorizontalAlignment="Left" />
+                                    <TextBlock x:Name="ShipDate" FlowDirection="LeftToRight" HorizontalAlignment="Left" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Spacing="4">
+                                    <TextBlock Text="{orders:OrderLangResource ShipTime}" FontWeight="SemiBold"
+                                               HorizontalAlignment="Left" />
+                                    <TextBlock x:Name="ShipTime" FlowDirection="LeftToRight" HorizontalAlignment="Left" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Spacing="4">
+                                    <TextBlock Text="{orders:OrderLangResource Amount}" FontWeight="SemiBold"
+                                               HorizontalAlignment="Left" />
+                                    <TextBlock x:Name="Amount" FlowDirection="LeftToRight" HorizontalAlignment="Left" />
+                                </StackPanel>
+                            </Grid>
+
+                            <atom:Button x:Name="DetailsAnchor" ButtonType="Primary"
+                                         Content="{orders:OrderLangResource ShowDetails}"
+                                         HorizontalAlignment="Left" Click="OpenDetails" />
+                            <atom:Popup x:Name="DetailsPopup" PlacementTarget="{Binding #DetailsAnchor}"
+                                        RequestedPlacement="BottomEdgeAlignedLeft" MarginToAnchor="6"
+                                        ShouldUseOverlayLayer="True" IsLightDismissEnabled="False">
+                                <Border Width="244" Padding="12" CornerRadius="8" BorderThickness="1"
+                                        Background="{atom:SharedTokenResource ColorBgElevated}"
+                                        BorderBrush="{atom:SharedTokenResource ColorBorder}">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Text="{orders:OrderLangResource NoteTitle}" FontWeight="SemiBold"
+                                                   HorizontalAlignment="Left" />
+                                        <TextBlock Text="{orders:OrderLangResource Note}" TextWrapping="Wrap"
+                                                   HorizontalAlignment="Left" />
+                                        <atom:Button Content="{orders:OrderLangResource CloseDetails}"
+                                                     HorizontalAlignment="Left" Click="CloseDetails" />
+                                    </StackPanel>
+                                </Border>
+                            </atom:Popup>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

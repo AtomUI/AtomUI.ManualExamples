@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:local="using:AtomUI.ManualExamples.Controls.DataGrid.Selection"
+             x:Class="AtomUI.ManualExamples.Controls.DataGrid.Selection.MainView">
+    <UserControl.Styles>
+        <Style Selector="atom|DataGridCell:current">
+            <Setter Property="Background" Value="{atom:SharedTokenResource ColorPrimaryBorder}" />
+        </Style>
+    </UserControl.Styles>
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="12">
+            <TextBlock Text="Order selection" FontSize="20" FontWeight="SemiBold" />
+            <atom:DataGrid x:Name="Orders" x:DataType="local:OrderRow" Height="220"
+                           IsReadOnly="True" AutoGenerateColumns="False" IsFrameBorderVisible="True"
+                           SelectionMode="Extended" SelectTriggerType="SelectIndicator"
+                           ClipboardCopyMode="IncludeHeader" CurrentCellChanged="ReadState" SelectionChanged="ReadSelection">
+                <atom:DataGrid.Columns>
+                    <atom:DataGridSelectionColumn />
+                    <atom:DataGridTextColumn Header="Order" Width="150" FieldId="{x:Static local:OrderRow.NumberField}"
+                                             Binding="{Binding OrderNumber}" />
+                    <atom:DataGridTextColumn Header="Name" Width="*" FieldId="{x:Static local:OrderRow.NameField}"
+                                             Binding="{Binding Name}" />
+                    <atom:DataGridTextColumn Header="Zone" Width="156" FieldId="{x:Static local:OrderRow.DockField}"
+                                             Binding="{Binding Dock}" />
+                </atom:DataGrid.Columns>
+            </atom:DataGrid>
+            <TextBlock x:Name="CellState" Text="Current cell: none" FontWeight="SemiBold" />
+            <TextBlock x:Name="SelectionState" Text="Selected rows: none" />
+            <TextBlock Text="Check a row, then use the arrow keys to move the current cell." TextWrapping="Wrap" />
+        </StackPanel>
+    </Border>
+</UserControl>

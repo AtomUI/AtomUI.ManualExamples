@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.1" srcLang="en-US" xmlns="urn:oasis:names:tc:xliff:document:2.0">
+  <file id="AtomUI.ManualExamples.ThemingAndLocalization.Localization.OrderLangResourceKind">
+    <unit id="Orders">
+      <segment>
+        <source>Orders</source>
+      </segment>
+    </unit>
+    <unit id="BackToOrders">
+      <segment>
+        <source>Back to orders</source>
+      </segment>
+    </unit>
+    <unit id="OrdersSelected">
+      <segment>
+        <source>Order list selected</source>
+      </segment>
+    </unit>
+    <unit id="Title">
+      <segment>
+        <source>Order overview</source>
+      </segment>
+    </unit>
+    <unit id="Status">
+      <segment>
+        <source>Ready for dispatch</source>
+      </segment>
+    </unit>
+    <unit id="ShipDate">
+      <segment>
+        <source>Ship date</source>
+      </segment>
+    </unit>
+    <unit id="ShipTime">
+      <segment>
+        <source>Ship time</source>
+      </segment>
+    </unit>
+    <unit id="Amount">
+      <segment>
+        <source>Amount</source>
+      </segment>
+    </unit>
+    <unit id="ShowDetails">
+      <segment>
+        <source>Show details</source>
+      </segment>
+    </unit>
+    <unit id="NoteTitle">
+      <segment>
+        <source>Dispatch note</source>
+      </segment>
+    </unit>
+    <unit id="Note">
+      <segment>
+        <source>Verify the seal at Dock B.</source>
+      </segment>
+    </unit>
+    <unit id="CloseDetails">
+      <segment>
+        <source>Close details</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

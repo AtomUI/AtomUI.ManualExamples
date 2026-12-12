@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:antdicons="https://atomui.net/icons/antdesign"
+             x:Class="AtomUI.ManualExamples.Controls.TextAndImages.Avatar.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="24" MaxWidth="592" Spacing="16">
+                    <TextBlock Text="Review team avatars" FontSize="20" FontWeight="SemiBold" />
+                    <Grid ColumnDefinitions="*,*,*,*">
+                        <StackPanel Spacing="8">
+                            <atom:Avatar Size="48" HorizontalAlignment="Left"
+                                         Source="avares://AtomUI.ManualExamples.Controls.TextAndImages.Avatar/Assets/reviewer.png" />
+                            <TextBlock Text="Image" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="8">
+                            <atom:Avatar Size="48" Text="LC" HorizontalAlignment="Left" />
+                            <TextBlock Text="Initials" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="8">
+                            <atom:Avatar Size="48" Icon="{antdicons:AntDesignIconProvider UserOutlined}" HorizontalAlignment="Left" />
+                            <TextBlock Text="Icon" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="3" Spacing="8">
+                            <atom:Avatar Size="48" Text="MS" HorizontalAlignment="Left"
+                                         Source="avares://AtomUI.ManualExamples.Controls.TextAndImages.Avatar/Assets/missing.png" />
+                            <TextBlock Text="Fallback" />
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Reviewers" FontWeight="SemiBold" />
+                        <atom:AvatarGroup Size="40" MaxDisplayCount="2" FoldAvatarFlyoutTriggerType="Click"
+                                          HorizontalAlignment="Left">
+                            <atom:Avatar Text="LC" Background="#d7eaff" Foreground="#173963" />
+                            <atom:Avatar Text="MS" Background="#d3f4e8" Foreground="#155145" />
+                            <atom:Avatar Text="AJ" Background="#fce6cd" Foreground="#723f13" />
+                            <atom:Avatar Text="DK" Background="#f3e3fc" Foreground="#492562" />
+                        </atom:AvatarGroup>
+                        <TextBlock Text="Click +2 to see the remaining reviewers." />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

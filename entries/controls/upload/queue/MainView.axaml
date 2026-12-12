@@ -8,7 +8,7 @@
             <TextBlock Text="This sample transport reads file content locally." />
 
             <atom:Upload x:Name="Attachments" AutoUpload="True" IsMultipleEnabled="True"
-                         MaxCount="3" MaxConcurrentTasks="2"
+                         MaxCount="3" MaxConcurrentUploads="2"
                          ListMaxHeight="160" ListScrollBarVisibility="Auto">
                 <atom:Upload.TriggerContent>
                     <StackPanel Spacing="12">
@@ -23,6 +23,8 @@
                             <atom:Button x:Name="AddSamplesButton" Content="Add sample batch" Click="AddSamples" />
                             <atom:Button x:Name="FinishNotesButton" Content="Finish notes"
                                          IsEnabled="False" Click="FinishNotes" />
+                            <atom:Button Content="Cancel notes" Click="CancelNotes"
+                                         IsEnabled="{Binding #FinishNotesButton.IsEnabled}" />
                             <atom:Button x:Name="ResetButton" Content="Reset queue" Click="ResetQueue" />
                         </StackPanel>
                     </StackPanel>
@@ -33,7 +35,7 @@
                 <TextBlock x:Name="BatchSummary" Text="Input: none" FontWeight="SemiBold" />
                 <TextBlock x:Name="RejectedSummary" IsVisible="False" TextWrapping="Wrap" />
                 <TextBlock x:Name="RetrySummary" IsVisible="False" TextWrapping="Wrap" />
-                <TextBlock x:Name="CancelledSummary" IsVisible="False" TextWrapping="Wrap" />
+                <TextBlock x:Name="ActionSummary" IsVisible="False" TextWrapping="Wrap" />
             </StackPanel>
         </StackPanel>
     </Border>

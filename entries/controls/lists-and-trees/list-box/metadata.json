@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "ListBox_Selection",
+  "title": "Choose a review queue",
+  "description": "Use the keyboard to select a queue, then compare the selected row with a disabled row.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.ListsAndTrees.ListBox.MainView",
+  "preview": {
+    "width": 640,
+    "height": 408,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

@@ -1,0 +1,117 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:local="using:AtomUI.ManualExamples.OrderWorkbench.Edit"
+             xmlns:models="using:OrderWorkbench.Models"
+             x:Class="AtomUI.ManualExamples.OrderWorkbench.Edit.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Padding="24,0" Background="{atom:SharedTokenResource ColorBgContainer}">
+            <Grid ColumnDefinitions="*,380">
+                <Grid Margin="0,18,0,18" RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" RowSpacing="14">
+                    <TextBlock Text="Order editing" FontSize="22" FontWeight="SemiBold" />
+
+                    <Grid Grid.Row="1" ColumnDefinitions="*,286,Auto" ColumnSpacing="10">
+                        <atom:SearchEdit x:Name="OrderSearch"
+                                         PlaceholderText="Order ID or name"
+                                         AutomationProperties.Name="Order ID or name"
+                                         SearchButtonText="Search" SearchButtonStyle="Primary"
+                                         SearchRequested="OnSearchRequested" />
+                        <atom:RangeDatePicker Grid.Column="1" x:Name="OrderDates"
+                                              PlaceholderText="Start date" SecondaryPlaceholderText="End date"
+                                              Format="yyyy-MM-dd" IsNeedConfirm="True" IsShowTime="False" />
+                        <atom:Button Grid.Column="2" Content="Reload filters" Click="OnReloadClicked" />
+                    </Grid>
+
+                    <StackPanel Grid.Row="2" MinHeight="32" Orientation="Horizontal" Spacing="12">
+                        <TextBlock x:Name="QueryStatus" Text="Preparing orders" VerticalAlignment="Center"
+                                   AutomationProperties.LiveSetting="Polite" />
+                        <atom:Button x:Name="RetryButton" Content="Retry" IsVisible="False" Click="OnReloadClicked" />
+                    </StackPanel>
+
+                    <atom:DataGrid x:Name="OrdersGrid" Grid.Row="3" x:DataType="models:Order"
+                                   IsReadOnly="True" AutoGenerateColumns="False" IsFrameBorderVisible="True">
+                        <atom:DataGrid.Columns>
+                            <atom:DataGridTextColumn Header="Order number" Width="160"
+                                                     FieldId="{x:Static local:MainView.NumberField}"
+                                                     Binding="{Binding OrderNumber}" />
+                            <atom:DataGridTextColumn Header="Order name" Width="*"
+                                                     FieldId="{x:Static local:MainView.NameField}"
+                                                     Binding="{Binding Name}" />
+                            <atom:DataGridTextColumn Header="Order date" Width="160"
+                                                     FieldId="{x:Static local:MainView.DateField}"
+                                                     Binding="{Binding OrderDate, StringFormat='{}{0:yyyy-MM-dd}'}" />
+                            <atom:DataGridTemplateColumn Header="Action" Width="92">
+                                <atom:DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate x:DataType="models:Order">
+                                        <atom:Button Content="Edit"
+                                                     AutomationProperties.Name="{Binding OrderNumber, StringFormat='Edit order {0}'}"
+                                                     Click="OnEditRowClicked" />
+                                    </DataTemplate>
+                                </atom:DataGridTemplateColumn.CellTemplate>
+                            </atom:DataGridTemplateColumn>
+                        </atom:DataGrid.Columns>
+                    </atom:DataGrid>
+
+                    <atom:Pagination Grid.Row="4" x:Name="OrderPages" PageSize="2" Align="Start"
+                                     IsShowSizeChanger="False" IsVisible="False" CurrentPageChanged="OnPageChanged" />
+                    <atom:Button Grid.Row="5" Content="Simulate query failure" HorizontalAlignment="Left"
+                                 Click="OnSimulateFailureClicked" />
+                </Grid>
+
+                <Grid x:Name="DrawerScope" Grid.Column="1">
+                    <Border Margin="20,18,0,18" Padding="20" CornerRadius="8" BorderThickness="1"
+                            BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                            Background="{atom:SharedTokenResource ColorFillQuaternary}">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Order details" FontSize="18" FontWeight="SemiBold" />
+                            <TextBlock x:Name="EditResult" Text="Select Edit on an order to open its draft."
+                                       TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                            <atom:CheckBox x:Name="IncludeNotes" IsChecked="False" Content="Include review notes" />
+                            <atom:Button Content="Reset sample orders" HorizontalAlignment="Left" Click="ResetSample" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <atom:Drawer x:Name="OrderDrawer" Title="Edit order" Placement="Right"
+                             OpenOn="{Binding #DrawerScope}" DialogSize="360" IsShowMask="False"
+                             Opened="OnOrderDrawerOpened" Closed="OnOrderDrawerClosed">
+                    <ScrollViewer x:Name="DrawerBody" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Spacing="16">
+                            <TextBlock x:Name="EditOrderInfo" />
+                            <atom:Form x:Name="OrderForm" FormLayout="Vertical" IsShowColon="False"
+                                       ValidateTrigger="OnSubmit" Submitted="OnOrderSubmitted"
+                                       SubmitFailed="OnOrderSubmitFailed">
+                                <atom:FormItem x:Name="OrderNameItem" FieldName="name"
+                                               LabelText="Order name" IsRequired="True">
+                                    <atom:FormItem.Validators>
+                                        <atom:FormValidatorProvider>
+                                            <atom:FormStringNotEmptyValidator Message="Enter an order name." />
+                                            <atom:FormStringLengthValidator MaximumLength="24"
+                                                                            Message="Use 24 characters or fewer." />
+                                        </atom:FormValidatorProvider>
+                                    </atom:FormItem.Validators>
+                                    <atom:LineEdit x:Name="OrderName" HorizontalAlignment="Stretch"
+                                                   AutomationProperties.Name="Order name" />
+                                </atom:FormItem>
+                                <atom:FormItem FieldName="note" LabelText="Review notes"
+                                               IsVisible="{Binding #IncludeNotes.IsChecked}">
+                                    <atom:TextArea Lines="12" AutomationProperties.Name="Review notes" />
+                                </atom:FormItem>
+                            </atom:Form>
+                            <TextBlock IsVisible="{Binding #IncludeNotes.IsChecked}"
+                                       Text="Review notes are kept in the draft." TextWrapping="Wrap" />
+                        </StackPanel>
+                    </ScrollViewer>
+                    <atom:Drawer.Footer>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                            <atom:Button Content="Reset" Click="OnEditResetClicked" />
+                            <atom:Button Content="Cancel" Click="OnEditCancelClicked" />
+                            <atom:Button Content="Save" ButtonType="Primary" Click="OnEditSaveClicked" />
+                        </StackPanel>
+                    </atom:Drawer.Footer>
+                </atom:Drawer>
+            </Grid>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

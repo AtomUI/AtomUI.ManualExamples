@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.ContentDisplay.Statistic.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24" MaxWidth="592" Spacing="16">
+                <TextBlock Text="Warehouse statistics" FontSize="20" FontWeight="SemiBold" />
+                <Grid ColumnDefinitions="*,*,*" MinHeight="80">
+                    <atom:Statistic x:Name="Weight" Header="Shipment weight" Precision="2" ValueSuffixAddOn="kg" />
+                    <atom:Statistic Grid.Column="1" Header="Packed units">
+                        <atom:StatisticCountUp x:Name="Packed" />
+                    </atom:Statistic>
+                    <Grid Grid.Column="2">
+                        <TextBlock x:Name="TimerPrompt" Text="Seal deadline" />
+                        <atom:TimerStatistic x:Name="Deadline" Header="Seal deadline" Format="mm\:ss"
+                                             IsVisible="False" CountdownFinished="DeadlineReached" />
+                    </Grid>
+                </Grid>
+                <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <atom:Button Content="Change weight" Click="ChangeWeight" />
+                    <atom:Button Content="Set packed target" Click="ChangePacked" />
+                    <atom:Button Content="Start 5 s timer" Click="StartTimer" />
+                </WrapPanel>
+                <TextBlock x:Name="TimerStatus" Text="Timer ready" />
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

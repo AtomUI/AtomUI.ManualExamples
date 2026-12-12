@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:local="using:AtomUI.ManualExamples.OrderWorkbench.Query"
+             xmlns:models="using:OrderWorkbench.Models"
+             x:Class="AtomUI.ManualExamples.OrderWorkbench.Query.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" RowSpacing="14">
+                <TextBlock Text="Order query" FontSize="22" FontWeight="SemiBold" />
+
+                <Grid Grid.Row="1" ColumnDefinitions="*,310,Auto" ColumnSpacing="12">
+                    <atom:SearchEdit x:Name="OrderSearch"
+                                     PlaceholderText="Order number or name"
+                                     AutomationProperties.Name="Order number or name"
+                                     SearchButtonText="Search" SearchButtonStyle="Primary"
+                                     SearchRequested="OnSearchRequested" />
+                    <atom:RangeDatePicker Grid.Column="1" x:Name="OrderDates"
+                                           PlaceholderText="Start date" SecondaryPlaceholderText="End date"
+                                           Format="yyyy-MM-dd" IsNeedConfirm="True" IsShowTime="False" />
+                    <atom:Button Grid.Column="2" Content="Reload submitted filters" Click="OnReloadClicked" />
+                </Grid>
+
+                <StackPanel Grid.Row="2" MinHeight="32" Orientation="Horizontal" Spacing="12">
+                    <TextBlock x:Name="QueryStatus" Text="Preparing orders" VerticalAlignment="Center"
+                               AutomationProperties.LiveSetting="Polite" />
+                    <atom:Button x:Name="RetryButton" Content="Retry" IsVisible="False" Click="OnReloadClicked" />
+                </StackPanel>
+
+                <atom:DataGrid x:Name="OrdersGrid" Grid.Row="3" x:DataType="models:Order"
+                               IsReadOnly="True" AutoGenerateColumns="False" IsFrameBorderVisible="True">
+                    <atom:DataGrid.Columns>
+                        <atom:DataGridTextColumn Header="Order number" Width="176"
+                                                 FieldId="{x:Static local:MainView.NumberField}"
+                                                 Binding="{Binding OrderNumber}" />
+                        <atom:DataGridTextColumn Header="Order name" Width="*"
+                                                 FieldId="{x:Static local:MainView.NameField}"
+                                                 Binding="{Binding Name}" />
+                        <atom:DataGridTextColumn Header="Order date" Width="176"
+                                                 FieldId="{x:Static local:MainView.DateField}"
+                                                 Binding="{Binding OrderDate, StringFormat='{}{0:yyyy-MM-dd}'}" />
+                    </atom:DataGrid.Columns>
+                </atom:DataGrid>
+
+                <atom:Pagination x:Name="OrderPages" Grid.Row="4" PageSize="2" Align="Start"
+                                 IsShowSizeChanger="False" IsVisible="False" CurrentPageChanged="OnPageChanged" />
+                <atom:Button Grid.Row="5" Content="Simulate query failure" HorizontalAlignment="Left"
+                             Click="OnSimulateFailureClicked" />
+            </Grid>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

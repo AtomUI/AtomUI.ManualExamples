@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.DesktopWindows.Splash.MainView"
+             Background="{atom:SharedTokenResource ColorBgContainer}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <atom:SplashDefaultTheme />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel Margin="24,20" Spacing="16">
+        <TextBlock Text="Dispatch startup" FontSize="20" FontWeight="SemiBold" />
+
+        <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <atom:Button Content="Start" ButtonType="Primary" Click="StartLoading" />
+            <atom:Button Content="Report 65%" Click="ReportProgress" />
+            <atom:Button Content="Show failure" IsDanger="True" Click="ShowFailure" />
+        </WrapPanel>
+
+        <Grid MinHeight="190">
+            <atom:Splash x:Name="StartupCard"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         Title="Dispatch Workbench"
+                         Message="Checking the local dispatch cache..."
+                         IsIndeterminate="True"
+                         CloseRequested="DismissFailure" />
+        </Grid>
+
+        <TextBlock x:Name="StartupStatus"
+                   Text="Waiting for a measurable startup step."
+                   TextWrapping="Wrap"
+                   AutomationProperties.LiveSetting="Polite" />
+    </StackPanel>
+</UserControl>

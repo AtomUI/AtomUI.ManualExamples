@@ -85,7 +85,7 @@ expect_failure "${temporary_directory}/missing.out" "${build_script}"
 grep -Fq 'Usage: ./scripts/build-entry.sh <EntryKey>' "${temporary_directory}/missing.out" ||
     fail "missing-argument usage was not reported"
 
-expect_failure "${temporary_directory}/extra.out" "${build_script}" Button_Basic extra
+expect_failure "${temporary_directory}/extra.out" "${build_script}" Button_SaveCommand extra
 grep -Fq 'Usage: ./scripts/build-entry.sh <EntryKey>' "${temporary_directory}/extra.out" ||
     fail "extra-argument usage was not reported"
 
@@ -93,19 +93,19 @@ expect_failure "${temporary_directory}/unknown.out" env PATH="${fake_bin}:${PATH
     DOTNET_LOG="${dotnet_log}" "${build_script}" MissingEntry
 grep -Fq 'unknown entry key: MissingEntry' "${temporary_directory}/unknown.out" ||
     fail "unknown key error was not reported"
-grep -Fq 'Button_Basic' "${temporary_directory}/unknown.out" ||
+grep -Fq 'Button_SaveCommand' "${temporary_directory}/unknown.out" ||
     fail "available keys were not reported"
 
 (
     cd "${temporary_directory}"
     PATH="${fake_bin}:${PATH}" DOTNET_LOG="${dotnet_log}" \
-        "${build_script}" Button_Basic
+        "${build_script}" Button_SaveCommand
 )
 
 expected_log="${temporary_directory}/expected.log"
 printf '%s\n' \
-    $'restore\tentries/controls/button/basic/AtomUI.ManualExamples.Controls.Button.Basic.csproj\t--locked-mode' \
-    $'publish\tentries/controls/button/basic/AtomUI.ManualExamples.Controls.Button.Basic.csproj\t-c\tRelease\t--no-restore' \
+    $'restore\tentries/controls/button/save-command/AtomUI.ManualExamples.Controls.Button.SaveCommand.csproj\t--locked-mode' \
+    $'publish\tentries/controls/button/save-command/AtomUI.ManualExamples.Controls.Button.SaveCommand.csproj\t-c\tRelease\t--no-restore' \
     >"${expected_log}"
 
 cmp -s "${expected_log}" "${dotnet_log}" || {
@@ -227,7 +227,7 @@ git commit -m "feat: add entry build command"
 - Modify: `README.md`
 
 **Interfaces:**
-- Consumes: `./scripts/build-entry.sh Button_Basic` from Task 1.
+- Consumes: `./scripts/build-entry.sh Button_SaveCommand` from Task 1.
 - Produces: repository verification that checks the command contract and root documentation that exposes the short command.
 
 - [ ] **Step 1: Add failing documentation assertions**
@@ -235,11 +235,11 @@ git commit -m "feat: add entry build command"
 Append these assertions before the final success message in `scripts/test-build-entry.sh`:
 
 ```bash
-grep -Fq './scripts/build-entry.sh Button_Basic' "${repository_root}/README.md" ||
+grep -Fq './scripts/build-entry.sh Button_SaveCommand' "${repository_root}/README.md" ||
     fail "README does not use the EntryKey build command"
-grep -Fq '[`controls/button/basic`](entries/controls/button/basic/)' "${repository_root}/README.md" ||
+grep -Fq '[`controls/button/save-command`](entries/controls/button/save-command/)' "${repository_root}/README.md" ||
     fail "README does not use the compact source link"
-if grep -Fq 'dotnet restore entries/controls/button/basic/' "${repository_root}/README.md"; then
+if grep -Fq 'dotnet restore entries/controls/button/save-command/' "${repository_root}/README.md"; then
     fail "README still contains the long quick-start restore command"
 fi
 ```
@@ -261,13 +261,13 @@ Change the included-entry table to:
 ```markdown
 | Key | Source | AtomUI |
 | --- | --- | --- |
-| `Button_Basic` | [`controls/button/basic`](entries/controls/button/basic/) | `6.1.2` |
+| `Button_SaveCommand` | [`controls/button/save-command`](entries/controls/button/save-command/) | `6.3.5` |
 ```
 
 Replace the two direct build commands in `Build one entry` with:
 
 ```bash
-./scripts/build-entry.sh Button_Basic
+./scripts/build-entry.sh Button_SaveCommand
 ```
 
 - [ ] **Step 4: Integrate contract tests into repository verification**
@@ -309,7 +309,7 @@ Expected: both commands exit 0; the contract test prints `build-entry tests pass
 Run:
 
 ```bash
-./scripts/build-entry.sh Button_Basic
+./scripts/build-entry.sh Button_SaveCommand
 ```
 
 Expected: locked restore succeeds and Release publish exits 0.
@@ -335,7 +335,7 @@ git commit -m "docs: simplify entry build instructions"
 ```bash
 ./scripts/test-build-entry.sh
 ./scripts/verify-repository.sh
-./scripts/build-entry.sh Button_Basic
+./scripts/build-entry.sh Button_SaveCommand
 git diff --check origin/release/6.0...HEAD
 git status --short --branch
 ```

@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.ContentDisplay.Carousel.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24" MaxWidth="592" Spacing="16">
+                <TextBlock Text="Dispatch carousel" FontSize="20" FontWeight="SemiBold" />
+                <atom:Carousel x:Name="Slides" Height="200" IsShowNavButtons="True" IsInfinite="True"
+                               IsSwipeEnabled="True" AutoPlaySpeed="0:0:2" IsShowTransitionProgress="True">
+                    <atom:CarouselPage Background="#253958" Foreground="White"
+                                       HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Packing station" FontSize="23" FontWeight="SemiBold" TextAlignment="Center" />
+                            <TextBlock Text="Print the label and confirm the seal." TextAlignment="Center" />
+                        </StackPanel>
+                    </atom:CarouselPage>
+                    <atom:CarouselPage Background="#235147" Foreground="White"
+                                       HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Loading dock" FontSize="23" FontWeight="SemiBold" TextAlignment="Center" />
+                            <TextBlock Text="Hand off the parcel at Dock B." TextAlignment="Center" />
+                        </StackPanel>
+                    </atom:CarouselPage>
+                </atom:Carousel>
+                <atom:CheckBox x:Name="AutoPlay" Content="Enable autoplay"
+                               IsCheckedChanged="SetAutoPlay" />
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

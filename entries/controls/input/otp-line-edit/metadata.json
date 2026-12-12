@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "key": "OtpLineEdit_Paste",
+  "title": "Verification code",
+  "description": "Type or paste a synthetic code and check filtered digits, completion events, and character input.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.Input.OtpLineEdit.MainView",
+  "preview": {
+    "width": 660,
+    "height": 402,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    },
+    {
+      "path": "Program.cs",
+      "displayName": "Program.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 30
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

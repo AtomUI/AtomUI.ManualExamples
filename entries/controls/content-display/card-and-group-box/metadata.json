@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "CardAndGroup_Content",
+  "title": "Packing review",
+  "description": "Toggle the order notes, mark the card as reviewed, and move the title of the input group.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.ContentDisplay.CardAndGroupBox.MainView",
+  "preview": {
+    "width": 640,
+    "height": 560,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

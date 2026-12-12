@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.OverlaysAndDialogs.ToolTip.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock Text="Dispatch tooltips" FontSize="20" FontWeight="SemiBold" />
+                <Border Padding="16" Background="{atom:SharedTokenResource ColorFillQuaternary}" CornerRadius="8">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Order ORD-1001" FontWeight="SemiBold" />
+                        <atom:Button x:Name="SealHelp" Content="Seal help" HorizontalAlignment="Left"
+                                     atom:ToolTip.Tip="Compare the seal code with the manifest."
+                                     atom:ToolTip.Placement="Right" atom:ToolTip.ShowDelay="400"
+                                     atom:ToolTip.IsUseOverlayHost="True"
+                                     GotFocus="ShowKeyboardTip" LostFocus="HideKeyboardTip" />
+                        <atom:Button Content="Next control" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

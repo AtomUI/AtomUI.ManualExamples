@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:local="using:AtomUI.ManualExamples.Controls.DataGrid.Appearance"
+             x:Class="AtomUI.ManualExamples.Controls.DataGrid.Appearance.MainView">
+    <UserControl.Styles>
+        <Style Selector="atom|DataGridCell:current">
+            <Setter Property="Background" Value="{atom:SharedTokenResource ColorPrimaryBorder}" />
+        </Style>
+        <Style Selector="atom|DataGrid.accented">
+            <atom:DataGridTitleStyle x:SetterTargetType="atom:PixelAlignedBorder">
+                <Setter Property="Background" Value="{atom:SharedTokenResource ColorInfoBg}" />
+            </atom:DataGridTitleStyle>
+            <atom:DataGridHeaderWrapperStyle x:SetterTargetType="Border">
+                <Setter Property="Background" Value="{atom:SharedTokenResource ColorInfoBg}" />
+            </atom:DataGridHeaderWrapperStyle>
+            <atom:DataGridHeaderCellStyle x:SetterTargetType="ContentControl">
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </atom:DataGridHeaderCellStyle>
+            <atom:DataGridBodyCellStyle x:SetterTargetType="atom:DataGridCell">
+                <Setter Property="Foreground" Value="{atom:SharedTokenResource ColorInfoText}" />
+            </atom:DataGridBodyCellStyle>
+        </Style>
+    </UserControl.Styles>
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="12">
+            <TextBlock Text="Order grid appearance" FontSize="20" FontWeight="SemiBold" />
+            <atom:Button x:Name="ToggleButton" Content="Accent header and cells" HorizontalAlignment="Left" Click="ToggleStyles" />
+            <atom:DataGrid x:Name="Orders" x:DataType="local:OrderRow" Height="278" Title="Dispatch orders"
+                           IsReadOnly="True" AutoGenerateColumns="False" IsFrameBorderVisible="True">
+                <atom:DataGrid.Columns>
+                    <atom:DataGridTextColumn Header="Order" Width="152" FieldId="{x:Static local:OrderRow.NumberField}"
+                                             Binding="{Binding OrderNumber}" />
+                    <atom:DataGridTextColumn Header="Name" Width="*" FieldId="{x:Static local:OrderRow.NameField}"
+                                             Binding="{Binding Name}" />
+                    <atom:DataGridTemplateColumn Header="Status" Width="160">
+                        <atom:DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="local:OrderRow">
+                                <atom:Tag Text="{Binding Status}" />
+                            </DataTemplate>
+                        </atom:DataGridTemplateColumn.CellTemplate>
+                    </atom:DataGridTemplateColumn>
+                </atom:DataGrid.Columns>
+            </atom:DataGrid>
+            <TextBlock Text="Focus a cell, then use the arrow keys to move the current-cell highlight." TextWrapping="Wrap" />
+        </StackPanel>
+    </Border>
+</UserControl>

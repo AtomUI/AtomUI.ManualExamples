@@ -1,0 +1,73 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.ThemingAndLocalization.MotionAndTransitions.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Padding="24" Background="{atom:SharedTokenResource ColorBgContainer}">
+            <StackPanel Spacing="16">
+                <TextBlock Text="Dispatch motion" FontSize="22" FontWeight="SemiBold" />
+                <WrapPanel ItemSpacing="12" LineSpacing="8">
+                    <atom:Button x:Name="MotionButton" Content="Reduce motion" Click="ToggleMotion" />
+                    <TextBlock x:Name="MotionStatus" Text="Motion: enabled" VerticalAlignment="Center"
+                               AutomationProperties.LiveSetting="Polite" />
+                </WrapPanel>
+                <Grid ColumnDefinitions="*,16,*">
+                    <Border Padding="16" Height="245" CornerRadius="8" BorderThickness="1"
+                            BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Packing note popup" FontSize="17" FontWeight="SemiBold" />
+                            <WrapPanel ItemSpacing="8" LineSpacing="8">
+                                <atom:Button x:Name="NoteAnchor" Content="Open note" ButtonType="Primary" Click="OpenNote" />
+                                <atom:Button Content="Close note" Click="CloseNote" />
+                            </WrapPanel>
+                            <TextBlock x:Name="NoteStatus" Text="Note host: closed" Margin="0,99,0,0"
+                                       AutomationProperties.LiveSetting="Polite" />
+                            <atom:Popup x:Name="NotePopup" PlacementTarget="{Binding #NoteAnchor}"
+                                        RequestedPlacement="BottomEdgeAlignedLeft" MarginToAnchor="6"
+                                        ShouldUseOverlayLayer="True" IsLightDismissEnabled="False"
+                                        MotionDuration="0:0:1.2">
+                                <atom:Popup.OpenMotion>
+                                    <atom:FadeInMotion />
+                                </atom:Popup.OpenMotion>
+                                <atom:Popup.CloseMotion>
+                                    <atom:FadeOutMotion />
+                                </atom:Popup.CloseMotion>
+                                <Border Width="248" Padding="12" CornerRadius="8" BorderThickness="1"
+                                        BorderBrush="{atom:SharedTokenResource ColorBorder}"
+                                        Background="{atom:SharedTokenResource ColorBgElevated}">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="Packing note" FontWeight="SemiBold" />
+                                        <TextBlock Text="Check seal on ORD-1001." />
+                                    </StackPanel>
+                                </Border>
+                            </atom:Popup>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Padding="16" Height="245" CornerRadius="8" BorderThickness="1"
+                            BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Handoff card playback" FontSize="17" FontWeight="SemiBold" />
+                            <WrapPanel ItemSpacing="8" LineSpacing="8">
+                                <atom:Button x:Name="PlayButton" Content="Play card fade" Click="PlayCard" />
+                                <atom:Button x:Name="CancelButton" Content="Cancel fade" IsEnabled="False" Click="CancelCard" />
+                                <atom:Button x:Name="MountButton" Content="Detach card" Click="ToggleCardMount" />
+                            </WrapPanel>
+                            <Border x:Name="CardHost" Height="82">
+                                <Border x:Name="HandoffCard" Padding="12" CornerRadius="8"
+                                        Background="{atom:SharedTokenResource ColorPrimaryBg}">
+                                    <StackPanel VerticalAlignment="Center" Spacing="3">
+                                        <TextBlock Text="ORD-1001" FontWeight="SemiBold" />
+                                        <TextBlock Text="Dock B handoff" />
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+                            <TextBlock x:Name="CardStatus" Text="Card: ready" TextWrapping="Wrap"
+                                       AutomationProperties.LiveSetting="Polite" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

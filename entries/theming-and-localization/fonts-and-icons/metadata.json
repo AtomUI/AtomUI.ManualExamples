@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "key": "Theme_FontsAndIcons",
+  "title": "Fonts and icons",
+  "description": "Inspect Latin and Han glyphs, vary size and line height, and activate a named search icon.",
+  "entryControlType": "AtomUI.ManualExamples.ThemingAndLocalization.FontsAndIcons.MainView",
+  "preview": {
+    "width": 800,
+    "height": 414,
+    "supportsDarkMode": false
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    },
+    {
+      "path": "Program.cs",
+      "displayName": "Program.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 30
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

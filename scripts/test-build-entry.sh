@@ -72,7 +72,7 @@ write_catalog() {
     jq -n \
         --arg directory "${entry_directory}" \
         --arg projectFile "${project_file}" \
-        '{entries: [{key: "TestEntry", directory: $directory, projectFile: $projectFile}]}' \
+        '{entries: [{key: "TestEntry", project: ($directory + "/" + $projectFile)}]}' \
         >"${fixture}/catalog.json"
 }
 
@@ -80,7 +80,7 @@ expect_failure "${temporary_directory}/missing.out" "${build_script}"
 grep -Fq 'Usage: ./scripts/build-entry.sh <EntryKey>' "${temporary_directory}/missing.out" ||
     fail "missing-argument usage was not reported"
 
-expect_failure "${temporary_directory}/extra.out" "${build_script}" Button_Basic extra
+expect_failure "${temporary_directory}/extra.out" "${build_script}" Button_SaveCommand extra
 grep -Fq 'Usage: ./scripts/build-entry.sh <EntryKey>' "${temporary_directory}/extra.out" ||
     fail "extra-argument usage was not reported"
 
@@ -88,7 +88,7 @@ expect_failure "${temporary_directory}/unknown.out" env PATH="${fake_bin}:${PATH
     DOTNET_LOG="${dotnet_log}" "${build_script}" MissingEntry
 grep -Fq 'unknown entry key: MissingEntry' "${temporary_directory}/unknown.out" ||
     fail "unknown key error was not reported"
-grep -Fq 'Button_Basic' "${temporary_directory}/unknown.out" ||
+grep -Fq 'Button_SaveCommand' "${temporary_directory}/unknown.out" ||
     fail "available keys were not reported"
 
 outside_directory="${temporary_directory}/outside"
@@ -137,8 +137,8 @@ grep -Fq 'invalid catalog.json' "${temporary_directory}/malformed-catalog.out" |
 create_fixture "duplicate-key"
 touch "${fixture_path}/entries/example/Test.csproj"
 jq -n '{entries: [
-    {key: "TestEntry", directory: "entries/example", projectFile: "Test.csproj"},
-    {key: "TestEntry", directory: "entries/example", projectFile: "Test.csproj"}
+    {key: "TestEntry", project: "entries/example/Test.csproj"},
+    {key: "TestEntry", project: "entries/example/Test.csproj"}
 ]}' >"${fixture_path}/catalog.json"
 expect_failure "${temporary_directory}/duplicate-key.out" env PATH="${fake_bin}:${PATH}" \
     DOTNET_LOG="${temporary_directory}/duplicate-key.log" \
@@ -159,8 +159,8 @@ write_catalog "${fixture_path}" "entries/example" "../Outside.csproj"
 expect_failure "${temporary_directory}/unsafe-project.out" env PATH="${fake_bin}:${PATH}" \
     DOTNET_LOG="${temporary_directory}/unsafe-project.log" \
     "${fixture_path}/scripts/build-entry.sh" TestEntry
-grep -Fq 'unsafe project file: ../Outside.csproj' "${temporary_directory}/unsafe-project.out" ||
-    fail "unsafe project file error was not reported"
+grep -Fq 'unsafe entry directory: entries/example/..' "${temporary_directory}/unsafe-project.out" ||
+    fail "unsafe project path error was not reported"
 
 create_fixture "missing-project"
 write_catalog "${fixture_path}" "entries/example" "Missing.csproj"
@@ -193,13 +193,13 @@ expect_status 24 "${temporary_directory}/publish-failure.out" env PATH="${fake_b
 (
     cd "${temporary_directory}"
     PATH="${fake_bin}:${PATH}" DOTNET_LOG="${dotnet_log}" \
-        "${build_script}" Button_Basic
+        "${build_script}" Button_SaveCommand
 )
 
 expected_log="${temporary_directory}/expected.log"
 printf '%s\n' \
-    $'restore\tentries/controls/button/basic/AtomUI.ManualExamples.Controls.Button.Basic.csproj\t--locked-mode' \
-    $'publish\tentries/controls/button/basic/AtomUI.ManualExamples.Controls.Button.Basic.csproj\t-c\tRelease\t--no-restore' \
+    $'restore\tentries/controls/button/save-command/AtomUI.ManualExamples.Controls.Button.SaveCommand.csproj\t--locked-mode' \
+    $'publish\tentries/controls/button/save-command/AtomUI.ManualExamples.Controls.Button.SaveCommand.csproj\t-c\tRelease\t--no-restore' \
     >"${expected_log}"
 
 cmp -s "${expected_log}" "${dotnet_log}" || {
@@ -207,11 +207,11 @@ cmp -s "${expected_log}" "${dotnet_log}" || {
     fail "dotnet invocation did not match the build contract"
 }
 
-grep -Fq './scripts/build-entry.sh Button_Basic' "${repository_root}/README.md" ||
+grep -Fq './scripts/build-entry.sh Button_SaveCommand' "${repository_root}/README.md" ||
     fail "README does not use the EntryKey build command"
-grep -Fq '[`controls/button/basic`](entries/controls/button/basic/)' "${repository_root}/README.md" ||
+grep -Fq '[`controls/button/save-command`](entries/controls/button/save-command/)' "${repository_root}/README.md" ||
     fail "README does not use the compact source link"
-if grep -Fq 'dotnet restore entries/controls/button/basic/' "${repository_root}/README.md"; then
+if grep -Fq 'dotnet restore entries/controls/button/save-command/' "${repository_root}/README.md"; then
     fail "README still contains the long quick-start restore command"
 fi
 

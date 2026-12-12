@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:local="using:AtomUI.ManualExamples.Controls.ListsAndTrees.FloatableTreeView"
+             x:Class="AtomUI.ManualExamples.Controls.ListsAndTrees.FloatableTreeView.MainView">
+    <UserControl.Resources>
+        <TreeDataTemplate x:Key="RouteTemplate" DataType="atom:ITreeItemNode" ItemsSource="{Binding Children}">
+            <TextBlock Text="{Binding Header}" />
+        </TreeDataTemplate>
+    </UserControl.Resources>
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+            <StackPanel Margin="24" MaxWidth="592" Spacing="14">
+                <TextBlock Text="Dock route flyout" FontSize="20" FontWeight="SemiBold" />
+                <Grid ColumnDefinitions="280,*" ColumnSpacing="12">
+                    <atom:Button x:Name="Anchor" Content="Open dock routes" HorizontalAlignment="Left" Click="OpenRoutes" />
+                    <StackPanel Grid.Column="1" Spacing="4">
+                        <TextBlock x:Name="PopupState" Text="Flyout: closed" FontWeight="SemiBold" />
+                        <atom:Button Content="Close routes" HorizontalAlignment="Left" Click="CloseRoutes" />
+                        <TextBlock x:Name="Current" Text="Current route: none" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

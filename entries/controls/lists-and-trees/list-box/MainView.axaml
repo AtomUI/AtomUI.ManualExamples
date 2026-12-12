@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:local="using:AtomUI.ManualExamples.Controls.ListsAndTrees.ListBox"
+             x:Class="AtomUI.ManualExamples.Controls.ListsAndTrees.ListBox.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+        <StackPanel Margin="24" MaxWidth="592" Spacing="14">
+            <TextBlock Text="Choose a review queue" FontSize="20" FontWeight="SemiBold" />
+            <atom:ListBox x:Name="Queues" Height="234" IsSelectable="True" SelectionMode="Single"
+                          IsShowSelectedIndicator="True" SelectionChanged="ReadSelection">
+                <atom:ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="atom:IListItemData">
+                        <StackPanel Spacing="3">
+                            <TextBlock Text="{Binding Content}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding ItemKey}"
+                                       Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </atom:ListBox.ItemTemplate>
+            </atom:ListBox>
+            <TextBlock x:Name="Current" Text="Selected queue: none" FontWeight="SemiBold" />
+            <TextBlock Text="Select North dock, then use the arrow keys." TextWrapping="Wrap" />
+        </StackPanel>
+    </Border>
+</UserControl>

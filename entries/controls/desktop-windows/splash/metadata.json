@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Splash_Inline",
+  "title": "Dispatch startup progress",
+  "description": "Switch between indeterminate progress, a measured step, and an error you can dismiss.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.DesktopWindows.Splash.MainView",
+  "preview": {
+    "width": 640,
+    "height": 376,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

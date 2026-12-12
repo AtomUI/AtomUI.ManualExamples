@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.ContentDisplay.Tag.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24" MaxWidth="592" Spacing="16">
+                <TextBlock Text="Order tags" FontSize="20" FontWeight="SemiBold" />
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Order notices" FontWeight="SemiBold" />
+                    <ItemsControl x:Name="NoticeList">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel ItemSpacing="8" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <atom:Tag Text="{Binding}" IsClosable="True" Closed="RemoveNotice" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock x:Name="NoticeCount" Text="Notices: 2" />
+                </StackPanel>
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Review flags" FontWeight="SemiBold" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <atom:Tag Text="Packing" />
+                        <atom:CheckableTag Content="Reviewed" />
+                        <atom:CheckableTag Content="Archived" IsEnabled="False" />
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Filters" FontWeight="SemiBold" />
+                    <atom:CheckableTagGroup x:Name="Filters" IsMultiple="True" CheckedChanged="ShowSelection" />
+                    <TextBlock x:Name="SelectedKeys" Text="Selected keys: fragile" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

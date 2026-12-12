@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "ToolTip_Trigger",
+  "title": "Dispatch tooltips",
+  "description": "Reveal a hint next to its anchor by hovering or moving keyboard focus, and dismiss it by leaving the anchor.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.OverlaysAndDialogs.ToolTip.MainView",
+  "preview": {
+    "width": 640,
+    "height": 325,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

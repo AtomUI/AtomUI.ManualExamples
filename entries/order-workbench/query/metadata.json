@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "key": "OrderWorkbench_Query",
+  "title": "Order query workbench",
+  "description": "Search three orders by name and date, switch pages, and check query cancellation, retry and restored filters.",
+  "entryControlType": "AtomUI.ManualExamples.OrderWorkbench.Query.MainView",
+  "preview": {
+    "width": 880,
+    "height": 510,
+    "supportsDarkMode": false
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    },
+    {
+      "path": "Program.cs",
+      "displayName": "Program.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 30
+    },
+    {
+      "path": "Models/Order.cs",
+      "displayName": "Models/Order.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 40
+    },
+    {
+      "path": "Models/OrderSamples.cs",
+      "displayName": "Models/OrderSamples.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 50
+    },
+    {
+      "path": "Services/OrderQueries.cs",
+      "displayName": "Services/OrderQueries.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 60
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

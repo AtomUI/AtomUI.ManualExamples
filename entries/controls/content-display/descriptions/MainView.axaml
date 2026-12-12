@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.ContentDisplay.Descriptions.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24" MaxWidth="592" Spacing="16">
+                <TextBlock Text="Order fields" FontSize="20" FontWeight="SemiBold" />
+                <atom:Button x:Name="WidthButton" Content="Narrow layout" HorizontalAlignment="Left" Click="ChangeWidth" />
+                <atom:Descriptions x:Name="Details" Header="Shipment details" ColumnInfo="2" IsBordered="True"
+                                   Layout="Vertical" MaxWidth="560" HorizontalAlignment="Left">
+                    <atom:DescriptionItem Label="Order" Content="ORD-1001" />
+                    <atom:DescriptionItem Label="State" Content="Ready to pack" />
+                    <atom:DescriptionItem Label="Destination" Span="2">
+                        <atom:DescriptionItem.Content>
+                            <TextBlock Text="North warehouse, Dock B. Confirm the seal with the dispatch desk before loading."
+                                       TextWrapping="Wrap" />
+                        </atom:DescriptionItem.Content>
+                    </atom:DescriptionItem>
+                </atom:Descriptions>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

@@ -48,12 +48,11 @@ fi
 
 [[ "${entry_count}" == "1" ]] || fail "duplicate entry key: ${entry_key}"
 
-entry_directory="$(jq -er --arg key "${entry_key}" \
-    '.entries[] | select(.key == $key) | .directory' "${catalog_file}")" ||
-    fail "invalid entry directory: ${entry_key}"
-project_file="$(jq -er --arg key "${entry_key}" \
-    '.entries[] | select(.key == $key) | .projectFile' "${catalog_file}")" ||
-    fail "invalid project file: ${entry_key}"
+project_path="$(jq -er --arg key "${entry_key}" \
+    '.entries[] | select(.key == $key) | .project | select(type == "string")' "${catalog_file}")" ||
+    fail "invalid project path: ${entry_key}"
+entry_directory="${project_path%/*}"
+project_file="${project_path##*/}"
 
 is_safe_relative_path "${entry_directory}" || fail "unsafe entry directory: ${entry_directory}"
 [[ "${entry_directory}" == entries/* ]] || fail "entry must remain under entries/: ${entry_directory}"
@@ -61,7 +60,6 @@ is_safe_relative_path "${project_file}" || fail "unsafe project file: ${project_
 [[ "${project_file}" != */* ]] || fail "project file must be a filename: ${project_file}"
 [[ "${project_file}" =~ ^[^/]+\.csproj$ ]] || fail "project file must be a .csproj filename: ${project_file}"
 
-project_path="${entry_directory}/${project_file}"
 entries_root="${repository_root}/entries"
 [[ -d "${entries_root}" ]] || fail "missing entries directory"
 canonical_entries_root="$(cd "${entries_root}" && pwd -P)"

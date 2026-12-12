@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Statistic_Variants",
+  "title": "Warehouse statistics",
+  "description": "Change a formatted weight, animate a packed total, and run a five-second countdown.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.ContentDisplay.Statistic.MainView",
+  "preview": {
+    "width": 640,
+    "height": 380,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

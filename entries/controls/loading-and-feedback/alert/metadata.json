@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Alert_Actions",
+  "title": "Dispatch warning",
+  "description": "Open the seal instructions from an alert, dismiss the alert, and check that the order stays available.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.LoadingAndFeedback.Alert.MainView",
+  "preview": {
+    "width": 640,
+    "height": 372,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

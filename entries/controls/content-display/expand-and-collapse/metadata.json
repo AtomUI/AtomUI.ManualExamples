@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "ExpanderCollapse_Toggle",
+  "title": "Packing panels",
+  "description": "Keep a check value while folding one region, then compare multi-open and accordion panels.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.ContentDisplay.ExpandAndCollapse.MainView",
+  "preview": {
+    "width": 640,
+    "height": 520,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "AsyncImage_Load",
+  "title": "Parcel image loading",
+  "description": "Hold an image in the loading state, simulate a decode failure, and replace the source.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.TextAndImages.AsyncImage.MainView",
+  "preview": {
+    "width": 640,
+    "height": 445,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

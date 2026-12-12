@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.ContentDisplay.ExpandAndCollapse.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24" MaxWidth="592" Spacing="16">
+                <TextBlock Text="Packing panels" FontSize="20" FontWeight="SemiBold" />
+                <atom:Expander Header="Seal check" IsExpanded="True">
+                    <atom:CheckBox Content="Seal confirmed" />
+                </atom:Expander>
+                <atom:CheckBox x:Name="AccordionMode" Content="Accordion mode" />
+                <atom:Collapse IsAccordion="{Binding #AccordionMode.IsChecked}">
+                    <atom:CollapseItem Header="Label instructions" IsSelected="True">
+                        <TextBlock Text="Apply the shipping label to the top face." TextWrapping="Wrap" />
+                    </atom:CollapseItem>
+                    <atom:CollapseItem Header="Loading instructions">
+                        <TextBlock Text="Confirm the seal at Dock B." TextWrapping="Wrap" />
+                    </atom:CollapseItem>
+                </atom:Collapse>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

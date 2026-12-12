@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.LoadingAndFeedback.Alert.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="14">
+            <TextBlock Text="Dispatch warning" FontSize="20" FontWeight="SemiBold" />
+            <atom:Alert x:Name="Warning" Type="Warning" IsShowIcon="True" IsClosable="True"
+                        Message="Seal confirmation required"
+                        Description="Confirm the package seal before handing off ORD-1001."
+                        CloseRequest="DismissWarning">
+                <atom:Alert.ExtraAction>
+                    <atom:Button Content="Show instructions" ButtonType="Link" Click="ShowInstructions" />
+                </atom:Alert.ExtraAction>
+            </atom:Alert>
+            <Border x:Name="Instructions" Padding="14" IsVisible="False" CornerRadius="6"
+                    Background="{atom:SharedTokenResource ColorFillQuaternary}">
+                <TextBlock Text="At Dock B, compare the seal with the manifest." TextWrapping="Wrap" />
+            </Border>
+            <Border Padding="14" CornerRadius="6" Background="{atom:SharedTokenResource ColorFillQuaternary}">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Order ORD-1001" FontWeight="SemiBold" />
+                    <TextBlock Text="Office supplies · Dock B" />
+                </StackPanel>
+            </Border>
+            <atom:Button x:Name="Restore" Content="Restore warning" IsVisible="False"
+                         HorizontalAlignment="Left" Click="RestoreWarning" />
+        </StackPanel>
+    </Border>
+</UserControl>

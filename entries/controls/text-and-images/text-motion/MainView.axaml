@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.TextAndImages.TextMotion.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24" MaxWidth="592" Spacing="16">
+                <TextBlock Text="Order status motion" FontSize="20" FontWeight="SemiBold" />
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Heading entrance" FontWeight="SemiBold" />
+                    <atom:TextReveal x:Name="Heading" Text="Order summary" FontSize="23"
+                                     Trigger="Manual" Mode="Wipe" MotionDuration="0:0:1.2" />
+                    <atom:Button Content="Replay heading" Click="Replay" HorizontalAlignment="Left" />
+                </StackPanel>
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Short label transition" FontWeight="SemiBold" />
+                    <atom:TextMorph x:Name="Status" Text="Ready" FontSize="21" MotionDuration="0:0:0.8" />
+                    <atom:Button Content="Switch label" Click="SwitchLabel" HorizontalAlignment="Left" />
+                </StackPanel>
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Work status sweep" FontWeight="SemiBold" />
+                    <atom:TextShimmer x:Name="Work" Text="Ready to sync" FontSize="21" />
+                    <atom:Button x:Name="WorkButton" Content="Start sync" Click="ToggleWork" HorizontalAlignment="Left" />
+                </StackPanel>
+                <atom:CheckBox Content="Reduce motion" IsCheckedChanged="ChangeMotion" />
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

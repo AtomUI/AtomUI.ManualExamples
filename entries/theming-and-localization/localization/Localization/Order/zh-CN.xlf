@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="2.1" srcLang="en-US" xmlns="urn:oasis:names:tc:xliff:document:2.0" trgLang="zh-CN">
+  <file id="AtomUI.ManualExamples.ThemingAndLocalization.Localization.OrderLangResourceKind">
+    <unit id="Orders">
+      <segment>
+        <source>Orders</source>
+        <target state="final">订单</target>
+      </segment>
+    </unit>
+    <unit id="BackToOrders">
+      <segment>
+        <source>Back to orders</source>
+        <target state="final">返回订单</target>
+      </segment>
+    </unit>
+    <unit id="OrdersSelected">
+      <segment>
+        <source>Order list selected</source>
+        <target state="final">已选择订单列表</target>
+      </segment>
+    </unit>
+    <unit id="Title">
+      <segment>
+        <source>Order overview</source>
+        <target state="final">订单概览</target>
+      </segment>
+    </unit>
+    <unit id="Status">
+      <segment>
+        <source>Ready for dispatch</source>
+        <target state="final">待发运</target>
+      </segment>
+    </unit>
+    <unit id="ShipDate">
+      <segment>
+        <source>Ship date</source>
+        <target state="final">发货日期</target>
+      </segment>
+    </unit>
+    <unit id="ShipTime">
+      <segment>
+        <source>Ship time</source>
+        <target state="final">发货时间</target>
+      </segment>
+    </unit>
+    <unit id="Amount">
+      <segment>
+        <source>Amount</source>
+        <target state="final">金额</target>
+      </segment>
+    </unit>
+    <unit id="ShowDetails">
+      <segment>
+        <source>Show details</source>
+        <target state="final">查看详情</target>
+      </segment>
+    </unit>
+    <unit id="NoteTitle">
+      <segment>
+        <source>Dispatch note</source>
+        <target state="final">发货备注</target>
+      </segment>
+    </unit>
+    <unit id="Note">
+      <segment>
+        <source>Verify the seal at Dock B.</source>
+        <target state="final">请在 B 区核对封签。</target>
+      </segment>
+    </unit>
+    <unit id="CloseDetails">
+      <segment>
+        <source>Close details</source>
+        <target state="final">关闭详情</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:local="using:AtomUI.ManualExamples.Controls.ListsAndTrees.ListView"
+             x:Class="AtomUI.ManualExamples.Controls.ListsAndTrees.ListView.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+        <StackPanel Margin="24" MaxWidth="592" Spacing="14">
+            <TextBlock Text="Warehouse shipments" FontSize="20" FontWeight="SemiBold" />
+            <atom:ListView x:Name="Shipments" Height="350" IsGroupEnabled="True" IsGroupExpansionEnabled="True"
+                           IsSelectable="True" SelectionMode="Single" IsShowSelectedIndicator="True"
+                           PageSize="3" PaginationVisibility="Bottom" SelectionChanged="ReadSelection">
+                <atom:ListView.GroupItemTemplate>
+                    <DataTemplate x:DataType="atom:IListItemData">
+                        <TextBlock Text="{Binding Content}" FontWeight="SemiBold" />
+                    </DataTemplate>
+                </atom:ListView.GroupItemTemplate>
+                <atom:ListView.ItemTemplate>
+                    <DataTemplate x:DataType="local:ShipmentRow">
+                        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+                            <StackPanel Spacing="2" Margin="0,0,16,0">
+                                <TextBlock Text="{Binding Content}" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding ItemKey}"
+                                           Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                            </StackPanel>
+                            <atom:CheckBox x:Name="Details" Grid.Column="1" Content="Details"
+                                           AutomationProperties.Name="{Binding DetailsLabel}"
+                                           IsChecked="{Binding IsDetailsOpen, Mode=TwoWay}" />
+                            <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Margin="0,8,0,0" TextWrapping="Wrap"
+                                       IsVisible="{Binding #Details.IsChecked}" Text="{Binding Detail}" />
+                        </Grid>
+                    </DataTemplate>
+                </atom:ListView.ItemTemplate>
+                <atom:ListView.BottomPagination>
+                    <atom:Pagination x:Name="Pages" />
+                </atom:ListView.BottomPagination>
+            </atom:ListView>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="Page" />
+                <TextBlock Text="{Binding #Pages.CurrentPage}" />
+            </StackPanel>
+            <TextBlock x:Name="Current" Text="Selected order: none" FontWeight="SemiBold" />
+        </StackPanel>
+    </Border>
+</UserControl>

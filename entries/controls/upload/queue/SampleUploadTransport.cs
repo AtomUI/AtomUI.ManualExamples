@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Text;
 using AtomUI.Controls;
 using AtomUI.Desktop.Controls;
@@ -54,18 +53,16 @@ internal sealed class SampleFileSource(
     }
 }
 
-internal sealed class SampleUploadTransport : IFileUploadTransport
+internal sealed class SampleUploadTransport : IUploadTransport
 {
-    public async Task<FileUploadResult> UploadAsync(
-        UploadFileInfo fileInfo,
-        object? context = null,
-        IProgress<FileUploadProgress>? progress = null,
-        CancellationToken cancellationToken = default)
+    public async Task<UploadResult> UploadAsync(
+        UploadRequest request,
+        IProgress<UploadProgress> progress,
+        CancellationToken cancellationToken)
     {
-        var timer = Stopwatch.StartNew();
-        var sample = fileInfo.Source as SampleFileSource;
+        var sample = request.Source as SampleFileSource;
         var failThisAttempt = sample is { Behavior: SampleBehavior.FailOnce } && sample.IsFirstAttempt();
-        await using var content = await fileInfo.Source.OpenReadAsync(cancellationToken);
+        await using var content = await request.Source.OpenReadAsync(cancellationToken);
         var buffer = new byte[32];
         var bytesRead = 0L;
         while (true)
@@ -79,14 +76,14 @@ internal sealed class SampleUploadTransport : IFileUploadTransport
             bytesRead += count;
             if (bytesRead > SmallFilePolicy.MaxBytes)
             {
-                return FileUploadResult.FailureResult(FileUploadErrorCode.ValidationFailed, "size limit");
+                return UploadResult.Failure(UploadErrorKind.File, "size limit");
             }
 
             await Task.Delay(120, cancellationToken);
-            progress?.Report(new FileUploadProgress { BytesSent = bytesRead, TotalBytes = fileInfo.Size ?? 0 });
+            progress.Report(new UploadProgress(bytesRead, request.Size));
             if (failThisAttempt)
             {
-                return FileUploadResult.FailureResult(FileUploadErrorCode.ServerError, "Sample interruption. Retry this file.");
+                return UploadResult.Failure(UploadErrorKind.Server, "Sample interruption. Retry this file.");
             }
 
             if (sample is { Behavior: SampleBehavior.Hold })
@@ -95,12 +92,6 @@ internal sealed class SampleUploadTransport : IFileUploadTransport
             }
         }
 
-        return new FileUploadResult
-        {
-            Status = FileUploadStatus.Success,
-            FileSize = bytesRead,
-            BytesUploaded = bytesRead,
-            ElapsedTime = timer.Elapsed,
-        };
+        return UploadResult.Success();
     }
 }

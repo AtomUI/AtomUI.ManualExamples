@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Name="Screen"
+             x:Class="AtomUI.ManualExamples.Controls.LoadingAndFeedback.Progress.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="14">
+            <TextBlock Text="Dispatch progress" FontSize="20" FontWeight="SemiBold" />
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="20" RowSpacing="14">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Line" FontWeight="SemiBold" />
+                    <Panel Height="65">
+                        <atom:ProgressBar x:Name="LineProgress" Value="{Binding #Screen.TaskProgress}"
+                                         Status="{Binding #Screen.TaskStatus}" VerticalAlignment="Center" />
+                    </Panel>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="6">
+                    <TextBlock Text="Steps" FontWeight="SemiBold" />
+                    <Panel Height="65">
+                        <atom:StepsProgressBar Steps="5"
+                                               Value="{Binding #Screen.TaskProgress}"
+                                               Status="{Binding #Screen.TaskStatus}" VerticalAlignment="Center" />
+                    </Panel>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Spacing="8" HorizontalAlignment="Center">
+                    <TextBlock Text="Circle" HorizontalAlignment="Center" FontWeight="SemiBold" />
+                    <atom:CircleProgress Value="{Binding #Screen.TaskProgress}"
+                                         Status="{Binding #Screen.TaskStatus}" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1" Spacing="8" HorizontalAlignment="Center">
+                    <TextBlock Text="Dashboard" HorizontalAlignment="Center" FontWeight="SemiBold" />
+                    <atom:DashboardProgress DashboardGapPosition="Bottom" GapDegree="75"
+                                            Value="{Binding #Screen.TaskProgress}"
+                                            Status="{Binding #Screen.TaskStatus}" />
+                </StackPanel>
+            </Grid>
+            <WrapPanel ItemSpacing="8" LineSpacing="8">
+                <atom:Button Content="Advance to 80%" Click="Advance" />
+                <atom:Button x:Name="RotateButton" Content="Vertical line" Click="ToggleDirection" />
+                <atom:Button x:Name="ErrorButton" Content="Mark interruption" Click="ToggleError" />
+            </WrapPanel>
+            <TextBlock x:Name="StatusText" Text="60% · dispatch in progress" />
+        </StackPanel>
+    </Border>
+</UserControl>

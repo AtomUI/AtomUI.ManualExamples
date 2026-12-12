@@ -17,8 +17,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AtomUI.Desktop.Controls.Themes.AntDesign" Version="6.3.4" />
-    <PackageReference Include="AtomUI.Generator" Version="6.3.4" PrivateAssets="all" />
+    <PackageReference Include="AtomUI.Desktop.Controls.Themes.AntDesign" Version="6.3.5" />
+    <PackageReference Include="AtomUI.Generator" Version="6.3.5" PrivateAssets="all" />
     <PackageReference Include="AtomUI.Fonts.AlibabaSans" Version="6.3.2" />
     <PackageReference Include="AtomUI.Fonts.AlibabaPuHuiTi" Version="6.3.2" />
     <PackageReference Include="Avalonia.Browser" Version="12.2.1" />

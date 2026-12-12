@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.OverlaysAndDialogs.Drawer.MainView">
+    <UserControl.Styles>
+        <Style Selector="atom|Drawer.sheet">
+            <atom:DrawerDragHandleStyle x:SetterTargetType="Border">
+                <Setter Property="Background" Value="{atom:SharedTokenResource ColorPrimary}" />
+            </atom:DrawerDragHandleStyle>
+        </Style>
+    </UserControl.Styles>
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock Text="Dispatch workspace" FontSize="20" FontWeight="SemiBold" />
+                <Grid ColumnDefinitions="222,*" ColumnSpacing="14" Height="365">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Order list" FontWeight="SemiBold" />
+                        <TextBlock Text="ORD-1001 · Office supplies" TextWrapping="Wrap" />
+                        <atom:Button Content="Inspect second order" HorizontalAlignment="Left" Click="SelectSecond" />
+                        <atom:CheckBox x:Name="EditorToggle" Content="Open details" IsCheckedChanged="SwitchPanel" />
+                        <atom:CheckBox x:Name="NotesToggle" Content="Open bottom notes" IsCheckedChanged="SwitchPanel" />
+                        <TextBlock x:Name="Selected" Text="Selected: ORD-1001" />
+                    </StackPanel>
+                    <Border Grid.Column="1" x:Name="Details" ClipToBounds="True" CornerRadius="8"
+                            Background="{atom:SharedTokenResource ColorFillQuaternary}">
+                        <TextBlock Margin="14" Text="Detail area" FontWeight="SemiBold" />
+                    </Border>
+                    <atom:Drawer x:Name="OrderDrawer" IsOpen="{Binding #EditorToggle.IsChecked, Mode=TwoWay}"
+                                 OpenOn="{Binding #Details}" Placement="Right" DialogSize="290"
+                                 PushOffsetPercent="0.18" Title="Order details" IsShowMask="False">
+                        <Panel>
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="ORD-1001 · Office supplies" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <TextBlock Text="Dock B handoff" />
+                                <atom:Button Content="Open nested drawer" HorizontalAlignment="Left" Click="ShowNested" />
+                            </StackPanel>
+                            <atom:Drawer x:Name="Nested" Title="Route check" Placement="Right" DialogSize="185"
+                                         IsShowMask="False">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="Verify Dock B." />
+                                    <atom:Button Content="Close nested" HorizontalAlignment="Left" Click="HideNested" />
+                                </StackPanel>
+                            </atom:Drawer>
+                        </Panel>
+                        <atom:Drawer.Footer>
+                            <atom:Button Content="Close details" HorizontalAlignment="Left" Click="CloseDetails" />
+                        </atom:Drawer.Footer>
+                    </atom:Drawer>
+                    <atom:Drawer x:Name="Notes" Classes="sheet" Title="Delivery notes" Placement="Bottom"
+                                 OpenOn="{Binding #Details}" DialogSize="186" IsDragToCloseEnabled="True"
+                                 IsOpen="{Binding #NotesToggle.IsChecked, Mode=TwoWay}">
+                        <TextBlock Text="Seal confirmed for ORD-1001." />
+                    </atom:Drawer>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

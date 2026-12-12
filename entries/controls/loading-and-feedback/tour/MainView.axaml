@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.LoadingAndFeedback.Tour.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock Text="Guide a dispatch review" FontSize="20" FontWeight="SemiBold" />
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <atom:Button Content="Start tour" ButtonType="Primary" Click="StartTour" />
+                    <atom:CheckBox x:Name="TextSteps" Content="Text step indicator" />
+                    <TextBlock x:Name="TourState" Text="Tour closed · next start is step 1"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+                <Border Padding="16" CornerRadius="8" Background="{atom:SharedTokenResource ColorFillQuaternary}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Order ORD-1001" FontWeight="SemiBold" />
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <atom:Button x:Name="FilterTarget" Content="Find order" Click="FindOrder" />
+                            <atom:Button x:Name="ReviewTarget" Content="Review seal" Click="ReviewSeal" />
+                            <atom:Button x:Name="SaveTarget" Content="Save dispatch" Click="SaveDispatch" />
+                        </StackPanel>
+                        <TextBlock x:Name="OrderStatus" Text="Office supplies · Dock B" />
+                    </StackPanel>
+                </Border>
+                <atom:Tour x:Name="Guide" IsShowMask="True" Placement="BottomLeft" IsDisabledInteraction="True">
+                    <atom:TourStep x:Name="FindStep" Title="Find the dispatch order"
+                                   Description="Use the order key ORD-1001 to locate the dispatch." />
+                    <atom:TourStep x:Name="ReviewStep" Title="Review the seal"
+                                   Description="Check the package seal against the manifest." />
+                    <atom:TourStep x:Name="SaveStep" Title="Save the dispatch"
+                                   Description="Record the handoff to Dock B." />
+                </atom:Tour>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

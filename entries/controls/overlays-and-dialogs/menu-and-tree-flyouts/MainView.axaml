@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.OverlaysAndDialogs.MenuAndTreeFlyouts.MainView">
+    <UserControl.Resources>
+        <TreeDataTemplate x:Key="RouteTemplate" DataType="atom:ITreeItemNode" ItemsSource="{Binding Children}">
+            <TextBlock Text="{Binding Header}" />
+        </TreeDataTemplate>
+    </UserControl.Resources>
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock Text="Dispatch actions and routes" FontSize="20" FontWeight="SemiBold" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                    <atom:Button x:Name="MenuAnchor" Content="Choose action" HorizontalAlignment="Left" Click="OpenMenu" />
+                    <atom:Button x:Name="TreeAnchor" Grid.Column="1" Content="Choose route" HorizontalAlignment="Left" Click="OpenRoutes" />
+                </Grid>
+                <StackPanel Margin="0,185,0,0" Spacing="6">
+                    <atom:Button Content="Close route tree" HorizontalAlignment="Left" Click="CloseRoutes" />
+                    <TextBlock x:Name="ActionState" Text="Action: none" />
+                    <TextBlock x:Name="RouteState" Text="Route: none" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

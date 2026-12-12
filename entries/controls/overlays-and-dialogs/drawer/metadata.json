@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Drawer_OpenClose",
+  "title": "Dispatch workspace",
+  "description": "Open a local drawer, check nested push and restore, then drag a bottom sheet and read the bound state.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.OverlaysAndDialogs.Drawer.MainView",
+  "preview": {
+    "width": 640,
+    "height": 480,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

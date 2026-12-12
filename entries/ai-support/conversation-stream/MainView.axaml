@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.AISupport.ConversationStream.MainView">
+    <UserControl.Styles>
+        <!-- Keep pointer focus on the editor in the published 6.3.5 theme. -->
+        <Style Selector="atom|LineEdit:not(:disabled) /template/ :is(Control)#PART_AddOnDecoratedBox">
+            <Setter Property="Focusable" Value="False" />
+        </Style>
+    </UserControl.Styles>
+    <Border Padding="22" Background="{atom:SharedTokenResource ColorBgContainer}">
+        <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" RowSpacing="12">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="Order assistant" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <atom:Button Grid.Column="1" Content="Reset" Click="Reset"/>
+            </Grid>
+            <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="8">
+                <atom:Button x:Name="Dispatch" Content="Dispatch" Click="SwitchSession"/>
+                <atom:Button Grid.Column="1" x:Name="Inventory" Content="Inventory" Click="SwitchSession"/>
+                <TextBlock Grid.Column="3" Text="Local sample · No network requests"
+                           VerticalAlignment="Center" Foreground="{atom:SharedTokenResource ColorTextSecondary}"/>
+            </Grid>
+            <Border Grid.Row="2" Background="{atom:SharedTokenResource ColorFillQuaternary}" CornerRadius="8" Padding="14,10">
+                <ScrollViewer x:Name="Timeline" ScrollChanged="OnScroll" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="Messages" Spacing="12" Margin="0,0,12,4"/>
+                </ScrollViewer>
+            </Border>
+            <Grid Grid.Row="3" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
+                <TextBlock x:Name="State" VerticalAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                <atom:Button Grid.Column="1" x:Name="Latest" Content="Latest" Click="ShowLatest"/>
+                <atom:Button Grid.Column="2" x:Name="Retry" Content="Retry" Click="RetryTurn"/>
+                <atom:Button Grid.Column="3" x:Name="Stop" Content="Stop" Click="StopTurn"/>
+            </Grid>
+            <Grid Grid.Row="4" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <atom:LineEdit x:Name="Prompt" PlaceholderText="Ask about the selected task" HorizontalAlignment="Stretch"
+                               AutomationProperties.Name="Question" EnterPressed="SubmitPrompt"/>
+                <atom:Button Grid.Column="1" x:Name="Fail" Content="Fail once" Click="FailOnce"/>
+                <atom:Button Grid.Column="2" x:Name="Send" ButtonType="Primary" Content="Send" Click="SubmitPrompt"/>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Carousel_Navigation",
+  "title": "Dispatch carousel",
+  "description": "Switch two pages using the arrows, then compare autoplay with and without a pointer press on a page.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.ContentDisplay.Carousel.MainView",
+  "preview": {
+    "width": 640,
+    "height": 420,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

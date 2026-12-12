@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:local="using:AtomUI.ManualExamples.ThemingAndLocalization.DesignLanguages"
+             x:Class="AtomUI.ManualExamples.ThemingAndLocalization.DesignLanguages.MainView"
+             x:DataType="local:MainView"
+             Background="{atom:SharedTokenResource ColorBgContainer}">
+    <StackPanel Margin="24,20" Spacing="16">
+        <Border Padding="18,14"
+                BorderThickness="1"
+                BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                CornerRadius="8">
+            <StackPanel Spacing="10">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="Order draft" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="1" Text="ORD-1001" VerticalAlignment="Center"
+                               Foreground="{atom:SharedTokenResource ColorTextSecondary}" />
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="14">
+                    <atom:Button Content="Save draft" ButtonType="Primary" Command="{Binding SaveCommand}" />
+                    <TextBlock x:Name="SaveCount" Text="Saved: 0" VerticalAlignment="Center"
+                               AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Spacing="7">
+            <TextBlock Text="Design language" FontWeight="SemiBold" />
+            <WrapPanel ItemSpacing="8" LineSpacing="8">
+                <atom:Button Content="Ant Design" Tag="AntDesign" Click="SelectLanguage" />
+                <atom:Button Content="Shadcn" Tag="Shadcn" Click="SelectLanguage" />
+                <atom:Button Content="PrimeNG" Tag="PrimeNG" Click="SelectLanguage" />
+                <atom:Button Content="Daybreak Blue" Tag="DaybreakBlue" Click="SelectLanguage" />
+            </WrapPanel>
+        </StackPanel>
+
+        <StackPanel Spacing="7">
+            <TextBlock Text="Appearance and density" FontWeight="SemiBold" />
+            <WrapPanel ItemSpacing="8" LineSpacing="8">
+                <atom:Button Content="Light" Tag="Light" Click="SelectAppearance" />
+                <atom:Button Content="Dark" Tag="Dark" Click="SelectAppearance" />
+                <atom:Button Content="System" Tag="System" Click="SelectAppearance" />
+                <atom:Button Margin="12,0,0,0" Content="Default density" Tag="Default" Click="SelectDensity" />
+                <atom:Button Content="Compact" Tag="Compact" Click="SelectDensity" />
+            </WrapPanel>
+            <TextBlock x:Name="ThemeStatus" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+
+        <StackPanel Spacing="7">
+            <WrapPanel ItemSpacing="8" LineSpacing="8">
+                <atom:Button Content="Save preference" Click="SavePreference" />
+                <atom:Button Content="Restore preference" Click="RestorePreference" />
+            </WrapPanel>
+            <TextBlock x:Name="PreferenceStatus" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                       Foreground="{atom:SharedTokenResource ColorTextSecondary}"
+                       Text="Save the active theme to restore it later." />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

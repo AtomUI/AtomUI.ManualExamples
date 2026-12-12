@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:icons="https://atomui.net/icons/antdesign"
+             x:Class="AtomUI.ManualExamples.ThemingAndLocalization.FontsAndIcons.MainView">
+    <Border Padding="24" Background="{atom:SharedTokenResource ColorBgContainer}">
+        <StackPanel Spacing="14">
+            <TextBlock Text="Order typography" FontSize="22" FontWeight="SemiBold" />
+
+            <WrapPanel ItemSpacing="8" LineSpacing="8">
+                <atom:Button Content="Toggle font size" Click="ToggleFontSize" />
+                <atom:Button Content="Toggle line height" Click="ToggleLineHeight" />
+                <TextBlock x:Name="Metrics" Text="20 DIP text / 32 DIP line height" Margin="8,0,0,0"
+                           VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite" />
+            </WrapPanel>
+
+            <Border Padding="16,12" MinHeight="110" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{atom:SharedTokenResource ColorBorderSecondary}"
+                    Background="{atom:SharedTokenResource ColorFillQuaternary}">
+                <TextBlock x:Name="SampleText" FontSize="20" LineHeight="32"
+                           TextWrapping="Wrap" VerticalAlignment="Top"
+                           Text="Dispatch · 订单已就绪&#10;Dock B · 核对封签 · ORD-1001" />
+            </Border>
+
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="LatinFamily" />
+                <TextBlock x:Name="HanFamily" />
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="Ant Design search icons" FontWeight="SemiBold" />
+                <WrapPanel ItemSpacing="22" LineSpacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <atom:IconPresenter x:Name="SmallIcon" Width="16" Height="16"
+                                            AutomationProperties.AccessibilityView="Raw"
+                                            Icon="{icons:AntDesignIconProvider SearchOutlined}"
+                                            IconBrush="{atom:SharedTokenResource ColorPrimary}" />
+                        <TextBlock Text="16 DIP" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <atom:IconPresenter x:Name="LargeIcon" Width="24" Height="24"
+                                            AutomationProperties.AccessibilityView="Raw"
+                                            Icon="{icons:AntDesignIconProvider SearchOutlined}"
+                                            IconBrush="{atom:SharedTokenResource ColorPrimary}" />
+                        <TextBlock Text="24 DIP" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <atom:IconButton x:Name="SearchButton" Width="42" Height="36" IconWidth="20" IconHeight="20"
+                                         Icon="{icons:AntDesignIconProvider SearchOutlined}"
+                                         AutomationProperties.Name="Search orders"
+                                         ToolTip.Tip="Search orders" Click="SearchOrders" />
+                        <TextBlock x:Name="SearchCount" Text="Search requests: 0" VerticalAlignment="Center"
+                                   AutomationProperties.LiveSetting="Polite" />
+                    </StackPanel>
+                </WrapPanel>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

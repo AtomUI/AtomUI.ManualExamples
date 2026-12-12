@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "key": "SplitView_Toggle",
+  "title": "Order sidebar",
+  "description": "Open and close an order sidebar and compare the content width in Inline and Overlay modes.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.Layout.SplitView.MainView",
+  "preview": {
+    "width": 660,
+    "height": 296,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    },
+    {
+      "path": "Program.cs",
+      "displayName": "Program.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 30
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

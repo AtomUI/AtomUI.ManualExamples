@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:local="using:AtomUI.ManualExamples.Controls.DataGrid.Columns"
+             x:Class="AtomUI.ManualExamples.Controls.DataGrid.Columns.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="12">
+            <TextBlock Text="Order columns" FontSize="20" FontWeight="SemiBold" />
+            <atom:DataGrid x:Name="Orders" x:DataType="local:OrderRow" Height="290"
+                           IsReadOnly="True" AutoGenerateColumns="False" IsFrameBorderVisible="True"
+                           LeftFrozenColumnCount="1" HorizontalScrollBarVisibility="Visible" CanUserResizeColumns="True">
+                <atom:DataGrid.ColumnGroups>
+                    <atom:DataGridTextColumn Header="Order" Width="120" FieldId="{x:Static local:OrderRow.NumberField}"
+                                             Binding="{Binding OrderNumber}" />
+                    <atom:DataGridColumnGroupItem Header="Purchase">
+                        <atom:DataGridTextColumn Header="Name" Width="208" FieldId="{x:Static local:OrderRow.NameField}"
+                                                 Binding="{Binding Name}" />
+                        <atom:DataGridNumericColumn Header="Amount" Width="130" FormatString="0.00"
+                                                    FieldId="{x:Static local:OrderRow.AmountField}"
+                                                    Binding="{Binding Amount, StringFormat='{}{0:0.00}'}" />
+                        <atom:DataGridCheckBoxColumn Header="Verified" Width="110"
+                                                     FieldId="{x:Static local:OrderRow.VerifiedField}" Binding="{Binding Verified}" />
+                    </atom:DataGridColumnGroupItem>
+                    <atom:DataGridColumnGroupItem Header="Dispatch">
+                        <atom:DataGridTemplateColumn Header="Status" Width="145" FieldId="{x:Static local:OrderRow.StatusField}">
+                            <atom:DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="local:OrderRow">
+                                    <atom:Tag Text="{Binding Status}" />
+                                </DataTemplate>
+                            </atom:DataGridTemplateColumn.CellTemplate>
+                        </atom:DataGridTemplateColumn>
+                        <atom:DataGridTextColumn Header="Destination" Width="184"
+                                                 FieldId="{x:Static local:OrderRow.DockField}" Binding="{Binding Dock}" />
+                    </atom:DataGridColumnGroupItem>
+                </atom:DataGrid.ColumnGroups>
+            </atom:DataGrid>
+            <TextBlock Text="Drag the bottom scrollbar to reveal Dispatch. The Order column stays visible."
+                       TextWrapping="Wrap" />
+        </StackPanel>
+    </Border>
+</UserControl>

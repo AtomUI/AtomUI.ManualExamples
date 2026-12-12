@@ -1,0 +1,36 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.TextAndImages.Text.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24" MaxWidth="592" Spacing="16">
+                <TextBlock Text="Order text" FontSize="20" FontWeight="SemiBold" />
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Wrapped title" FontWeight="SemiBold" />
+                    <atom:TextBlock Width="276" HorizontalAlignment="Left" TextWrapping="Wrap"
+                                    Text="Inventory and packing instructions for order ORD-1001" />
+                </StackPanel>
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Selectable order number" FontWeight="SemiBold" />
+                    <atom:SelectableTextBlock Text="ORD-1001 · Pending review"
+                                              AutomationProperties.Name="Selectable order number"
+                                              HorizontalAlignment="Left" />
+                </StackPanel>
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Match term" FontWeight="SemiBold" />
+                    <atom:LineEdit x:Name="Term" Text="Order" Width="180" HorizontalAlignment="Left"
+                                   AutomationProperties.Name="Match term" />
+                    <atom:HighlightableTextBlock Text="Order received · Order ready"
+                                                 HighlightWords="{Binding #Term.Text}"
+                                                 HighlightBackground="#f9dc7d" HighlightForeground="#322600" />
+                </StackPanel>
+                <StackPanel Spacing="4">
+                    <atom:HyperLinkTextBlock Text="Open order details" HorizontalAlignment="Left"
+                                             Click="ShowOrderDetails" />
+                    <TextBlock x:Name="LinkStatus" Text="No order opened." />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

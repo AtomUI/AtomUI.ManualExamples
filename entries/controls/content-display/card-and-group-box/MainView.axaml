@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:antdicons="https://atomui.net/icons/antdesign"
+             x:Class="AtomUI.ManualExamples.Controls.ContentDisplay.CardAndGroupBox.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24" MaxWidth="592" Spacing="16">
+                <TextBlock Text="Packing review" FontSize="20" FontWeight="SemiBold" />
+                <atom:Card Header="Order ORD-1001">
+                    <atom:Card.Extra>
+                        <atom:Button x:Name="NotesButton" Content="Show notes" ButtonType="Link" Click="ToggleNotes" />
+                    </atom:Card.Extra>
+                    <StackPanel Spacing="10">
+                        <atom:CardMetaContent Header="Office supplies">
+                            <TextBlock x:Name="Status" Text="Awaiting review" />
+                        </atom:CardMetaContent>
+                        <atom:Card x:Name="Notes" Header="Dispatch notes" IsInnerMode="True" IsVisible="False">
+                            <TextBlock Text="Dock B · Confirm the seal before loading" TextWrapping="Wrap" />
+                        </atom:Card>
+                    </StackPanel>
+                    <atom:Card.Actions>
+                        <atom:CardActionButton Icon="{antdicons:AntDesignIconProvider CheckOutlined}"
+                                               AutomationProperties.Name="Mark reviewed" Click="MarkReviewed" />
+                    </atom:Card.Actions>
+                </atom:Card>
+                <atom:GroupBox x:Name="Checklist" HeaderTitle="Seal checks">
+                    <StackPanel Margin="12" Spacing="8">
+                        <atom:CheckBox Content="Label attached" IsChecked="True" />
+                        <atom:CheckBox Content="Seal confirmed" />
+                    </StackPanel>
+                </atom:GroupBox>
+                <atom:Button Content="Move group title" HorizontalAlignment="Left" Click="MoveTitle" />
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

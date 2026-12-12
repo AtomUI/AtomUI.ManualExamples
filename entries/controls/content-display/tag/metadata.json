@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Tag_Selection",
+  "title": "Order tags",
+  "description": "Remove a temporary notice, compare active and disabled tags, and inspect the selected option keys.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.ContentDisplay.Tag.MainView",
+  "preview": {
+    "width": 640,
+    "height": 405,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

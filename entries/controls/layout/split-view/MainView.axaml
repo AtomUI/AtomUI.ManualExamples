@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.Layout.SplitView.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <Grid RowDefinitions="Auto,Auto,*" RowSpacing="14">
+            <TextBlock Text="Order sidebar" FontSize="20" FontWeight="SemiBold" />
+            <WrapPanel Grid.Row="1" ItemSpacing="8" LineSpacing="8">
+                <atom:Button Content="Toggle pane" Click="TogglePane" />
+                <atom:Button Content="Switch mode" Click="SwitchMode" />
+                <TextBlock x:Name="State" VerticalAlignment="Center" Margin="8,0,0,0"
+                           AutomationProperties.LiveSetting="Polite" />
+            </WrapPanel>
+            <atom:SplitView Grid.Row="2" x:Name="Sidebar" DisplayMode="Inline" OpenPaneLength="176"
+                            CompactPaneLength="52" PanePlacement="Left">
+                <atom:SplitView.Pane>
+                    <Border Background="{atom:SharedTokenResource ColorPrimaryBg}" Padding="16">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="Orders" FontWeight="SemiBold" />
+                            <TextBlock Text="Pending" />
+                            <TextBlock Text="Ready to ship" />
+                            <TextBlock Text="Completed" />
+                        </StackPanel>
+                    </Border>
+                </atom:SplitView.Pane>
+                <Border x:Name="OrderContent" Background="{atom:SharedTokenResource ColorFillQuaternary}"
+                        Padding="18" SizeChanged="UpdateWidth">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="Ready to ship" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="ORD-1001 · Office supplies" />
+                        <TextBlock Text="ORD-1002 · Packing supplies" />
+                    </StackPanel>
+                </Border>
+            </atom:SplitView>
+        </Grid>
+    </Border>
+</UserControl>

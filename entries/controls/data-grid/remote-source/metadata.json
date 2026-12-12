@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "key": "DataGrid_RangeQuery",
+  "title": "Query warehouse orders",
+  "description": "Scroll through requested ranges, filter and sort data, and compare a late reply with the active query.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.DataGrid.RangeQuery.MainView",
+  "preview": {
+    "width": 720,
+    "height": 555,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    },
+    {
+      "path": "OrderRow.cs",
+      "displayName": "OrderRow.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 30
+    },
+    {
+      "path": "SampleRangeSource.cs",
+      "displayName": "SampleRangeSource.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 40
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.OverlaysAndDialogs.PopupConfirm.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+            <StackPanel Spacing="14">
+                <TextBlock Text="Confirm a dispatch action" FontSize="20" FontWeight="SemiBold" />
+                <atom:PopupConfirm HorizontalAlignment="Left" Placement="RightEdgeAlignedTop"
+                                   ShouldUseOverlayPopup="True" IsArrowVisible="True"
+                                   Title="Archive this draft?" ConfirmContent="The active list will remove ORD-1001."
+                                   OkText="Archive" CancelText="Keep draft"
+                                   Confirmed="ArchiveDraft" Cancelled="KeepDraft">
+                    <atom:Button Content="Archive draft" />
+                </atom:PopupConfirm>
+                <Border Margin="0,105,0,0" Padding="14" CornerRadius="8"
+                        Background="{atom:SharedTokenResource ColorFillQuaternary}">
+                    <StackPanel Spacing="5">
+                        <TextBlock x:Name="Status" Text="Draft is active." FontWeight="SemiBold" />
+                        <TextBlock x:Name="Count" Text="Archive runs: 0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

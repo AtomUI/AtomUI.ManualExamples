@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.TextAndImages.AsyncImage.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24" MaxWidth="592" Spacing="16">
+                <TextBlock Text="Parcel image loading" FontSize="20" FontWeight="SemiBold" />
+                <Border Height="245" Background="{atom:SharedTokenResource ColorFillQuaternary}" CornerRadius="6" ClipToBounds="True">
+                    <atom:AsyncImage x:Name="Preview" Stretch="Uniform">
+                        <atom:AsyncImage.LoadingContent>
+                            <TextBlock Text="Loading parcel image..." HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </atom:AsyncImage.LoadingContent>
+                        <atom:AsyncImage.ErrorContent>
+                            <TextBlock Text="Parcel image could not be decoded." HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </atom:AsyncImage.ErrorContent>
+                    </atom:AsyncImage>
+                </Border>
+                <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <atom:Button Content="Load slowly" Click="LoadSlowly" />
+                    <atom:Button Content="Fail decoding" Click="FailDecoding" />
+                    <atom:Button Content="Load side" Click="LoadSide" />
+                    <atom:Button Content="Retry" Click="Retry" />
+                </WrapPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="{Binding #Preview.LoadState}" FontWeight="SemiBold" />
+                    <TextBlock x:Name="SourceLabel" Text="Front view" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

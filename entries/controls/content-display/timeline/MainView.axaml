@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:antdicons="https://atomui.net/icons/antdesign"
+             x:Class="AtomUI.ManualExamples.Controls.ContentDisplay.Timeline.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24" MaxWidth="592" Spacing="16">
+                <TextBlock Text="Dispatch timeline" FontSize="20" FontWeight="SemiBold" />
+                <atom:Timeline x:Name="Dispatch" Mode="Start">
+                    <atom:TimelineItem Label="09:10" Content="Order received" IndicatorColor="#16835e" />
+                    <atom:TimelineItem Label="09:24" Content="Seal verified" IndicatorColor="#16835e" />
+                    <atom:TimelineItem x:Name="LoadEvent" Label="09:40" Content="Awaiting loading" IndicatorColor="#2878d0"
+                                       IndicatorIcon="{antdicons:AntDesignIconProvider ClockCircleOutlined}" />
+                </atom:Timeline>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <atom:Button x:Name="LoadButton" Content="Mark loaded" Click="ToggleLoaded" />
+                    <atom:Button Content="Change alignment" Click="ChangeAlignment" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>

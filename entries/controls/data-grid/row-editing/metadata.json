@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "key": "DataGrid_RowEditing",
+  "title": "Edit order names",
+  "description": "Edit the first row, cancel a draft, and recover from a rejected commit.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.DataGrid.RowEditing.MainView",
+  "preview": {
+    "width": 640,
+    "height": 455,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    },
+    {
+      "path": "OrderRow.cs",
+      "displayName": "OrderRow.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 30
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

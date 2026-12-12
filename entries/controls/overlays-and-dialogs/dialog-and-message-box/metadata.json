@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Dialog_OverlayResult",
+  "title": "Confirm a dispatch handoff",
+  "description": "Await an overlay dialog result, retry an async close check, and read a message-box result.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.OverlaysAndDialogs.DialogAndMessageBox.MainView",
+  "preview": {
+    "width": 640,
+    "height": 459,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

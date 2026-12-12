@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.LoadingAndFeedback.LoadingAndSkeleton.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="14">
+            <TextBlock Text="Load a dispatch order" FontSize="20" FontWeight="SemiBold" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Refresh existing data" FontWeight="SemiBold" />
+                    <atom:Spin x:Name="Refresh" IsTipVisible="True" Tip="Refreshing orders"
+                               HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                        <Border Height="150" Padding="16" CornerRadius="8"
+                                Background="{atom:SharedTokenResource ColorFillQuaternary}">
+                                <StackPanel Spacing="8" VerticalAlignment="Top">
+                                <TextBlock Text="Order ORD-1001" FontWeight="SemiBold" />
+                                <TextBlock x:Name="RefreshDetail" Text="Office supplies · Dock B" />
+                            </StackPanel>
+                        </Border>
+                    </atom:Spin>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="8">
+                    <TextBlock Text="Load details for the first time" FontWeight="SemiBold" />
+                    <Border Height="150" Padding="16" CornerRadius="8"
+                            Background="{atom:SharedTokenResource ColorFillQuaternary}">
+                        <atom:Skeleton x:Name="Placeholder" IsShowAvatar="True" AvatarSize="42"
+                                       TitleWidth="60%" ParagraphRows="2" ParagraphLastLineWidth="55%" IsActive="True">
+                            <StackPanel Spacing="8" VerticalAlignment="Center">
+                                <TextBlock Text="Dispatch details" FontWeight="SemiBold" />
+                                <TextBlock Text="Office supplies · Dock B" />
+                                <TextBlock Text="Ready to hand off." />
+                            </StackPanel>
+                        </atom:Skeleton>
+                    </Border>
+                </StackPanel>
+            </Grid>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <atom:Button x:Name="Toggle" Content="Start loading" Click="ToggleLoading" />
+                <TextBlock x:Name="Status" Text="Order is ready." VerticalAlignment="Center" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

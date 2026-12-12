@@ -55,24 +55,25 @@ if find entries -type d \( -name bin -o -name obj \) -prune -o -name example.jso
 fi
 
 jq -e '
-    .schemaVersion == 1 and
-    .productKey == "AtomUI" and
-    .entriesRoot == "entries" and
+    .schema == "showcase-catalog-v1" and
+    .libraryKey == "AtomUIManualExamples" and
     (.entries | type == "array" and length > 0) and
     (.entries | all(
         (.key | type == "string" and test("^[A-Za-z_][A-Za-z0-9_]*$")) and
-        (.directory | type == "string" and startswith("entries/")) and
-        .metadataFile == "metadata.json" and
-        (.projectFile | type == "string" and test("^[^/]+\\.csproj$"))
-    )) and
-    (.sharedProjects | type == "array")
+        (.project | type == "string" and test("^entries/[^/]+(/[^/]+)*\\.csproj$")) and
+        (.source.files | type == "array" and length > 0) and
+        (.source.primary as $primary | .source.files | index($primary) != null)
+    ))
 ' catalog.json >/dev/null || fail "invalid catalog.json"
 
 entry_count=0
 seen_keys=""
 
-while IFS=$'\t' read -r key entry_dir metadata_file project_file; do
+while IFS=$'\t' read -r key project_path; do
     entry_count=$((entry_count + 1))
+    entry_dir="${project_path%/*}"
+    project_file="${project_path##*/}"
+    metadata_file="metadata.json"
 
     printf '%s\n' "${seen_keys}" | grep -Fqx "${key}" && fail "duplicate entry key: ${key}"
     seen_keys="${seen_keys}${key}"$'\n'
@@ -80,7 +81,6 @@ while IFS=$'\t' read -r key entry_dir metadata_file project_file; do
     is_safe_relative_path "${entry_dir}" || fail "unsafe entry directory: ${entry_dir}"
     [[ "${entry_dir}" == entries/* ]] || fail "entry must remain under entries/: ${entry_dir}"
     [[ -d "${entry_dir}" ]] || fail "missing entry directory: ${entry_dir}"
-    [[ "${metadata_file}" == "metadata.json" ]] || fail "metadataFile must be metadata.json: ${key}"
     [[ -f "${entry_dir}/${metadata_file}" ]] || fail "missing metadata: ${entry_dir}/${metadata_file}"
     [[ -f "${entry_dir}/${project_file}" ]] || fail "missing project: ${entry_dir}/${project_file}"
 
@@ -89,7 +89,12 @@ while IFS=$'\t' read -r key entry_dir metadata_file project_file; do
         fail "invalid metadata key: ${metadata}"
     [[ "${metadata_key}" == "${key}" ]] || fail "catalog and metadata key mismatch: ${key}"
 
-    jq -e '
+    jq -e --slurpfile catalog catalog.json --arg prefix "${entry_dir}/" '
+        . as $meta |
+        ($catalog[0].entries[] | select(.key == $meta.key)) as $entry |
+        .preview.width == $entry.preview.minWidth and .preview.height == $entry.preview.minHeight and
+        ([.sources[] | $prefix + .path] == $entry.source.files) and
+        ([.sources[] | select(.primary) | $prefix + .path] == [$entry.source.primary]) and
         .schemaVersion == 1 and
         (.title | type == "string" and length > 0) and
         (.description | type == "string") and
@@ -122,23 +127,27 @@ while IFS=$'\t' read -r key entry_dir metadata_file project_file; do
     grep -Fq "splash-close" "${entry_dir}/wwwroot/main.js" ||
         fail "Browser startup must close the splash after runtime initialization: ${entry_dir}"
 
-    grep -Fq '<PackageReference Include="AtomUI.Fonts.AlibabaSans" Version="6.1.2" />' \
+    grep -Fq '<PackageReference Include="AtomUI.Fonts.AlibabaSans" Version="6.3.2" />' \
         "${entry_dir}/${project_file}" ||
         fail "entries must reference the Alibaba Sans Latin font package: ${entry_dir}"
-    grep -Fq 'builder.UseAlibabaSansFont();' "${entry_dir}/App.axaml.cs" ||
+    grep -Fq '.WithFontAlibabaSans()' "${entry_dir}/Program.cs" ||
         fail "entries must register Alibaba Sans: ${entry_dir}"
-    grep -Fq 'builder.WithDefaultFontFamily("fonts:AlibabaSans#Alibaba Sans, $Default");' \
-        "${entry_dir}/App.axaml.cs" ||
+    grep -Fq 'builder.WithDefaultFontFamily(AlibabaSansFontConstants.FontFamily);' \
+        "${entry_dir}/Program.cs" ||
         fail "entries must use Alibaba Sans as the default font: ${entry_dir}"
 
-    if rg -n 'AlibabaPuHuiTi|Noto[^"<]*CJK|Microsoft\.YaHei|Microsoft YaHei|PingFang' \
+    if grep -Fq 'Include="AtomUI.Fonts.AlibabaPuHuiTi"' "${entry_dir}/${project_file}"; then
+        grep -Fq '.WithFontAlibabaPuHuiTi()' "${entry_dir}/Program.cs" ||
+            fail "the Chinese fallback package must be registered: ${entry_dir}"
+    fi
+    if rg -n 'Noto[^"<]*CJK|Microsoft\.YaHei|Microsoft YaHei|PingFang' \
         "${entry_dir}/${project_file}" "${entry_dir}/"*.cs "${entry_dir}/"*.axaml >/dev/null; then
-        fail "entries must not reference Chinese font packages or families: ${entry_dir}"
+        fail "entries must not reference unregistered CJK fonts: ${entry_dir}"
     fi
 
     project_count="$(find "${entry_dir}" -maxdepth 1 -name '*.csproj' -type f | wc -l | tr -d ' ')"
     [[ "${project_count}" == "1" ]] || fail "each entry must contain exactly one executable project: ${entry_dir}"
-done < <(jq -r '.entries[] | [.key, .directory, .metadataFile, .projectFile] | @tsv' catalog.json)
+done < <(jq -r '.entries[] | [.key, .project] | @tsv' catalog.json)
 
 [[ ${entry_count} -gt 0 ]] || fail "no entries found"
 
@@ -151,7 +160,7 @@ while IFS=$'\t' read -r shared_key project_file; do
     [[ "${project_file}" == shared/* ]] || fail "shared project must remain under shared/: ${project_file}"
     [[ -f "${project_file}" ]] || fail "missing shared project: ${project_file}"
     [[ ! -f "$(dirname "${project_file}")/Program.cs" ]] || fail "shared project cannot contain Program.cs: ${project_file}"
-done < <(jq -r '.sharedProjects[] | [.key, .projectFile] | @tsv' catalog.json)
+done < <(jq -r '.sharedProjects[]? | [.key, .projectFile] | @tsv' catalog.json)
 
 dotnet sln AtomUI.ManualExamples.slnx list >/dev/null
 "${repository_root}/scripts/test-build-entry.sh"

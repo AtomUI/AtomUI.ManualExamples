@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             xmlns:local="using:AtomUI.ManualExamples.Controls.DataGrid.RowDetails"
+             x:Class="AtomUI.ManualExamples.Controls.DataGrid.RowDetails.MainView">
+    <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
+        <StackPanel Spacing="12">
+            <TextBlock Text="Dispatch details" FontSize="20" FontWeight="SemiBold" />
+            <atom:DataGrid x:Name="Orders" x:DataType="local:OrderRow" Height="262"
+                           IsReadOnly="True" AutoGenerateColumns="False" IsFrameBorderVisible="True"
+                           CanUserReorderRows="True" RowDetailsVisibilityMode="Collapsed">
+                <atom:DataGrid.Columns>
+                    <atom:DataGridRowReorderColumn />
+                    <atom:DataGridDetailExpanderColumn />
+                    <atom:DataGridTextColumn Header="Order" Width="150" FieldId="{x:Static local:OrderRow.NumberField}"
+                                             Binding="{Binding OrderNumber}" />
+                    <atom:DataGridTextColumn Header="Name" Width="*" FieldId="{x:Static local:OrderRow.NameField}"
+                                             Binding="{Binding Name}" />
+                </atom:DataGrid.Columns>
+                <atom:DataGrid.RowDetailsTemplate>
+                    <DataTemplate x:DataType="local:OrderRow">
+                        <Border Padding="14,8" Background="{atom:SharedTokenResource ColorFillQuaternary}">
+                            <TextBlock Text="{Binding Details}" TextWrapping="Wrap" />
+                        </Border>
+                    </DataTemplate>
+                </atom:DataGrid.RowDetailsTemplate>
+            </atom:DataGrid>
+            <TextBlock x:Name="RowOrder" Text="Order: ORD-1001, ORD-1002, ORD-1003" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Text="Open a detail. Drag a handle to change the order." TextWrapping="Wrap" />
+        </StackPanel>
+    </Border>
+</UserControl>

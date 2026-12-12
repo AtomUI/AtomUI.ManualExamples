@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "Flyout_MenuAndTree",
+  "title": "Dispatch actions and routes",
+  "description": "Choose a command from a menu, then expand a route tree and choose a leaf beside its own trigger.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.OverlaysAndDialogs.MenuAndTreeFlyouts.MainView",
+  "preview": {
+    "width": 640,
+    "height": 454,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

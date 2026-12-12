@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "key": "TextMotion_Preview",
+  "title": "Order status motion",
+  "description": "Replay a heading, switch short labels, and stop or reduce motion on a work status.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.TextAndImages.TextMotion.MainView",
+  "preview": {
+    "width": 640,
+    "height": 470,
+    "supportsDarkMode": true
+  },
+  "sources": [
+    {
+      "path": "MainView.axaml",
+      "displayName": "MainView.axaml",
+      "language": "xml",
+      "primary": true,
+      "order": 10
+    },
+    {
+      "path": "MainView.axaml.cs",
+      "displayName": "MainView.axaml.cs",
+      "language": "csharp",
+      "primary": false,
+      "order": 20
+    }
+  ],
+  "sourceArchive": {
+    "includeProject": true,
+    "includeSharedProjects": false
+  }
+}

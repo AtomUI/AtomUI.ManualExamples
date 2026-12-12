@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atom="https://atomui.net"
+             x:Class="AtomUI.ManualExamples.Controls.TextAndImages.ImagePreview.MainView">
+    <VisualLayerManager x:Name="Layers" EnableOverlayLayer="True">
+        <Border Background="{atom:SharedTokenResource ColorBgContainer}">
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="24" MaxWidth="592" Spacing="16">
+                    <TextBlock Text="Parcel image preview" FontSize="20" FontWeight="SemiBold" />
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Open a single image" FontWeight="SemiBold" />
+                        <atom:ImagePreviewer x:Name="Single" CoverWidth="166" CoverHeight="108"
+                                             HorizontalAlignment="Left" IsWheelZoomEnabled="True" />
+                    </StackPanel>
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Open the image group" FontWeight="SemiBold" />
+                        <atom:ImageGroupPreviewer x:Name="Group" CoverWidth="166" CoverHeight="108"
+                                                  HorizontalAlignment="Left" IsWheelZoomEnabled="True" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </VisualLayerManager>
+</UserControl>

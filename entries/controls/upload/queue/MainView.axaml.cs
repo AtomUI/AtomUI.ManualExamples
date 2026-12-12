@@ -1,3 +1,4 @@
+using AtomUI.Controls;
 using AtomUI.Desktop.Controls;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -8,7 +9,8 @@ namespace AtomUI.ManualExamples.Controls.Upload.Queue;
 public sealed partial class MainView : UserControl
 {
     private SampleFileSource? _notes;
-    private Guid? _failedLabelId;
+    private UploadFile? _heldFile;
+    private UploadFile? _failedLabel;
 
     public MainView()
     {
@@ -17,40 +19,63 @@ public sealed partial class MainView : UserControl
         Attachments.AllowedFileTypes = [new FilePickerFileType("Text files") { Patterns = ["*.txt"] }];
         Attachments.AdmissionPolicy = new SmallFilePolicy();
         Attachments.UploadTransport = new SampleUploadTransport();
-        Attachments.InputBatchCompleted += HandleInputBatch;
-        Attachments.UploadTaskProgress += (_, e) =>
+        Attachments.BatchCompleted += HandleInputBatch;
+        Attachments.FileStatusChanged += HandleStatusChanged;
+        Attachments.FileRemoved += (_, e) =>
         {
-            if (ReferenceEquals(e.UploadFileInfo.Source, _notes))
+            ActionSummary.Text = $"Removed: {e.File.Name}";
+            ActionSummary.IsVisible = true;
+            if (ReferenceEquals(e.File, _heldFile))
             {
-                FinishNotesButton.IsEnabled = e.Progress == 50;
+                WatchHeldFile(null);
             }
         };
-        Attachments.UploadTaskFailed += (_, e) =>
-        {
-            if (e.UploadFileInfo.Source is SampleFileSource { Behavior: SampleBehavior.FailOnce })
-            {
-                _failedLabelId = e.TaskId;
-                RetrySummary.Text = $"{e.UploadFileInfo.Name}: {e.Result.UserFriendlyMessage}";
-                RetrySummary.IsVisible = true;
-            }
-        };
-        Attachments.UploadTaskCompleted += (_, e) =>
-        {
-            if (e.TaskId == _failedLabelId)
-            {
-                RetrySummary.Text = $"{e.UploadFileInfo.Name}: retry succeeded on the same item.";
-            }
-        };
-        Attachments.UploadTaskCancelled += (_, e) =>
-        {
-            if (ReferenceEquals(e.UploadFileInfo.Source, _notes))
-            {
-                FinishNotesButton.IsEnabled = false;
-            }
-            CancelledSummary.Text = $"Cancelled: {e.UploadFileInfo.Name}";
-            CancelledSummary.IsVisible = true;
-        };
+        Unloaded += ResetQueue;
     }
+
+    private void HandleStatusChanged(object? sender, UploadFileStatusChangedEventArgs e)
+    {
+        var file = e.File;
+        switch (e.NewStatus)
+        {
+            case UploadFileStatus.Failed:
+                _failedLabel = file;
+                RetrySummary.Text = $"{file.Name}: {file.ErrorMessage}";
+                RetrySummary.IsVisible = true;
+                break;
+            case UploadFileStatus.Succeeded when ReferenceEquals(file, _failedLabel):
+                RetrySummary.Text = $"{file.Name}: retry succeeded on the same item.";
+                break;
+            case UploadFileStatus.Succeeded when ReferenceEquals(file, _heldFile):
+                ActionSummary.Text = $"Finished: {file.Name}";
+                ActionSummary.IsVisible = true;
+                break;
+            case UploadFileStatus.Cancelled:
+                ActionSummary.Text = $"Cancelled: {file.Name}";
+                ActionSummary.IsVisible = true;
+                break;
+        }
+    }
+
+    private void WatchHeldFile(UploadFile? file)
+    {
+        if (_heldFile is not null)
+        {
+            _heldFile.PropertyChanged -= UpdateFinishButton;
+        }
+        _heldFile = file;
+        if (file is not null)
+        {
+            file.PropertyChanged += UpdateFinishButton;
+        }
+        RefreshFinishButton();
+    }
+
+    private void UpdateFinishButton(object? sender, Avalonia.AvaloniaPropertyChangedEventArgs e) =>
+        RefreshFinishButton();
+
+    private void RefreshFinishButton() =>
+        FinishNotesButton.IsEnabled = _heldFile is { Status: UploadFileStatus.Uploading, Progress: 50 };
 
     private async void AddSamples(object? sender, RoutedEventArgs e)
     {
@@ -60,7 +85,7 @@ public sealed partial class MainView : UserControl
         _notes = new SampleFileSource("Check packing notes before dispatch.", SampleBehavior.Hold);
         try
         {
-            await Attachments.EnqueueFilesAsync(
+            await Attachments.AddFilesAsync(
             [
                 new SampleFileSource("Order manifest for this example.").ToFile("manifest.txt"),
                 new SampleFileSource("Print and check the order label.", SampleBehavior.FailOnce).ToFile("labels.txt"),
@@ -80,8 +105,12 @@ public sealed partial class MainView : UserControl
         }
     }
 
-    private void HandleInputBatch(object? sender, UploadInputBatchCompletedEventArgs e)
+    private void HandleInputBatch(object? sender, UploadBatchCompletedEventArgs e)
     {
+        if (e.Source == UploadSource.Programmatic)
+        {
+            WatchHeldFile(e.AcceptedFiles.FirstOrDefault(file => file.Name == "notes.txt"));
+        }
         BatchSummary.Text = $"Input: {e.Source} / {e.Status} · Added: {e.AcceptedFiles.Count} · Rejected: {e.RejectedItems.Count}";
         RejectedSummary.Text = string.Join(" · ", e.RejectedItems.Select(item => $"{item.Name}: {Describe(item)}"));
         RejectedSummary.IsVisible = e.RejectedItems.Count > 0;
@@ -100,6 +129,14 @@ public sealed partial class MainView : UserControl
         _notes?.Release();
     }
 
+    private async void CancelNotes(object? sender, RoutedEventArgs e)
+    {
+        if (_heldFile is { } file)
+        {
+            await Attachments.CancelAsync(file);
+        }
+    }
+
     private async void ResetQueue(object? sender, RoutedEventArgs e)
     {
         ResetButton.IsEnabled = false;
@@ -107,11 +144,12 @@ public sealed partial class MainView : UserControl
         FinishNotesButton.IsEnabled = false;
         try
         {
-            await Attachments.ResetAsync();
+            WatchHeldFile(null);
+            await Attachments.ClearAsync();
             _notes = null;
-            _failedLabelId = null;
+            _failedLabel = null;
             BatchSummary.Text = "Input: none";
-            RejectedSummary.IsVisible = RetrySummary.IsVisible = CancelledSummary.IsVisible = false;
+            RejectedSummary.IsVisible = RetrySummary.IsVisible = ActionSummary.IsVisible = false;
             AddSamplesButton.IsEnabled = true;
         }
         catch (Exception error)

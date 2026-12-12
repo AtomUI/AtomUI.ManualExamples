@@ -9,7 +9,7 @@
 当前基线：
 
 - 产品：AtomUI。
-- AtomUI：`6.1.2`。
+- AtomUI：`6.3.5`。
 - 目标框架：`net10.0-browser`。
 - 运行方式：离线预编译，文档站按需加载发布产物。
 
@@ -60,7 +60,7 @@ catalog 把 `EntryKey -> directory + metadata + project` 变成显式、可版�
 
 `entries/` 只是源码的物理分类根，可以按 controls、data-entry、navigation 等主题继续分层。公开引用永远使用 EntryKey，不使用目录名。
 
-这样可以在不破坏用户手册引用的前提下调整目录、项目名或分类。`Button_Basic` 可以从一个物理目录移动到另一个目录，只需要更新 catalog；文档中的 `product + version + key` 不变。
+这样可以在不破坏用户手册引用的前提下调整目录、项目名或分类。`Button_SaveCommand` 可以从一个物理目录移动到另一个目录，只需要更新 catalog；文档中的 `product + version + key` 不变。
 
 ### 3.4 为什么 metadata.json 与项目文件分离
 
@@ -134,7 +134,7 @@ allowlist 共享项目必须纳入引用条目的 SourceHash、BuildPlanHash 和
 - 不让条目自行决定正式 Docker image、SDK、RuntimeIdentifier、WASM workload 或全局裁剪策略。
 - 不允许文档直接引用仓库地址、commit、项目路径、generation 或 artifact URL。
 - 不通过总解决方案扫描或递归目录猜测条目。
-- 不引入中文字体 NuGet、CJK WebFont 或静态中文字体文件。
+- 英文使用 Alibaba Sans。仅中文内容按需引用已登记的中文回退包。
 
 ## 5. 系统边界
 
@@ -170,7 +170,7 @@ Git repository
 `EntryKey` 是条目在产品范围内的稳定标识，例如：
 
 ```text
-Button_Basic
+Button_SaveCommand
 Input_NumberBasic
 DataGrid_Sorting
 ```
@@ -185,13 +185,13 @@ DataGrid_Sorting
 
 ### 6.3 Version
 
-`Version` 是 WebOS 管理的产品逻辑版本，例如 `6.1.2`。它绑定一个 Git ref，并在构建时解析为完整 commit SHA。
+`Version` 是 WebOS 管理的产品逻辑版本，例如 `release/6.0`。它绑定一个 Git ref，并在构建时解析为完整 commit SHA。
 
 ### 6.4 完整公开定位
 
 ```text
-ProductKey + Version + EntryKey
-AtomUI / 6.1.2 / Button_Basic
+LibraryKey + Version + EntryKey
+AtomUIManualExamples / release/6.0 / Button_SaveCommand
 ```
 
 Markdown 必须显式提供三个值，不允许使用 `latest`、`current` 或依赖当前手册上下文。
@@ -210,9 +210,9 @@ AtomUIManualExamples/
 ├── entries/
 │   ├── controls/
 │   │   └── button/
-│   │       └── basic/
+│   │       └── save-command/
 │   │           ├── metadata.json
-│   │           ├── AtomUI.ManualExamples.Controls.Button.Basic.csproj
+│   │           ├── AtomUI.ManualExamples.Controls.Button.SaveCommand.csproj
 │   │           ├── packages.lock.json
 │   │           ├── Program.cs
 │   │           ├── App.axaml
@@ -230,7 +230,7 @@ AtomUIManualExamples/
 └── README.md
 ```
 
-上图同时表示当前结构和允许的扩展位置。当前仓库只有 `entries/controls/button/basic`，`shared/`、`templates/` 和其他主题目录不是必需目录；没有实际内容时不创建空目录。
+上图同时表示当前结构和允许的扩展位置。这里以 `entries/controls/button/save-command` 为例。`shared/`、`templates/` 和其他主题目录不是必需目录；没有实际内容时不创建空目录。
 
 约束：
 
@@ -242,58 +242,55 @@ AtomUIManualExamples/
 
 ## 8. catalog.json
 
-根目录 `catalog.json` 直接索引全部条目和允许共享的源码项目。
+根目录 `catalog.json` 是 Showcase 的条目索引。下面以一个条目为例。
 
 ```json
 {
-  "schemaVersion": 1,
-  "productKey": "AtomUI",
-  "entriesRoot": "entries",
+  "schema": "showcase-catalog-v1",
+  "libraryKey": "AtomUIManualExamples",
   "entries": [
     {
-      "key": "Button_Basic",
-      "directory": "entries/controls/button/basic",
-      "metadataFile": "metadata.json",
-      "projectFile": "AtomUI.ManualExamples.Controls.Button.Basic.csproj"
+      "key": "Button_SaveCommand",
+      "title": "Save command",
+      "description": "Execute the same save command, switch design language, and compare a scoped content style.",
+      "category": "Button",
+      "project": "entries/controls/button/save-command/AtomUI.ManualExamples.Controls.Button.SaveCommand.csproj",
+      "preview": {
+        "minWidth": 760,
+        "minHeight": 400
+      },
+      "source": {
+        "primary": "entries/controls/button/save-command/MainView.axaml",
+        "files": [
+          "entries/controls/button/save-command/MainView.axaml",
+          "entries/controls/button/save-command/MainView.axaml.cs"
+        ]
+      }
     }
-  ],
-  "sharedProjects": []
+  ]
 }
 ```
 
-字段规则：
-
-| 字段 | 必填 | 规则 |
-|------|------|------|
-| `schemaVersion` | 是 | 正整数；Worker 只接受明确支持的版本 |
-| `productKey` | 是 | 必须与 WebOS 案例项目配置完全一致 |
-| `entriesRoot` | 是 | 仓库相对路径，规范化后不能逃出仓库 |
-| `entries` | 是 | 全仓库权威条目索引，key 不得重复 |
-| `sharedProjects` | 是 | 可被条目引用的共享 class library allowlist，可为空数组 |
-
-条目索引规则：
-
-- `directory` 必须位于 `entriesRoot` 内。
-- `metadataFile` 首期固定为 `metadata.json`。
-- `projectFile` 只能定位一个主可执行 `.csproj`。
-- 正常同步和构建不递归扫描目录。
-- 仓库 lint 可以报告未登记的 orphan，但不能自动加入 catalog。
+- `libraryKey` 对应文档标签的 `library`。每个 `key` 在库内唯一。
+- `project` 使用仓库相对路径，指向 `entries/` 下独立的可执行项目。正常构建按清单定位，缺少登记的工程不会自动加入。
+- `preview.minWidth` 和 `preview.minHeight` 对应预览视口。改变交互区域高度时同步检查本地元数据和正文标签。
+- `source.files` 给出源码面板与下载包的有序文件清单。`source.primary` 必须位于该清单中。所有路径都相对仓库根目录。
 
 ## 9. metadata.json
 
-每个条目使用 `metadata.json` 描述展示信息、运行入口、预览尺寸和源码面板文件。
+项目旁的 `metadata.json` 保留本地校验信息。下例和根清单中的 Button 条目对应。
 
 ```json
 {
   "schemaVersion": 1,
-  "key": "Button_Basic",
-  "title": "Button Types",
-  "description": "The five basic AtomUI button types.",
-  "entryControlType": "AtomUI.ManualExamples.Controls.Button.Basic.MainView",
+  "key": "Button_SaveCommand",
+  "title": "Save command",
+  "description": "Execute the same save command, switch design language, and compare a scoped content style.",
+  "entryControlType": "AtomUI.ManualExamples.Controls.Button.SaveCommand.MainView",
   "preview": {
-    "width": 900,
-    "height": 254,
-    "supportsDarkMode": true
+    "width": 760,
+    "height": 400,
+    "supportsDarkMode": false
   },
   "sources": [
     {
@@ -309,30 +306,14 @@ AtomUIManualExamples/
       "language": "csharp",
       "primary": false,
       "order": 20
-    },
-    {
-      "path": "App.axaml.cs",
-      "displayName": "App.axaml.cs",
-      "language": "csharp",
-      "primary": false,
-      "order": 30
-    },
-    {
-      "path": "AtomUI.ManualExamples.Controls.Button.Basic.csproj",
-      "displayName": "Project file",
-      "language": "xml",
-      "primary": false,
-      "order": 40
     }
   ],
   "sourceArchive": {
     "includeProject": true,
-    "includeSharedProjects": true
+    "includeSharedProjects": false
   }
 }
 ```
-
-规则：
 
 - `key` 必须与 catalog entry 完全一致。
 - `entryControlType` 必须是发布 package 中可实例化的 Avalonia control type。
@@ -340,7 +321,7 @@ AtomUIManualExamples/
 - `sources` 只控制文档旁边展示的源码文件，不代表完整编译输入。
 - `sources` 必须且只能有一个 `primary=true`。
 - source path 必须是 entry directory 内的 UTF-8 文本文件。
-- `sourceArchive` 控制完整源码归档是否包含项目文件和引用的共享项目。
+- `sourceArchive` 是本地元数据。Showcase 打包使用根清单的 `source.files`。
 
 ## 10. 独立项目契约
 
@@ -479,32 +460,23 @@ Builder 不得挂载 Docker socket、Git credentials、WebOS 配置或最终 Ngi
 
 ## 16. 用户手册引用
 
-Markdown 使用：
+正文通过 `case-preview` 引用示例。以下标签来自第 8 章。
 
 ```html
-<avalonia-project-preview
-  product="AtomUI"
-  version="6.1.2"
-  key="Button_Basic"
-  height="320"
-  source="true"
-/>
+<case-preview version="release/6.0" library="AtomUIManualExamples" key="SplitView_Toggle" height="296" source="true" />
 ```
 
-规则：
-
-- `product`、`version`、`key` 必须显式提供。
+- `library`、`version`、`key` 必须显式提供。
 - `source=true` 时显示 `source.json` 中的多个源码文件。
 - 查看源码不启动 .NET Runtime。
 - 用户明确点击运行后才加载 RuntimeCore、RuntimeLibrary 和 ProjectPackage。
-- Markdown 不允许提供项目路径、Git ref、artifact URL 或 RuntimeProfile。
+- Markdown 不允许提供项目路径、任意提交、artifact URL 或 RuntimeProfile。
 
 ## 17. 字体和资源
 
 - 条目需要统一英文视觉时引用 `AtomUI.Fonts.AlibabaSans`。
 - Alibaba Sans 作为英文字体使用，并纳入项目或公共 RuntimeLibrary 的版本和 hash。
-- 不引入任何中文字体 NuGet、CJK WebFont、静态中文字体文件或中文系统字体名。
-- 中文内容使用浏览器系统字体 fallback，不随条目发布字体包。
+- 包含中文内容的条目可按需引用 `AtomUI.Fonts.AlibabaPuHuiTi` 6.3.2，使用 `WithFontAlibabaPuHuiTi()` 登记。保持 `WithDefaultFontFamily(AlibabaSansFontConstants.FontFamily)` 作为默认英文设置。
 - 图片、JSON、字体和其他资源必须位于 entry 或 allowlist shared project 内，并进入构建 hash。
 - 默认禁止运行时访问第三方远程资源；确有需要时必须由 RuntimeProfile 和 CSP 显式允许。
 
@@ -528,7 +500,7 @@ Worker 对 catalog、metadata、source 和 ProjectReference 中的路径执行�
 2. 分配稳定 EntryKey。
 3. 添加 `metadata.json`，登记预览和源码面板文件。
 4. 为项目添加直接 NuGet 依赖并生成 `packages.lock.json`。
-5. 在根 `catalog.json` 中登记目录、metadata 和 project file。
+5. 在根 `catalog.json` 中登记项目、预览尺寸和源码文件。
 6. 把项目加入 `.slnx`，仅用于 IDE 导航。
 7. 单独执行 locked restore 和 Release publish。
 8. 执行仓库 lint，检查路径、引用、字体、源码和 catalog 一致性。
@@ -545,7 +517,7 @@ Worker 对 catalog、metadata、source 和 ProjectReference 中的路径执行�
 - 条目之间不存在 ProjectReference。
 - 共享引用只指向 catalog allowlist 中的 class library。
 - 源码展示文件与源码归档来自同一构建输入。
-- 仓库和发布产物不存在中文字体包或中文字体文件。
+- 检查英文默认字体和按需登记的中文回退字体。
 - Alibaba Sans 英文字体可以在实际浏览器渲染中正确使用。
 - `bin`、`obj`、凭据和宿主机路径不会进入公开 artifact。
 
