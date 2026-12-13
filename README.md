@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/AtomUI/AtomUI"><img src="https://img.shields.io/badge/AtomUI-6.3.5-cc1730?style=flat-square" alt="AtomUI 6.3.5" /></a>
   <a href="https://github.com/AvaloniaUI/Avalonia"><img src="https://img.shields.io/badge/Avalonia-12.2.1-6D56CF?style=flat-square" alt="Avalonia 12.2.1" /></a>
-  <a href="global.json"><img src="https://img.shields.io/badge/.NET-10-512BD4?style=flat-square" alt=".NET 10" /></a>
+  <a href="global.json"><img src="https://img.shields.io/badge/.NET_SDK-11-512BD4?style=flat-square" alt=".NET SDK 11" /></a>
   <a href="catalog.json"><img src="https://img.shields.io/badge/WASM-1677ff?style=flat-square" alt="WebAssembly" /></a>
 </p>
 
@@ -49,11 +49,12 @@
 
 ## Quick start
 
-Use the [`release/6.0` branch](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0) with a [.NET 10.0.3xx SDK](global.json) and Python 3. From the repository root, check the SDK and install the WebAssembly workload if needed.
+Use the [`release/6.0` branch](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0) with [.NET SDK 11.0.100](global.json) and Python 3. The projects target `net11.0-browser` with workload set `11.0.100.1`. From the repository root, check the SDK and install the WebAssembly workload if needed.
 
 ```sh
 dotnet --version
 dotnet workload install wasm-tools
+dotnet workload list
 ```
 
 With Bash and `jq`, use the key from [catalog.json](catalog.json) to build the save command example.
@@ -79,7 +80,7 @@ dotnet publish -c Release --no-restore
 ### Serve the published example
 
 ```sh
-cd bin/Release/net10.0-browser/publish/wwwroot
+cd bin/Release/net11.0-browser/publish/wwwroot
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 

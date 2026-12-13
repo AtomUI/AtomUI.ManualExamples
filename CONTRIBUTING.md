@@ -18,12 +18,14 @@ For a code change, target `release/6.0`. Describe the action a reader should tak
 
 ## Verify before submitting
 
-Use the [SDK selected by this repository](global.json) and the `wasm-tools` workload. The scripts also require Bash, `jq`, and ripgrep (`rg`). Run them from the repository root, substituting the key of your example.
+Use [.NET SDK 11.0.100](global.json) and the `wasm-tools` workload. The scripts also require Bash, `jq`, and ripgrep (`rg`). Run them from the repository root, substituting the key of your example.
 
 ```bash
 ./scripts/build-entry.sh Button_SaveCommand
 ./scripts/verify-repository.sh
 ```
+
+The optional `SHOWCASE_WORKER_DLL` check runs the [CMS catalog parser offline](docs/architecture.md#提交前校验). Both the source panel and the ZIP contain exactly the listed files.
 
 Serve the published `wwwroot` folder over HTTP, including `AtomUI.Native.lib.module.js`. Follow the [quick start](README.md#quick-start) to run it locally. Check the main action, reset or cancellation, and supported color schemes. Record what you tried and any limits in the pull request.
 
@@ -31,7 +33,7 @@ Update both READMEs if the example counts, featured screenshots, or setup instru
 
 ## 中文投稿说明
 
-向 `release/6.0` 提交修改时，请写明示例键、对应手册章节、操作步骤与预期结果。报告故障时请附上操作系统、浏览器和 SDK 版本。
+在仓库根目录使用 .NET SDK 11.0.100 和 `wasm-tools`，保持目标框架为 `net11.0-browser`。向 `release/6.0` 提交修改时，请写明示例键、对应手册章节、操作步骤与预期结果。报告故障时请附上操作系统、浏览器和 SDK 版本。
 
 - 先查 [catalog.json](catalog.json)。移动已有示例要保留原键。新增示例要有独立的启动入口、工程文件和依赖锁文件，并加入解决方案。
 - 英文统一使用 Alibaba Sans。需要显示中文时按需注册阿里巴巴普惠体。

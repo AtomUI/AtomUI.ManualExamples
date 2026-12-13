@@ -1,0 +1,7 @@
+<Project>
+  <!-- The per-entry descriptor is for repository checks. Showcase generates
+       its own bundle metadata from catalog.json after publishing the app. -->
+  <ItemGroup>
+    <Content Update="metadata.json" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+</Project>

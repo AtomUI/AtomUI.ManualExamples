@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/AtomUI/AtomUI"><img src="https://img.shields.io/badge/AtomUI-6.3.5-cc1730?style=flat-square" alt="AtomUI 6.3.5" /></a>
   <a href="https://github.com/AvaloniaUI/Avalonia"><img src="https://img.shields.io/badge/Avalonia-12.2.1-6D56CF?style=flat-square" alt="Avalonia 12.2.1" /></a>
-  <a href="global.json"><img src="https://img.shields.io/badge/.NET-10-512BD4?style=flat-square" alt=".NET 10" /></a>
+  <a href="global.json"><img src="https://img.shields.io/badge/.NET_SDK-11-512BD4?style=flat-square" alt=".NET SDK 11" /></a>
   <a href="catalog.json"><img src="https://img.shields.io/badge/WASM-1677ff?style=flat-square" alt="WebAssembly" /></a>
 </p>
 
@@ -49,11 +49,12 @@
 
 ## 快速开始
 
-使用 [`release/6.0` 分支](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0)，准备符合 [global.json](global.json) 要求的 .NET 10 SDK（10.0.3xx）和 Python 3。在仓库根目录检查 SDK 版本，按需安装 WebAssembly 工作负载。
+使用 [`release/6.0` 分支](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0)，准备符合 [global.json](global.json) 要求的 .NET SDK 11.0.100 和 Python 3。项目以 `net11.0-browser` 为目标，工作负载集为 `11.0.100.1`。在仓库根目录检查 SDK 版本，按需安装 WebAssembly 工作负载。
 
 ```sh
 dotnet --version
 dotnet workload install wasm-tools
+dotnet workload list
 ```
 
 以保存命令为例。用 Bash 和 `jq` 按 [catalog.json](catalog.json) 中的示例键构建工程。
@@ -79,7 +80,7 @@ dotnet publish -c Release --no-restore
 ### 在浏览器中运行
 
 ```sh
-cd bin/Release/net10.0-browser/publish/wwwroot
+cd bin/Release/net11.0-browser/publish/wwwroot
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 

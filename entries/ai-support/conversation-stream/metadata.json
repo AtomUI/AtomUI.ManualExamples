@@ -38,9 +38,5 @@
       "primary": false,
       "order": 40
     }
-  ],
-  "sourceArchive": {
-    "includeProject": true,
-    "includeSharedProjects": false
-  }
+  ]
 }

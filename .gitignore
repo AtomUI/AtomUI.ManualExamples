@@ -12,3 +12,6 @@
 
 # macOS metadata
 .DS_Store
+
+# Optional repository-local SDK selected by global.json
+/.dotnet

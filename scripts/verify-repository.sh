@@ -27,6 +27,7 @@ command -v rg >/dev/null 2>&1 || fail "ripgrep is required"
 required_root_files=(
     "README.md"
     "global.json"
+    "Directory.Build.targets"
     "catalog.json"
     "AtomUI.ManualExamples.slnx"
     "docs/architecture.md"
@@ -55,11 +56,19 @@ if find entries -type d \( -name bin -o -name obj \) -prune -o -name example.jso
 fi
 
 jq -e '
+    (keys == ["entries", "libraryKey", "schema"]) and
     .schema == "showcase-catalog-v1" and
     .libraryKey == "AtomUIManualExamples" and
     (.entries | type == "array" and length > 0) and
     (.entries | all(
-        (.key | type == "string" and test("^[A-Za-z_][A-Za-z0-9_]*$")) and
+        (keys - ["key","title","description","category","project","preview","source"] == []) and
+        (.title | type == "string" and length > 0 and length <= 160) and
+        (.preview | keys == ["minHeight", "minWidth"]) and
+        (.preview.minWidth | type == "number" and floor == . and . >= 640 and . <= 1920) and
+        (.preview.minHeight | type == "number" and floor == . and . >= 120 and . <= 1200) and
+        (.source | keys == ["files", "primary"]) and
+        (.source.files | length == (unique | length)) and
+        (.key | type == "string" and length <= 64 and test("^[A-Za-z_][A-Za-z0-9_]*$")) and
         (.project | type == "string" and test("^entries/[^/]+(/[^/]+)*\\.csproj$")) and
         (.source.files | type == "array" and length > 0) and
         (.source.primary as $primary | .source.files | index($primary) != null)
@@ -92,6 +101,7 @@ while IFS=$'\t' read -r key project_path; do
     jq -e --slurpfile catalog catalog.json --arg prefix "${entry_dir}/" '
         . as $meta |
         ($catalog[0].entries[] | select(.key == $meta.key)) as $entry |
+        .title == $entry.title and .description == $entry.description and
         .preview.width == $entry.preview.minWidth and .preview.height == $entry.preview.minHeight and
         ([.sources[] | $prefix + .path] == $entry.source.files) and
         ([.sources[] | select(.primary) | $prefix + .path] == [$entry.source.primary]) and
@@ -111,8 +121,7 @@ while IFS=$'\t' read -r key project_path; do
             (.primary | type == "boolean") and
             (.order | type == "number")
         )) and
-        (.sourceArchive.includeProject | type == "boolean") and
-        (.sourceArchive.includeSharedProjects | type == "boolean")
+        (has("sourceArchive") | not)
     ' "${metadata}" >/dev/null || fail "invalid metadata: ${metadata}"
 
     while IFS= read -r source_path; do
@@ -123,6 +132,15 @@ while IFS=$'\t' read -r key project_path; do
     [[ -f "${entry_dir}/Program.cs" ]] || fail "missing Program.cs: ${entry_dir}"
     [[ -f "${entry_dir}/App.axaml" ]] || fail "missing App.axaml: ${entry_dir}"
     [[ -f "${entry_dir}/packages.lock.json" ]] || fail "missing packages.lock.json: ${entry_dir}"
+    grep -Fq '<TargetFramework>net11.0-browser</TargetFramework>' "${project_path}" ||
+        fail "example must target net11.0-browser: ${project_path}"
+    jq -e '
+        .dependencies as $targets |
+        ($targets | keys == ["net11.0-browser1.0", "net11.0-browser1.0/browser-wasm"]) and
+        ($targets["net11.0-browser1.0"]["Microsoft.NET.Sdk.WebAssembly.Pack"].resolved | startswith("11."))
+    ' "${entry_dir}/packages.lock.json" >/dev/null ||
+        fail "regenerate the .NET 11 browser lock file: ${entry_dir}"
+    [[ -f "${entry_dir}/wwwroot/index.html" ]] || fail "missing Browser page: ${entry_dir}"
     [[ -f "${entry_dir}/wwwroot/main.js" ]] || fail "missing Browser startup script: ${entry_dir}"
     grep -Fq "splash-close" "${entry_dir}/wwwroot/main.js" ||
         fail "Browser startup must close the splash after runtime initialization: ${entry_dir}"
@@ -145,6 +163,10 @@ while IFS=$'\t' read -r key project_path; do
         fail "entries must not reference unregistered CJK fonts: ${entry_dir}"
     fi
 
+    if grep -Eq '<ProjectReference([[:space:]]|>)' "${project_path}"; then
+        fail "each example must build independently: ${project_path}"
+    fi
+
     project_count="$(find "${entry_dir}" -maxdepth 1 -name '*.csproj' -type f | wc -l | tr -d ' ')"
     [[ "${project_count}" == "1" ]] || fail "each entry must contain exactly one executable project: ${entry_dir}"
 done < <(jq -r '.entries[] | [.key, .project] | @tsv' catalog.json)
@@ -154,15 +176,18 @@ done < <(jq -r '.entries[] | [.key, .project] | @tsv' catalog.json)
 metadata_count="$(find entries -type d \( -name bin -o -name obj \) -prune -o -name metadata.json -type f -print | wc -l | tr -d ' ')"
 [[ "${metadata_count}" == "${entry_count}" ]] || fail "catalog entries and metadata.json count differ"
 
-while IFS=$'\t' read -r shared_key project_file; do
-    [[ "${shared_key}" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || fail "invalid shared project key: ${shared_key}"
-    is_safe_relative_path "${project_file}" || fail "unsafe shared project path: ${project_file}"
-    [[ "${project_file}" == shared/* ]] || fail "shared project must remain under shared/: ${project_file}"
-    [[ -f "${project_file}" ]] || fail "missing shared project: ${project_file}"
-    [[ ! -f "$(dirname "${project_file}")/Program.cs" ]] || fail "shared project cannot contain Program.cs: ${project_file}"
-done < <(jq -r '.sharedProjects[]? | [.key, .projectFile] | @tsv' catalog.json)
+# Compare exact paths to catch missing, repeated and orphaned projects.
+diff -u <(jq -r '.entries[].project' catalog.json | sort) \
+    <(find entries -type d \( -name bin -o -name obj \) -prune -o -name '*.csproj' -type f -print | sort) ||
+    fail "catalog and project directories differ"
+diff -u <(jq -r '.entries[].project' catalog.json | sort) \
+    <(dotnet sln AtomUI.ManualExamples.slnx list | tr '\\' '/' | grep '\.csproj$' | sort) ||
+    fail "catalog and solution projects differ"
 
-dotnet sln AtomUI.ManualExamples.slnx list >/dev/null
+# Optional integration check against the deployed Worker parser, without starting a service.
+if [[ -n "${SHOWCASE_WORKER_DLL:-}" ]]; then
+    dotnet "${SHOWCASE_WORKER_DLL}" validate-catalog "${repository_root}" AtomUIManualExamples
+fi
 "${repository_root}/scripts/test-build-entry.sh"
 
 printf 'Verified %d entry(s).\n' "${entry_count}"
