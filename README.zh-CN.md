@@ -22,8 +22,6 @@
   <a href="CONTRIBUTING.md">参与贡献</a>
 </p>
 
-本仓库包含《[AtomUI 编程手册](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/README.zh-CN.md)》的 **91 个交互示例**。每个示例对应一篇手册文章，都是可以独立构建和运行的 Avalonia Browser 工程。
-
 ## 精选示例
 
 <table>
@@ -95,29 +93,27 @@ Windows 下可将 `python3` 换成 `py -3`。打开 [http://127.0.0.1:8080](http
 
 ## 示例目录
 
-点击分类名称进入源码目录。共 **19 个分类**，前 16 类包含 82 个控件示例，后三类涵盖主题与本地化、订单工作台和 AI 会话。
-
-| 示例分类 | 数&#8288;量 | 练习内容 |
-| --- | ---: | --- |
-| [布局容器](entries/controls/layout/) | 7 | 栅格、间距与侧栏 |
-| [按钮与命令](entries/controls/button/) | 5 | 用命令保存草稿 |
-| [导航](entries/controls/navigation/) | 6 | 菜单、标签页与分页 |
-| [文本与数值输入](entries/controls/input/) | 7 | 搜索、验证码与滑块 |
-| [选择控件](entries/controls/selection/) | 8 | 单选、多选与树选择 |
-| [日期与时间](entries/controls/date-and-time/) | 4 | 日期范围与时间间隔 |
-| [颜色选择](entries/controls/color-selection/) | 2 | 纯色与渐变 |
-| [文件上传](entries/controls/upload/) | 1 | 队列限制、取消与重试 |
-| [表单](entries/controls/forms/) | 1 | 校验、提交与重置 |
-| [文本与图像](entries/controls/text-and-images/) | 8 | 图标、图片预览与二维码 |
-| [内容展示](entries/controls/content-display/) | 9 | 卡片、徽标与时间线 |
-| [列表与树](entries/controls/lists-and-trees/) | 4 | 分组与按需加载 |
-| [数据表格](entries/controls/data-grid/) | 7 | 冻结列与行编辑 |
-| [加载与反馈](entries/controls/loading-and-feedback/) | 6 | 进度、消息与通知 |
-| [浮层与对话框](entries/controls/overlays-and-dialogs/) | 6 | 焦点、抽屉与确认框 |
-| [桌面窗口](entries/controls/desktop-windows/) | 1 | 内嵌启动屏 |
-| [主题与本地化](entries/theming-and-localization/) | 6 | 设计令牌、动效与双向布局 |
-| [订单工作台](entries/order-workbench/) | 2 | 筛选订单与编辑草稿 |
-| [AI 会话](entries/ai-support/) | 1 | 流式回复、停止与重试 |
+| 示例分类 | 练习内容 |
+| --- | --- |
+| [布局容器](entries/controls/layout/) | 栅格、间距与侧栏 |
+| [按钮与命令](entries/controls/button/) | 用命令保存草稿 |
+| [导航](entries/controls/navigation/) | 菜单、标签页与分页 |
+| [文本与数值输入](entries/controls/input/) | 搜索、验证码与滑块 |
+| [选择控件](entries/controls/selection/) | 单选、多选与树选择 |
+| [日期与时间](entries/controls/date-and-time/) | 日期范围与时间间隔 |
+| [颜色选择](entries/controls/color-selection/) | 纯色与渐变 |
+| [文件上传](entries/controls/upload/) | 队列限制、取消与重试 |
+| [表单](entries/controls/forms/) | 校验、提交与重置 |
+| [文本与图像](entries/controls/text-and-images/) | 图标、图片预览与二维码 |
+| [内容展示](entries/controls/content-display/) | 卡片、徽标与时间线 |
+| [列表与树](entries/controls/lists-and-trees/) | 分组与按需加载 |
+| [数据表格](entries/controls/data-grid/) | 冻结列与行编辑 |
+| [加载与反馈](entries/controls/loading-and-feedback/) | 进度、消息与通知 |
+| [浮层与对话框](entries/controls/overlays-and-dialogs/) | 焦点、抽屉与确认框 |
+| [桌面窗口](entries/controls/desktop-windows/) | 内嵌启动屏 |
+| [主题与本地化](entries/theming-and-localization/) | 设计令牌、动效与双向布局 |
+| [订单工作台](entries/order-workbench/) | 筛选订单与编辑草稿 |
+| [AI 会话](entries/ai-support/) | 流式回复、停止与重试 |
 
 ## 示例工程结构
 

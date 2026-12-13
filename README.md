@@ -22,8 +22,6 @@
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-This repository contains **91 interactive examples** for the [AtomUI Programming Bible](https://github.com/AtomUI/AtomUIProgrammingBible). Each example pairs a lesson in the Simplified Chinese manual with a standalone Avalonia Browser project you can run locally.
-
 ## Featured examples
 
 <table>
@@ -95,29 +93,27 @@ On Windows, use `py -3` in place of `python3`. Open [http://127.0.0.1:8080](http
 
 ## Examples
 
-Browse **19 categories** by source folder. The first 16 contain 82 control examples. The last three cover themes and localization, order workflows, and chat.
-
-| Category | Count | What to try |
-| --- | ---: | --- |
-| [Layout](entries/controls/layout/) | 7 | Grids, spacing and sidebars |
-| [Buttons and commands](entries/controls/button/) | 5 | Saving a draft with a command |
-| [Navigation](entries/controls/navigation/) | 6 | Menus, tabs and pagination |
-| [Text and numbers](entries/controls/input/) | 7 | Search, verification codes and sliders |
-| [Selection](entries/controls/selection/) | 8 | Single, multiple and tree selection |
-| [Date and time](entries/controls/date-and-time/) | 4 | Date ranges and time intervals |
-| [Color pickers](entries/controls/color-selection/) | 2 | Solid colors and gradients |
-| [File uploads](entries/controls/upload/) | 1 | Queue limits, cancellation and retries |
-| [Forms](entries/controls/forms/) | 1 | Validation, submission and reset |
-| [Text and images](entries/controls/text-and-images/) | 8 | Icons, image previews and QR codes |
-| [Content display](entries/controls/content-display/) | 9 | Cards, badges and timelines |
-| [Lists and trees](entries/controls/lists-and-trees/) | 4 | Grouping and lazy loading |
-| [DataGrid](entries/controls/data-grid/) | 7 | Frozen columns and row editing |
-| [Loading and feedback](entries/controls/loading-and-feedback/) | 6 | Progress, messages and notifications |
-| [Overlays and dialogs](entries/controls/overlays-and-dialogs/) | 6 | Focus, drawers and confirmation |
-| [Window startup](entries/controls/desktop-windows/) | 1 | Inline splash screen |
-| [Themes and localization](entries/theming-and-localization/) | 6 | Design tokens, motion and RTL layouts |
-| [Order workbench](entries/order-workbench/) | 2 | Filtering orders and editing drafts |
-| [AI chat](entries/ai-support/) | 1 | Streaming, stopping and retrying |
+| Category | What to try |
+| --- | --- |
+| [Layout](entries/controls/layout/) | Grids, spacing and sidebars |
+| [Buttons and commands](entries/controls/button/) | Saving a draft with a command |
+| [Navigation](entries/controls/navigation/) | Menus, tabs and pagination |
+| [Text and numbers](entries/controls/input/) | Search, verification codes and sliders |
+| [Selection](entries/controls/selection/) | Single, multiple and tree selection |
+| [Date and time](entries/controls/date-and-time/) | Date ranges and time intervals |
+| [Color pickers](entries/controls/color-selection/) | Solid colors and gradients |
+| [File uploads](entries/controls/upload/) | Queue limits, cancellation and retries |
+| [Forms](entries/controls/forms/) | Validation, submission and reset |
+| [Text and images](entries/controls/text-and-images/) | Icons, image previews and QR codes |
+| [Content display](entries/controls/content-display/) | Cards, badges and timelines |
+| [Lists and trees](entries/controls/lists-and-trees/) | Grouping and lazy loading |
+| [DataGrid](entries/controls/data-grid/) | Frozen columns and row editing |
+| [Loading and feedback](entries/controls/loading-and-feedback/) | Progress, messages and notifications |
+| [Overlays and dialogs](entries/controls/overlays-and-dialogs/) | Focus, drawers and confirmation |
+| [Window startup](entries/controls/desktop-windows/) | Inline splash screen |
+| [Themes and localization](entries/theming-and-localization/) | Design tokens, motion and RTL layouts |
+| [Order workbench](entries/order-workbench/) | Filtering orders and editing drafts |
+| [AI chat](entries/ai-support/) | Streaming, stopping and retrying |
 
 ## Inside an example
 
