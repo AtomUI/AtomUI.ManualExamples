@@ -141,6 +141,33 @@ save-command/
 
 [AtomUI](https://github.com/AtomUI/AtomUI) · [编程手册](https://github.com/AtomUI/AtomUIProgrammingBible) · [桌面示例](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples) · [AgentDocs](https://github.com/AtomUI/AtomUI.AgentDocs) · [Avalonia](https://github.com/AvaloniaUI/Avalonia)
 
+#### 赞助与孵化
+
+感谢通明湖中心为 AtomUI OSS 提供赞助与孵化支持。
+
+<div style="margin-top: 50px">
+  <img src="./resources/images/TLAIC.svg" width="400" alt="通明湖中心" />
+</div>
+
+#### 社区交流
+
+<div align="center">
+    <table>
+      <tr>
+        <th>Telegram</th>
+        <th>WhatsApp</th>
+        <th>微信交流群</th>
+        <th>QQ 交流群</th>
+      </tr>
+      <tr>
+        <td><img src="resources/images/atomui-telegram.png" width="240" alt="Telegram二维码" /> </td>
+        <td><img src="resources/images/atomui-whatsapp.png" width="240" alt="WhatsApp二维码" /> </td>
+        <td><img src="resources/images/atomui-wechat.png" width="240" alt="微信交流群二维码" /></td>
+        <td><img src="resources/images/atomui-qq.png" width="240" alt="QQ 交流群二维码" /></td>
+      </tr>
+    </table>
+</div>
+
 ## 参与贡献
 
 新增或改进示例前请阅读[贡献指南](CONTRIBUTING.md)。[反馈问题](https://github.com/AtomUI/AtomUI.ManualExamples/issues)时，请附上示例键、SDK 版本、浏览器和复现步骤。

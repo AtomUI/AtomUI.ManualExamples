@@ -141,6 +141,33 @@ Each folder has its own `.csproj`. The [solution](AtomUI.ManualExamples.slnx) le
 
 [AtomUI](https://github.com/AtomUI/AtomUI) · [Programming Bible](https://github.com/AtomUI/AtomUIProgrammingBible) · [Desktop samples](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples) · [AgentDocs](https://github.com/AtomUI/AtomUI.AgentDocs) · [Avalonia](https://github.com/AvaloniaUI/Avalonia)
 
+#### Sponsor and Incubator
+
+Thank you to Tongming Lake Center for sponsoring and incubating AtomUI OSS.
+
+<div style="margin-top: 50px">
+  <img src="./resources/images/TLAIC.svg" width="400" alt="Tongming Lake Center" />
+</div>
+
+#### Community
+
+<div align="center">
+    <table>
+      <tr>
+        <th>Telegram</th>
+        <th>WhatsApp</th>
+        <th>WeChat Group</th>
+        <th>QQ Group</th>
+      </tr>
+      <tr>
+        <td><img src="resources/images/atomui-telegram.png" width="240" alt="Telegram QR code" /> </td>
+        <td><img src="resources/images/atomui-whatsapp.png" width="240" alt="WhatsApp QR code" /> </td>
+        <td><img src="resources/images/atomui-wechat.png" width="240" alt="WeChat Group QR code" /></td>
+        <td><img src="resources/images/atomui-qq.png" width="240" alt="QQ Group QR code" /></td>
+      </tr>
+    </table>
+</div>
+
 ## Contributing
 
 To add an example or improve an existing one, see the [contribution guide](CONTRIBUTING.md). When [reporting a problem](https://github.com/AtomUI/AtomUI.ManualExamples/issues), include the example key, SDK version, browser, and steps to reproduce it.
