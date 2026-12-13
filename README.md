@@ -1,129 +1,150 @@
-# AtomUI Manual Examples
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
-Official, independently buildable Avalonia Browser entries used by the AtomUI manual.
+<p align="center">
+  <a href="https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/src/zh-Hans/Index.md"><img src="resources/images/atomui-oss-cover.webp" width="720" alt="AtomUI OSS · Avalonia" /></a>
+</p>
 
-## Documentation
+<h1 align="center">AtomUI Manual Examples</h1>
 
-- [Documentation overview](docs/overview.md): maintenance entry point, reading order, ownership, invariants, and commands.
-- [Repository architecture](docs/architecture.md): project structure, design rationale, catalog, metadata, dependencies, shared source, and build contract.
-- [AtomIdea project preview architecture](docs/project-preview-architecture.md): WebOS synchronization, Docker build, Nginx artifacts, Markdown hydration, source display, and SPA shared Runtime.
+<p align="center">Explore AtomUI in the browser with C#, AXAML, and Avalonia WebAssembly.</p>
 
-## Repository rules
+<p align="center">
+  <a href="https://github.com/AtomUI/AtomUI"><img src="https://img.shields.io/badge/AtomUI-6.3.5-cc1730?style=flat-square" alt="AtomUI 6.3.5" /></a>
+  <a href="https://github.com/AvaloniaUI/Avalonia"><img src="https://img.shields.io/badge/Avalonia-12.2.1-6D56CF?style=flat-square" alt="Avalonia 12.2.1" /></a>
+  <a href="global.json"><img src="https://img.shields.io/badge/.NET-10-512BD4?style=flat-square" alt=".NET 10" /></a>
+  <a href="catalog.json"><img src="https://img.shields.io/badge/WASM-1677ff?style=flat-square" alt="WebAssembly" /></a>
+</p>
 
-- `catalog.json` is the only authoritative index for entry discovery and project location.
-- Every entry is an independent executable project with its own `.csproj`, `Program.cs`, `App.axaml`, dependencies, and lock file.
-- The root solution is an IDE catalog only. Build an entry by targeting its project file directly.
-- Entries do not share an executable Browser host. Shared class libraries are allowed only when registered in `catalog.json`.
-- Every entry references `AtomUI.Fonts.AlibabaSans` 6.3.2 and registers Alibaba Sans as its default Latin font. Pass `AlibabaSansFontConstants.FontFamily` directly to `WithDefaultFontFamily`. In the Browser theme compiler, a composite value with `$Default` can resolve to the Noto Mono fallback.
-- Use the bundled Alibaba PuHuiTi fallback only for entries that display Chinese text. Keep Alibaba Sans as the Latin default.
-- Published artifacts are generated offline and loaded lazily by the manual application.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#examples">Examples</a> ·
+  <a href="https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/src/zh-Hans/Index.md">Manual</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-## Included entries
+This repository contains **91 interactive examples** for the [AtomUI Programming Bible](https://github.com/AtomUI/AtomUIProgrammingBible). Each example pairs a lesson in the Simplified Chinese manual with a standalone Avalonia Browser project you can run locally.
 
-| Key | Source | AtomUI |
-| --- | --- | --- |
-| `Layout_Responsive` | [`controls/layout/responsive`](entries/controls/layout/responsive/) | `6.3.5` |
-| `Space_Compact` | [`controls/layout/space-compact`](entries/controls/layout/space-compact/) | `6.3.5` |
-| `Separator_Basic` | [`controls/layout/separator`](entries/controls/layout/separator/) | `6.3.5` |
-| `Masonry_Resize` | [`controls/layout/masonry`](entries/controls/layout/masonry/) | `6.3.5` |
-| `Splitter_Resize` | [`controls/layout/splitter`](entries/controls/layout/splitter/) | `6.3.5` |
-| `SplitView_Toggle` | [`controls/layout/split-view`](entries/controls/layout/split-view/) | `6.3.5` |
-| `ScrollViewer_NestedScroll` | [`controls/layout/nested-scrolling`](entries/controls/layout/nested-scrolling/) | `6.3.5` |
-| `Button_SaveCommand` | [`controls/button/save-command`](entries/controls/button/save-command/) | `6.3.5` |
-| `IconButton_Toggle` | [`controls/button/icon-toggle`](entries/controls/button/icon-toggle/) | `6.3.5` |
-| `HyperLinkButton_Activate` | [`controls/button/link-activation`](entries/controls/button/link-activation/) | `6.3.5` |
-| `SplitButton_Actions` | [`controls/button/split-actions`](entries/controls/button/split-actions/) | `6.3.5` |
-| `FloatButton_Scroll` | [`controls/button/float-scroll`](entries/controls/button/float-scroll/) | `6.3.5` |
-| `Menu_CommandPaths` | [`controls/navigation/menu-command-paths`](entries/controls/navigation/menu-command-paths/) | `6.3.5` |
-| `NavMenu_Path` | [`controls/navigation/navigation-path`](entries/controls/navigation/navigation-path/) | `6.3.5` |
-| `Breadcrumb_Path` | [`controls/navigation/breadcrumb-path`](entries/controls/navigation/breadcrumb-path/) | `6.3.5` |
-| `Steps_Status` | [`controls/navigation/steps-status`](entries/controls/navigation/steps-status/) | `6.3.5` |
-| `Tabs_Selection` | [`controls/navigation/tabs-selection`](entries/controls/navigation/tabs-selection/) | `6.3.5` |
-| `Pagination_PageAndSize` | [`controls/navigation/pagination-page-size`](entries/controls/navigation/pagination-page-size/) | `6.3.5` |
-| `TextEdit_Input` | [`controls/input/text-edit`](entries/controls/input/text-edit/) | `6.3.5` |
-| `SearchEdit_Requests` | [`controls/input/search-edit`](entries/controls/input/search-edit/) | `6.3.5` |
-| `AutoComplete_Commit` | [`controls/input/auto-complete`](entries/controls/input/auto-complete/) | `6.3.5` |
-| `Mentions_Trigger` | [`controls/input/mentions`](entries/controls/input/mentions/) | `6.3.5` |
-| `OtpLineEdit_Paste` | [`controls/input/otp-line-edit`](entries/controls/input/otp-line-edit/) | `6.3.5` |
-| `NumericInput_Step` | [`controls/input/numeric-input`](entries/controls/input/numeric-input/) | `6.3.5` |
-| `SliderAndRate_Value` | [`controls/input/slider-and-rate`](entries/controls/input/slider-and-rate/) | `6.3.5` |
-| `CheckBox_Selection` | [`controls/selection/check-box`](entries/controls/selection/check-box/) | `6.3.5` |
-| `RadioOption_Exclusive` | [`controls/selection/radio-option`](entries/controls/selection/radio-option/) | `6.3.5` |
-| `ToggleSwitch_States` | [`controls/selection/toggle-switch`](entries/controls/selection/toggle-switch/) | `6.3.5` |
-| `Segmented_Switch` | [`controls/selection/segmented`](entries/controls/selection/segmented/) | `6.3.5` |
-| `Select_FilterAndCommit` | [`controls/selection/combo-box-and-select`](entries/controls/selection/combo-box-and-select/) | `6.3.5` |
-| `Cascader_SelectPath` | [`controls/selection/cascader`](entries/controls/selection/cascader/) | `6.3.5` |
-| `TreeSelect_Filter` | [`controls/selection/tree-select`](entries/controls/selection/tree-select/) | `6.3.5` |
-| `Transfer_MoveItems` | [`controls/selection/transfer`](entries/controls/selection/transfer/) | `6.3.5` |
-| `RangeDatePicker_Confirm` | [`controls/date-and-time/date-picker`](entries/controls/date-and-time/date-picker/) | `6.3.5` |
-| `DateViewer_Inline` | [`controls/date-and-time/date-viewer`](entries/controls/date-and-time/date-viewer/) | `6.3.5` |
-| `TimePicker_Intervals` | [`controls/date-and-time/time-picker`](entries/controls/date-and-time/time-picker/) | `6.3.5` |
-| `Calendar_Month` | [`controls/date-and-time/calendar`](entries/controls/date-and-time/calendar/) | `6.3.5` |
-| `ColorPicker_Gradient` | [`controls/color-selection/color-picker`](entries/controls/color-selection/color-picker/) | `6.3.5` |
-| `ColorPicker_Inline` | [`controls/color-selection/color-picker-view`](entries/controls/color-selection/color-picker-view/) | `6.3.5` |
-| `Upload_Queue` | [`controls/upload/queue`](entries/controls/upload/queue/) | `6.3.5` |
-| `Form_Basics` | [`controls/forms/basics`](entries/controls/forms/basics/) | `6.3.5` |
-| `Text_Variants` | [`controls/text-and-images/text`](entries/controls/text-and-images/text/) | `6.3.5` |
-| `Text_Overflow` | [`controls/text-and-images/long-text`](entries/controls/text-and-images/long-text/) | `6.3.5` |
-| `Icon_Presentation` | [`controls/text-and-images/icons`](entries/controls/text-and-images/icons/) | `6.3.5` |
-| `AsyncImage_Load` | [`controls/text-and-images/async-image`](entries/controls/text-and-images/async-image/) | `6.3.5` |
-| `ImagePreviewer_Zoom` | [`controls/text-and-images/image-preview`](entries/controls/text-and-images/image-preview/) | `6.3.5` |
-| `Avatar_Variants` | [`controls/text-and-images/avatar`](entries/controls/text-and-images/avatar/) | `6.3.5` |
-| `QrAndWatermark_Render` | [`controls/text-and-images/qr-and-watermark`](entries/controls/text-and-images/qr-and-watermark/) | `6.3.5` |
-| `TextMotion_Preview` | [`controls/text-and-images/text-motion`](entries/controls/text-and-images/text-motion/) | `6.3.5` |
-| `CardAndGroup_Content` | [`controls/content-display/card-and-group-box`](entries/controls/content-display/card-and-group-box/) | `6.3.5` |
-| `Descriptions_FieldLayout` | [`controls/content-display/descriptions`](entries/controls/content-display/descriptions/) | `6.3.5` |
-| `ExpanderCollapse_Toggle` | [`controls/content-display/expand-and-collapse`](entries/controls/content-display/expand-and-collapse/) | `6.3.5` |
-| `Tag_Selection` | [`controls/content-display/tag`](entries/controls/content-display/tag/) | `6.3.5` |
-| `Badge_Targets` | [`controls/content-display/badge`](entries/controls/content-display/badge/) | `6.3.5` |
-| `Statistic_Variants` | [`controls/content-display/statistic`](entries/controls/content-display/statistic/) | `6.3.5` |
-| `Carousel_Navigation` | [`controls/content-display/carousel`](entries/controls/content-display/carousel/) | `6.3.5` |
-| `Timeline_Events` | [`controls/content-display/timeline`](entries/controls/content-display/timeline/) | `6.3.5` |
-| `BorderBeam_States` | [`controls/content-display/border-beam`](entries/controls/content-display/border-beam/) | `6.3.5` |
-| `ListBox_Selection` | [`controls/lists-and-trees/list-box`](entries/controls/lists-and-trees/list-box/) | `6.3.5` |
-| `ListView_Groups` | [`controls/lists-and-trees/list-view`](entries/controls/lists-and-trees/list-view/) | `6.3.5` |
-| `TreeView_LazySelection` | [`controls/lists-and-trees/tree-view`](entries/controls/lists-and-trees/tree-view/) | `6.3.5` |
-| `FloatableTreeView_Open` | [`controls/lists-and-trees/floatable-tree-view`](entries/controls/lists-and-trees/floatable-tree-view/) | `6.3.5` |
-| `DataGrid_Basics` | [`controls/data-grid/basic`](entries/controls/data-grid/basic/) | `6.3.5` |
-| `DataGrid_Columns` | [`controls/data-grid/columns-and-headers`](entries/controls/data-grid/columns-and-headers/) | `6.3.5` |
-| `DataGrid_Selection` | [`controls/data-grid/selection-and-navigation`](entries/controls/data-grid/selection-and-navigation/) | `6.3.5` |
-| `DataGrid_RowEditing` | [`controls/data-grid/row-editing`](entries/controls/data-grid/row-editing/) | `6.3.5` |
-| `DataGrid_RowDetails` | [`controls/data-grid/row-details-and-order`](entries/controls/data-grid/row-details-and-order/) | `6.3.5` |
-| `DataGrid_RangeQuery` | [`controls/data-grid/remote-source`](entries/controls/data-grid/remote-source/) | `6.3.5` |
-| `DataGrid_Appearance` | [`controls/data-grid/appearance`](entries/controls/data-grid/appearance/) | `6.3.5` |
-| `LoadingAndSkeleton_State` | [`controls/loading-and-feedback/loading-and-skeleton`](entries/controls/loading-and-feedback/loading-and-skeleton/) | `6.3.5` |
-| `Progress_Variants` | [`controls/loading-and-feedback/progress`](entries/controls/loading-and-feedback/progress/) | `6.3.5` |
-| `EmptyAndResult_States` | [`controls/loading-and-feedback/empty-and-result`](entries/controls/loading-and-feedback/empty-and-result/) | `6.3.5` |
-| `Alert_Actions` | [`controls/loading-and-feedback/alert`](entries/controls/loading-and-feedback/alert/) | `6.3.5` |
-| `MessageNotification_Display` | [`controls/loading-and-feedback/message-and-notification`](entries/controls/loading-and-feedback/message-and-notification/) | `6.3.5` |
-| `Tour_StepNavigation` | [`controls/loading-and-feedback/tour`](entries/controls/loading-and-feedback/tour/) | `6.3.5` |
-| `ToolTip_Trigger` | [`controls/overlays-and-dialogs/tooltip`](entries/controls/overlays-and-dialogs/tooltip/) | `6.3.5` |
-| `Popup_AnchorAndFocus` | [`controls/overlays-and-dialogs/popups-and-flyouts`](entries/controls/overlays-and-dialogs/popups-and-flyouts/) | `6.3.5` |
-| `Flyout_MenuAndTree` | [`controls/overlays-and-dialogs/menu-and-tree-flyouts`](entries/controls/overlays-and-dialogs/menu-and-tree-flyouts/) | `6.3.5` |
-| `PopupConfirm_ConfirmCancel` | [`controls/overlays-and-dialogs/popup-confirm`](entries/controls/overlays-and-dialogs/popup-confirm/) | `6.3.5` |
-| `Drawer_OpenClose` | [`controls/overlays-and-dialogs/drawer`](entries/controls/overlays-and-dialogs/drawer/) | `6.3.5` |
-| `Dialog_OverlayResult` | [`controls/overlays-and-dialogs/dialog-and-message-box`](entries/controls/overlays-and-dialogs/dialog-and-message-box/) | `6.3.5` |
-| `Splash_Inline` | [`controls/desktop-windows/splash`](entries/controls/desktop-windows/splash/) | `6.3.5` |
-| `Theme_DesignLanguages` | [`theming-and-localization/design-languages`](entries/theming-and-localization/design-languages/) | `6.3.5` |
-| `Theme_ScopedOverride` | [`theming-and-localization/scoped-theme`](entries/theming-and-localization/scoped-theme/) | `6.3.5` |
-| `Theme_SemanticParts` | [`theming-and-localization/semantic-parts`](entries/theming-and-localization/semantic-parts/) | `6.3.5` |
-| `Theme_MotionLifecycle` | [`theming-and-localization/motion-and-transitions`](entries/theming-and-localization/motion-and-transitions/) | `6.3.5` |
-| `Theme_FontsAndIcons` | [`theming-and-localization/fonts-and-icons`](entries/theming-and-localization/fonts-and-icons/) | `6.3.5` |
-| `Localization_OrderLayout` | [`theming-and-localization/localization`](entries/theming-and-localization/localization/) | `6.3.5` |
-| `OrderWorkbench_Query` | [`order-workbench/query`](entries/order-workbench/query/) | `6.3.5` |
-| `Order_Edit` | [`order-workbench/edit`](entries/order-workbench/edit/) | `6.3.5` |
+## Featured examples
 
-The Browser projects use Avalonia.Browser 12.2.1 with WebAssembly threads disabled. Publish the complete `wwwroot` output, including the input initializer `AtomUI.Native.lib.module.js` supplied by AtomUI 6.3.5.
-| `AI_ConversationStream` | [`ai-support/conversation-stream`](entries/ai-support/conversation-stream/) | `6.3.5` |
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%"><strong>Edit a DataGrid row</strong><br />
+      <a href="entries/controls/data-grid/row-editing/"><picture><source media="(prefers-color-scheme: dark)" srcset="resources/images/data-grid-dark.webp" />
+      <img src="resources/images/data-grid.webp" alt="Change the name of order ORD-1001, then save or cancel the edit" /></picture></a><br />
+      <a href="entries/controls/data-grid/row-editing/">Source</a> · <a href="https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/src/zh-Hans/controls/data-grid/row-editing.md">Guide</a></td>
+    <td align="center" valign="top" width="50%"><strong>Validate a form</strong><br />
+      <a href="entries/controls/forms/basics/"><picture><source media="(prefers-color-scheme: dark)" srcset="resources/images/form-dark.webp" />
+      <img src="resources/images/form.webp" alt="Submitting an empty order name brings focus back to the required field" /></picture></a><br />
+      <a href="entries/controls/forms/basics/">Source</a> · <a href="https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/src/zh-Hans/controls/forms/fields-and-layout.md">Guide</a></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%"><strong>Switch themes</strong><br />
+      <a href="entries/theming-and-localization/design-languages/"><picture><source media="(prefers-color-scheme: dark)" srcset="resources/images/languages-dark.webp" />
+      <img src="resources/images/languages.webp" alt="The draft keeps its save count when switching to PrimeNG" /></picture></a><br />
+      <a href="entries/theming-and-localization/design-languages/">Source</a> · <a href="https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/src/zh-Hans/theming-and-localization/design-languages.md">Guide</a></td>
+    <td align="center" valign="top" width="50%"><strong>Stream a reply</strong><br />
+      <a href="entries/ai-support/conversation-stream/"><picture><source media="(prefers-color-scheme: dark)" srcset="resources/images/conversation-dark.webp" />
+      <img src="resources/images/conversation.webp" alt="A local reply arrives in parts while the Stop button remains available" /></picture></a><br />
+      <a href="entries/ai-support/conversation-stream/">Source</a> · <a href="https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/src/zh-Hans/ai-support/conversation-ui.md">Guide</a></td>
+  </tr>
+</table>
 
-## Build one entry
+## Quick start
 
-```bash
+Use the [`release/6.0` branch](https://github.com/AtomUI/AtomUI.ManualExamples/tree/release/6.0) with a [.NET 10.0.3xx SDK](global.json) and Python 3. From the repository root, check the SDK and install the WebAssembly workload if needed.
+
+```sh
+dotnet --version
+dotnet workload install wasm-tools
+```
+
+With Bash and `jq`, use the key from [catalog.json](catalog.json) to build the save command example.
+
+```sh
 ./scripts/build-entry.sh Button_SaveCommand
+cd entries/controls/button/save-command
 ```
 
-## Verify the repository
+<details>
+<summary>Windows PowerShell or .NET CLI without Bash</summary>
 
-```bash
-./scripts/verify-repository.sh
+Run this alternative from the repository root. Both methods leave you in the same example directory.
+
+```powershell
+cd entries/controls/button/save-command
+dotnet restore --locked-mode
+dotnet publish -c Release --no-restore
 ```
+
+</details>
+
+### Serve the published example
+
+```sh
+cd bin/Release/net10.0-browser/publish/wwwroot
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+On Windows, use `py -3` in place of `python3`. Open [http://127.0.0.1:8080](http://127.0.0.1:8080/) and try the following steps.
+
+1. Click **Save draft**. The counter reads `Saved: 1`.
+2. Select **Shadcn** and save again. The button changes appearance and the counter reaches `Saved: 2`.
+3. Click **Reset** to return to zero. Stop the server with Ctrl+C.
+
+[Read the button guide](https://github.com/AtomUI/AtomUIProgrammingBible/blob/release/6.0/src/zh-Hans/controls/buttons-and-commands/button.md) · [Open the source](entries/controls/button/save-command/MainView.axaml)
+
+## Examples
+
+Browse **19 categories** by source folder. The first 16 contain 82 control examples. The last three cover themes and localization, order workflows, and chat.
+
+| Category | Count | What to try |
+| --- | ---: | --- |
+| [Layout](entries/controls/layout/) | 7 | Grids, spacing and sidebars |
+| [Buttons and commands](entries/controls/button/) | 5 | Saving a draft with a command |
+| [Navigation](entries/controls/navigation/) | 6 | Menus, tabs and pagination |
+| [Text and numbers](entries/controls/input/) | 7 | Search, verification codes and sliders |
+| [Selection](entries/controls/selection/) | 8 | Single, multiple and tree selection |
+| [Date and time](entries/controls/date-and-time/) | 4 | Date ranges and time intervals |
+| [Color pickers](entries/controls/color-selection/) | 2 | Solid colors and gradients |
+| [File uploads](entries/controls/upload/) | 1 | Queue limits, cancellation and retries |
+| [Forms](entries/controls/forms/) | 1 | Validation, submission and reset |
+| [Text and images](entries/controls/text-and-images/) | 8 | Icons, image previews and QR codes |
+| [Content display](entries/controls/content-display/) | 9 | Cards, badges and timelines |
+| [Lists and trees](entries/controls/lists-and-trees/) | 4 | Grouping and lazy loading |
+| [DataGrid](entries/controls/data-grid/) | 7 | Frozen columns and row editing |
+| [Loading and feedback](entries/controls/loading-and-feedback/) | 6 | Progress, messages and notifications |
+| [Overlays and dialogs](entries/controls/overlays-and-dialogs/) | 6 | Focus, drawers and confirmation |
+| [Window startup](entries/controls/desktop-windows/) | 1 | Inline splash screen |
+| [Themes and localization](entries/theming-and-localization/) | 6 | Design tokens, motion and RTL layouts |
+| [Order workbench](entries/order-workbench/) | 2 | Filtering orders and editing drafts |
+| [AI chat](entries/ai-support/) | 1 | Streaming, stopping and retrying |
+
+## Inside an example
+
+Start with [`controls/button/save-command`](entries/controls/button/save-command/). Compare the command binding in [MainView.axaml](entries/controls/button/save-command/MainView.axaml) with the save counter in [MainView.axaml.cs](entries/controls/button/save-command/MainView.axaml.cs).
+
+```text
+save-command/
+├── MainView.axaml      UI and bindings
+├── MainView.axaml.cs   Event handlers
+├── Program.cs          App startup
+├── App.axaml           App resources
+├── App.axaml.cs        View lifetime
+├── metadata.json       Preview settings
+├── packages.lock.json  Package versions
+└── wwwroot/            Browser host
+```
+
+Each folder has its own `.csproj`. The [solution](AtomUI.ManualExamples.slnx) lets you browse all projects in your IDE. Use the [catalog](catalog.json) to find the key and project path for a specific example.
+
+## Related projects
+
+[AtomUI](https://github.com/AtomUI/AtomUI) · [Programming Bible](https://github.com/AtomUI/AtomUIProgrammingBible) · [Desktop samples](https://github.com/AtomUI/AtomUIProgrammingBible/tree/release/6.0/samples) · [AgentDocs](https://github.com/AtomUI/AtomUI.AgentDocs) · [Avalonia](https://github.com/AvaloniaUI/Avalonia)
+
+## Contributing
+
+To add an example or improve an existing one, see the [contribution guide](CONTRIBUTING.md). When [reporting a problem](https://github.com/AtomUI/AtomUI.ManualExamples/issues), include the example key, SDK version, browser, and steps to reproduce it.
+
+## License
+
+This repository does not currently include a separate license file. For questions about reusing example code, [contact the maintainers](https://github.com/AtomUI/AtomUI.ManualExamples/issues).
