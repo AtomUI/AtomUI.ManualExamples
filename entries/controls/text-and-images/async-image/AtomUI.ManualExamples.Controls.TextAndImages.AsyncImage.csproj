@@ -16,6 +16,16 @@
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(Configuration)' == 'Release' and '$(RuntimeIdentifier)' == 'browser-wasm'">
+    <!-- This self-contained demo uses fixed English labels and local PNGs. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PredefinedCulturesOnly>false</PredefinedCulturesOnly>
+    <InvariantTimezone>true</InvariantTimezone>
+    <StackTraceSupport>false</StackTraceSupport>
+    <EmccLinkOptimizationFlag>-Oz</EmccLinkOptimizationFlag>
+    <WasmBitcodeCompileOptimizationFlag>-Oz</WasmBitcodeCompileOptimizationFlag>
+  </PropertyGroup>
+
   <ItemGroup>
     <AvaloniaResource Include="Assets/*.png" />
     <PackageReference Include="AtomUI.Desktop.Controls.Themes.AntDesign" Version="6.3.5" />
