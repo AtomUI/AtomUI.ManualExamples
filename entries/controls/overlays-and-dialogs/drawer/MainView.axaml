@@ -28,7 +28,7 @@
                     </Border>
                     <atom:Drawer x:Name="OrderDrawer" IsOpen="{Binding #EditorToggle.IsChecked, Mode=TwoWay}"
                                  OpenOn="{Binding #Details}" Placement="Right" DialogSize="290"
-                                 PushOffsetPercent="0.18" Title="Order details" IsShowMask="False">
+                                 PushDistance="18%" Title="Order details" IsMaskVisible="False">
                         <Panel>
                             <StackPanel Spacing="10">
                                 <TextBlock Text="ORD-1001 · Office supplies" FontWeight="SemiBold" TextWrapping="Wrap" />
@@ -36,7 +36,7 @@
                                 <atom:Button Content="Open nested drawer" HorizontalAlignment="Left" Click="ShowNested" />
                             </StackPanel>
                             <atom:Drawer x:Name="Nested" Title="Route check" Placement="Right" DialogSize="185"
-                                         IsShowMask="False">
+                                         IsMaskVisible="False">
                                 <StackPanel Spacing="8">
                                     <TextBlock Text="Verify Dock B." />
                                     <atom:Button Content="Close nested" HorizontalAlignment="Left" Click="HideNested" />

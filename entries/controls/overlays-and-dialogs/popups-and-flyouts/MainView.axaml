@@ -8,8 +8,8 @@
                 <TextBlock Text="Dispatch note popups" FontSize="20" FontWeight="SemiBold" />
                 <WrapPanel ItemSpacing="12">
                     <atom:Button x:Name="RawAnchor" Content="Open popup" Click="OpenPopup" />
-                    <atom:FlyoutHost x:Name="Host" Placement="BottomEdgeAlignedLeft" Trigger="Click" IsArrowVisible="True"
-                                     ShouldUseOverlayPopup="True">
+                    <atom:FlyoutHost x:Name="Host" Placement="BottomEdgeAlignedLeft" TriggerType="Click" IsArrowVisible="True"
+                                     PopupHostMode="Overlay">
                         <atom:FlyoutHost.Flyout>
                             <atom:Flyout>
                                 <StackPanel Spacing="8">
@@ -24,7 +24,7 @@
                 </WrapPanel>
                 <TextBlock Text="Order ORD-1001 · Dock B" />
                 <TextBlock x:Name="FocusState" Margin="0,172,0,0" Text="Focus: order page" FontWeight="SemiBold" />
-                <atom:Popup x:Name="RawPopup" PlacementTarget="{Binding #RawAnchor}" RequestedPlacement="BottomEdgeAlignedLeft"
+                <atom:Popup x:Name="RawPopup" PlacementTarget="{Binding #RawAnchor}" Placement="BottomEdgeAlignedLeft"
                             ShouldUseOverlayLayer="True" IsLightDismissEnabled="True">
                     <Border BorderBrush="{atom:SharedTokenResource ColorBorder}" BorderThickness="1"
                             Background="{atom:SharedTokenResource ColorBgElevated}" CornerRadius="8" Padding="14">

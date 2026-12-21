@@ -100,7 +100,7 @@ public sealed partial class MainView : UserControl
     [DynamicDependency(DynamicallyAccessedMemberTypes.NonPublicProperties, typeof(VisualLayerManager))]
     private void EnableBrowserPopupLayer()
     {
-        // Match the standalone AtomUI Browser Gallery host for Avalonia 12.2.1.
+        // Match the standalone AtomUI Browser Gallery host for Avalonia 12.2.2.
         var property = typeof(VisualLayerManager).GetProperty("EnablePopupOverlayLayer",
             BindingFlags.Instance | BindingFlags.NonPublic)
             ?? throw new InvalidOperationException("The pinned Browser popup layer is unavailable.");

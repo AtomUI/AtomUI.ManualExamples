@@ -7,7 +7,7 @@
         <StackPanel Margin="24" MaxWidth="592" Spacing="14">
             <TextBlock Text="Warehouse shipments" FontSize="20" FontWeight="SemiBold" />
             <atom:ListView x:Name="Shipments" Height="350" IsGroupEnabled="True" IsGroupExpansionEnabled="True"
-                           IsSelectable="True" SelectionMode="Single" IsShowSelectedIndicator="True"
+                           SelectionAccess="Full" SelectionMode="Single" IsShowSelectedIndicator="True"
                            PageSize="3" PaginationVisibility="Bottom" SelectionChanged="ReadSelection">
                 <atom:ListView.GroupItemTemplate>
                     <DataTemplate x:DataType="atom:IListItemData">

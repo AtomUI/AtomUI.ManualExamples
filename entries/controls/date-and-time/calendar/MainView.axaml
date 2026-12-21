@@ -9,13 +9,13 @@
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="24">
                     <StackPanel Spacing="10">
                         <TextBlock Text="Calendar / audit day" FontWeight="SemiBold" />
-                        <atom:Calendar x:Name="Solar" Fullscreen="True" Height="386" HorizontalAlignment="Stretch" />
+                        <atom:Calendar x:Name="Solar" Presentation="Content" Height="386" HorizontalAlignment="Stretch" />
                         <TextBlock x:Name="SolarState" />
                     </StackPanel>
                     <StackPanel Grid.Column="1" Spacing="10">
                         <TextBlock Text="LunarCalendar / lunar labels" FontWeight="SemiBold" />
-                        <atom:LunarCalendar x:Name="Lunar" Fullscreen="True" Height="386" HorizontalAlignment="Stretch"
-                                            ShowTraditionalFestivals="True" ShowSolarTerms="True" ShowHolidays="False" />
+                        <atom:LunarCalendar x:Name="Lunar" Presentation="Content" Height="386" HorizontalAlignment="Stretch"
+                                            IsTraditionalFestivalVisible="True" IsSolarTermVisible="True" HolidayDisplayMode="Disabled" />
                         <TextBlock x:Name="LunarState" />
                     </StackPanel>
                 </Grid>

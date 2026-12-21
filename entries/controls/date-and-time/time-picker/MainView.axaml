@@ -9,12 +9,12 @@
                 <Grid ColumnDefinitions="240,*" ColumnSpacing="24">
                     <StackPanel Spacing="8">
                         <TextBlock Text="TimePicker / 24-hour clock" FontWeight="SemiBold" />
-                        <atom:TimePicker x:Name="Pickup" HorizontalAlignment="Stretch" IsNeedConfirm="True"
+                        <atom:TimePicker x:Name="Pickup" HorizontalAlignment="Stretch" IsConfirmationRequired="True"
                                          ClockIdentifier="HourClock24" MinuteIncrement="15" />
                     </StackPanel>
                     <StackPanel Grid.Column="1" Spacing="8">
                         <TextBlock Text="RangeTimePicker / 12-hour clock" FontWeight="SemiBold" />
-                        <atom:RangeTimePicker x:Name="Window" HorizontalAlignment="Stretch" IsNeedConfirm="True"
+                        <atom:RangeTimePicker x:Name="Window" HorizontalAlignment="Stretch" IsConfirmationRequired="True"
                                               ClockIdentifier="HourClock12" MinuteIncrement="30" />
                     </StackPanel>
                 </Grid>

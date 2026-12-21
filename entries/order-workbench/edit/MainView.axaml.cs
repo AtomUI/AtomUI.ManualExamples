@@ -46,10 +46,10 @@ public sealed partial class MainView : UserControl
 
     private async void OnSearchRequested(object? sender, SearchRequestedEventArgs e)
     {
-        DateOnly? start = OrderDates.RangeStartSelectedDate is DateTime startDate
+        DateOnly? start = OrderDates.SelectedRange?.Start is DateTime startDate
             ? DateOnly.FromDateTime(startDate)
             : null;
-        DateOnly? end = OrderDates.RangeEndSelectedDate is DateTime endDate
+        DateOnly? end = OrderDates.SelectedRange?.End is DateTime endDate
             ? DateOnly.FromDateTime(endDate)
             : null;
         await LoadAsync(new OrderQuery(e.Query.Trim(), start, end, 1));
@@ -79,8 +79,10 @@ public sealed partial class MainView : UserControl
     {
         OrderSearch.Text = _submitted.Keyword;
         OrderDates.Clear();
-        OrderDates.RangeStartSelectedDate = _submitted.Start?.ToDateTime(TimeOnly.MinValue);
-        OrderDates.RangeEndSelectedDate = _submitted.End?.ToDateTime(TimeOnly.MinValue);
+        OrderDates.SelectedRange = _submitted.Start is null && _submitted.End is null
+            ? null
+            : new DateTimeRange(_submitted.Start?.ToDateTime(TimeOnly.MinValue),
+                                _submitted.End?.ToDateTime(TimeOnly.MinValue));
         return LoadAsync(_submitted, simulateFailure);
     }
 
@@ -170,7 +172,7 @@ public sealed partial class MainView : UserControl
     [DynamicDependency(DynamicallyAccessedMemberTypes.NonPublicProperties, typeof(VisualLayerManager))]
     private void EnableBrowserPopupLayer()
     {
-        // Match the standalone AtomUI Browser Gallery host for Avalonia 12.2.1.
+        // Match the standalone AtomUI Browser Gallery host for Avalonia 12.2.2.
         var property = typeof(VisualLayerManager).GetProperty("EnablePopupOverlayLayer",
             BindingFlags.Instance | BindingFlags.NonPublic)
             ?? throw new InvalidOperationException("The pinned Browser popup layer is unavailable.");

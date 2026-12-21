@@ -19,7 +19,7 @@ public sealed partial class MainView : UserControl
         Attachments.AllowedFileTypes = [new FilePickerFileType("Text files") { Patterns = ["*.txt"] }];
         Attachments.AdmissionPolicy = new SmallFilePolicy();
         Attachments.UploadTransport = new SampleUploadTransport();
-        Attachments.BatchCompleted += HandleInputBatch;
+        Attachments.AdmissionCompleted += HandleInputBatch;
         Attachments.FileStatusChanged += HandleStatusChanged;
         Attachments.FileRemoved += (_, e) =>
         {
@@ -105,7 +105,7 @@ public sealed partial class MainView : UserControl
         }
     }
 
-    private void HandleInputBatch(object? sender, UploadBatchCompletedEventArgs e)
+    private void HandleInputBatch(object? sender, UploadAdmissionResult e)
     {
         if (e.Source == UploadSource.Programmatic)
         {

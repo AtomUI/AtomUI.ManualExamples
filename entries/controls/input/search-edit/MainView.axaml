@@ -6,7 +6,7 @@
         <StackPanel Spacing="14">
             <TextBlock FontSize="20" FontWeight="SemiBold" Text="Search orders" />
             <atom:SearchEdit x:Name="Search" Width="400" HorizontalAlignment="Left"
-                             SearchButtonStyle="Primary" SearchButtonText="Search" IsAllowClear="True"
+                             SearchButtonStyle="Primary" SearchButtonContent="Search" IsClearButtonEnabled="True"
                              PlaceholderText="Try tape or labels" SearchRequested="RunSearch" />
             <TextBlock x:Name="Requests" Text="Requests: 0" />
             <Border Background="{atom:SharedTokenResource ColorFillAlter}" CornerRadius="6" Padding="14">

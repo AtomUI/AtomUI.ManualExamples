@@ -17,7 +17,7 @@ public sealed partial class MainView : UserControl
         };
     }
 
-    private void ToggleDot(object? sender, RoutedEventArgs e) => Scanner.BadgeIsVisible = !Scanner.BadgeIsVisible;
+    private void ToggleDot(object? sender, RoutedEventArgs e) => Scanner.IsBadgeVisible = !Scanner.IsBadgeVisible;
 
     private void ResizeCard(object? sender, RoutedEventArgs e)
     {

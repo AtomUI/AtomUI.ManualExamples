@@ -24,7 +24,7 @@
                     <Border Height="150" Padding="16" CornerRadius="8"
                             Background="{atom:SharedTokenResource ColorFillQuaternary}">
                         <atom:Skeleton x:Name="Placeholder" IsShowAvatar="True" AvatarSize="42"
-                                       TitleWidth="60%" ParagraphRows="2" ParagraphLastLineWidth="55%" IsActive="True">
+                                       TitleWidth="60%" ParagraphRows="2" ParagraphLastLineWidth="55%" IsShimmerEnabled="True">
                             <StackPanel Spacing="8" VerticalAlignment="Center">
                                 <TextBlock Text="Dispatch details" FontWeight="SemiBold" />
                                 <TextBlock Text="Office supplies · Dock B" />

@@ -11,8 +11,8 @@
                     <TextBlock FontWeight="SemiBold" Text="AutoComplete / response order" />
                     <TextBlock Text="Type p, wait for the request, then type a." />
                     <atom:AutoComplete x:Name="Queued" HorizontalAlignment="Stretch" IsCompletionEnabled="False"
-                                       ShouldUseOverlayPopup="True" PlaceholderText="Type p then a"
-                                       AsyncLoadDebounce="0:0:0" AsyncLoadTimeout="0:1:0" />
+                                       PopupHostMode="Overlay" PlaceholderText="Type p then a"
+                                       QueryDelay="0:0:0" QueryTimeout="0:1:0" />
                     <StackPanel Margin="0,106,0,0" Spacing="6">
                         <TextBlock x:Name="Requested" Text="Requested: none" />
                         <TextBlock x:Name="Returned" Text="Returned: none" />
@@ -24,12 +24,12 @@
                 <StackPanel Grid.Row="1" Grid.Column="1" Spacing="10">
                     <TextBlock FontWeight="SemiBold" Text="AutoCompleteSearchEdit / search" />
                     <atom:AutoCompleteSearchEdit x:Name="SearchInput" HorizontalAlignment="Stretch" IsCompletionEnabled="False"
-                                                 ShouldUseOverlayPopup="True" SearchButtonStyle="Primary"
+                                                 PopupHostMode="Overlay" SearchButtonStyle="Primary"
                                                  PlaceholderText="Try pa to find an order" SearchRequested="RunSearch" />
                     <TextBlock x:Name="SearchSummary" Text="Search: none" />
                     <TextBlock Margin="0,18,0,0" FontWeight="SemiBold" Text="AutoCompleteTextArea / full note" />
                     <atom:AutoCompleteTextArea x:Name="NoteInput" HorizontalAlignment="Stretch" IsCompletionEnabled="False"
-                                               ShouldUseOverlayPopup="True" Lines="3"
+                                               PopupHostMode="Overlay" PreferredLines="3"
                                                PlaceholderText="Try pa to find a packing note" />
                 </StackPanel>
             </Grid>

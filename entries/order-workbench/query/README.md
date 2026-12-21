@@ -4,4 +4,4 @@ Use the same three orders as chapter 30. Search by order number or name, or conf
 
 An ORD query deliberately responds late. Submit another keyword immediately afterwards to see the newer results stay in place. Simulate query failure and Retry exercise the same submitted query. The case keeps these filters while the view is mounted.
 
-The Browser entry uses AtomUI 6.3.5, Avalonia 12.2.1, Alibaba Sans 6.3.2, and Alibaba PuHuiTi 6.3.2 for the Han characters in the source orders. Run `dotnet restore --locked-mode` and `dotnet publish -c Release --no-restore` with the WebAssembly workload, then serve the published `wwwroot` over HTTP.
+The Browser entry uses AtomUI 6.4.0-preview.1, Avalonia 12.2.2, Alibaba Sans 6.3.2, and Alibaba PuHuiTi 6.3.2 for the Han characters in the source orders. Run `dotnet restore --locked-mode` and `dotnet publish -c Release --no-restore` with the WebAssembly workload, then serve the published `wwwroot` over HTTP.

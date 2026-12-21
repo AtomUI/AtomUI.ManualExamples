@@ -28,7 +28,7 @@
                                 <atom:Button x:Name="PackingTrigger" Content="Open packing note"
                                              ButtonType="Primary" HorizontalAlignment="Left" Click="OpenPackingNote" />
                                 <atom:Popup x:Name="PackingPopup" PlacementTarget="{Binding #PackingTrigger}"
-                                            RequestedPlacement="BottomEdgeAlignedLeft" ShouldUseOverlayLayer="True"
+                                            Placement="BottomEdgeAlignedLeft" ShouldUseOverlayLayer="True"
                                             IsLightDismissEnabled="True">
                                     <Border Width="262" Padding="12" CornerRadius="8" BorderThickness="1"
                                             BorderBrush="{atom:SharedTokenResource ColorBorder}"

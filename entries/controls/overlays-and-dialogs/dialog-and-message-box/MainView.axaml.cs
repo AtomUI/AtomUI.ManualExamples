@@ -31,7 +31,7 @@ public sealed partial class MainView : UserControl
             DialogHostType = DialogHostType.Overlay,
             Title = "Dispatch handoff",
             HostMinWidth = 370,
-            StandardButtons = DialogStandardButtons.Parse("Cancel,Ok"),
+            StandardButtons = DialogStandardButton.Cancel | DialogStandardButton.Ok,
             DefaultStandardButton = DialogStandardButton.Ok,
             BeforeCloseAsync = async context =>
             {
@@ -71,7 +71,8 @@ public sealed partial class MainView : UserControl
             PlacementTarget = MessageAnchor,
             HostType = DialogHostType.Overlay,
             Title = "Dispatch handoff",
-            Style = MessageBoxStyle.Confirm,
+            Type = MessageBoxKind.Confirm,
+            StandardButtons = DialogStandardButton.Ok | DialogStandardButton.Cancel,
             OkButtonText = "Handoff complete",
             CancelButtonText = "Keep pending"
         };
@@ -85,7 +86,7 @@ public sealed partial class MainView : UserControl
     [DynamicDependency(DynamicallyAccessedMemberTypes.NonPublicProperties, typeof(VisualLayerManager))]
     private void EnableBrowserPopupLayer()
     {
-        // Match the standalone AtomUI Browser Gallery host for Avalonia 12.2.1.
+        // Match the standalone AtomUI Browser Gallery host for Avalonia 12.2.2.
         var property = typeof(VisualLayerManager).GetProperty("EnablePopupOverlayLayer",
             BindingFlags.Instance | BindingFlags.NonPublic)
             ?? throw new InvalidOperationException("The pinned Browser popup layer is unavailable.");

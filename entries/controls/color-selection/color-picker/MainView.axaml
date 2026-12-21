@@ -11,13 +11,13 @@
                         <TextBlock Text="ColorPicker / solid" FontWeight="SemiBold" />
                     <atom:ColorPicker x:Name="Solid" HorizontalAlignment="Left"
                                           IsPaletteGroupEnabled="True" IsNeedConfirm="True" Format="Hex"
-                                          ShouldUseOverlayPopup="True" />
+                                          PopupHostMode="Overlay" />
                     </StackPanel>
                     <StackPanel Grid.Column="1" Spacing="8">
                         <TextBlock Text="GradientColorPicker / three stops" FontWeight="SemiBold" />
                         <atom:GradientColorPicker x:Name="Gradient" HorizontalAlignment="Left" IsTextVisible="True"
                                                   IsPaletteGroupEnabled="True" IsNeedConfirm="True" Format="Hex"
-                                                  ShouldUseOverlayPopup="True" />
+                                                  PopupHostMode="Overlay" />
                     </StackPanel>
                 </Grid>
                 <Grid Margin="0,332,0,0" ColumnDefinitions="*,*" ColumnSpacing="24">

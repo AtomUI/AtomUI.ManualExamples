@@ -13,7 +13,7 @@
                 <atom:Button x:Name="PageButton" Content="Turn pages on" Click="TogglePages" />
             </WrapPanel>
             <atom:DataGrid x:Name="Orders" x:DataType="local:OrderRow" Height="285"
-                           IsReadOnly="True" AutoGenerateColumns="False" IsFrameBorderVisible="True"
+                           IsReadOnly="True" IsColumnAutoGenerationEnabled="False" IsFrameBorderVisible="True"
                            VerticalScrollBarVisibility="Visible" PaginationVisibility="Bottom">
                 <atom:DataGrid.Columns>
                     <atom:DataGridTextColumn Header="Order" Width="128" Binding="{Binding OrderNumber}"

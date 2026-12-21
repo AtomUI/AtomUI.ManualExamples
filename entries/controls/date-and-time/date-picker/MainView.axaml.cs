@@ -34,8 +34,7 @@ public sealed partial class MainView : UserControl
         };
         Dates.PropertyChanged += (_, change) =>
         {
-            if (change.Property == RangeDatePicker.RangeStartSelectedDateProperty ||
-                change.Property == RangeDatePicker.RangeEndSelectedDateProperty)
+            if (change.Property == RangeDatePicker.SelectedRangeProperty)
             {
                 Dispatcher.UIThread.Post(ShowState);
             }
@@ -48,8 +47,8 @@ public sealed partial class MainView : UserControl
     private void ShowState()
     {
         SelectedDay.Text = $"Single date: {Describe(Single.SelectedDateTime)}";
-        var start = Dates.RangeStartSelectedDate;
-        var end = Dates.RangeEndSelectedDate;
+        var start = Dates.SelectedRange?.Start;
+        var end = Dates.SelectedRange?.End;
         Confirmed.Text = $"Confirmed: {Describe(start)} to {Describe(end)}";
         if (start.HasValue != end.HasValue)
         {
@@ -68,7 +67,7 @@ public sealed partial class MainView : UserControl
     [DynamicDependency(DynamicallyAccessedMemberTypes.NonPublicProperties, typeof(VisualLayerManager))]
     private void EnableBrowserPopupLayer()
     {
-        // Match the standalone AtomUI Browser Gallery host for Avalonia 12.2.1.
+        // Match the standalone AtomUI Browser Gallery host for Avalonia 12.2.2.
         var property = typeof(VisualLayerManager).GetProperty("EnablePopupOverlayLayer",
             BindingFlags.Instance | BindingFlags.NonPublic)
             ?? throw new InvalidOperationException("The pinned Browser popup layer is unavailable.");

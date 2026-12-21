@@ -21,6 +21,5 @@ public sealed partial class MainView : UserControl
         Checklist.HeaderTitlePosition = Checklist.HeaderTitlePosition == GroupBoxTitlePosition.Left
             ? GroupBoxTitlePosition.Center
             : GroupBoxTitlePosition.Left;
-        Checklist.InvalidateVisual();
     }
 }

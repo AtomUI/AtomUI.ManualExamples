@@ -14,9 +14,8 @@ public sealed partial class MainView : UserControl
         InitializeComponent();
         EnableBrowserPopupLayer();
 
-        Pickup.SelectedTime = new TimeSpan(9, 0, 0);
-        Window.RangeStartSelectedTime = new TimeSpan(13, 0, 0);
-        Window.RangeEndSelectedTime = new TimeSpan(15, 0, 0);
+        Pickup.SelectedTime = new TimeOnly(9, 0);
+        Window.SelectedRange = new TimeRange(new TimeOnly(13, 0), new TimeOnly(15, 0));
         Pickup.PropertyChanged += (_, change) =>
         {
             if (change.Property == AtomUI.Desktop.Controls.TimePicker.SelectedTimeProperty)
@@ -26,8 +25,7 @@ public sealed partial class MainView : UserControl
         };
         Window.PropertyChanged += (_, change) =>
         {
-            if (change.Property == RangeTimePicker.RangeStartSelectedTimeProperty ||
-                change.Property == RangeTimePicker.RangeEndSelectedTimeProperty)
+            if (change.Property == RangeTimePicker.SelectedRangeProperty)
             {
                 ShowState();
             }
@@ -38,15 +36,15 @@ public sealed partial class MainView : UserControl
     private void ShowState()
     {
         PickupState.Text = $"Confirmed pickup: {Describe(Pickup.SelectedTime)}";
-        WindowState.Text = $"Confirmed window: {Describe(Window.RangeStartSelectedTime)} to {Describe(Window.RangeEndSelectedTime)}";
+        WindowState.Text = $"Confirmed window: {Describe(Window.SelectedRange?.Start)} to {Describe(Window.SelectedRange?.End)}";
     }
 
-    private static string Describe(TimeSpan? time) => time?.ToString(@"hh\:mm", CultureInfo.InvariantCulture) ?? "none";
+    private static string Describe(TimeOnly? time) => time?.ToString("HH:mm", CultureInfo.InvariantCulture) ?? "none";
 
     [DynamicDependency(DynamicallyAccessedMemberTypes.NonPublicProperties, typeof(VisualLayerManager))]
     private void EnableBrowserPopupLayer()
     {
-        // Match the standalone AtomUI Browser Gallery host for Avalonia 12.2.1.
+        // Match the standalone AtomUI Browser Gallery host for Avalonia 12.2.2.
         var property = typeof(VisualLayerManager).GetProperty("EnablePopupOverlayLayer",
             BindingFlags.Instance | BindingFlags.NonPublic)
             ?? throw new InvalidOperationException("The pinned Browser popup layer is unavailable.");

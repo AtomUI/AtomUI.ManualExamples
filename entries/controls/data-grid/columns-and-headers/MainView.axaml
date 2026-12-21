@@ -7,8 +7,8 @@
         <StackPanel Spacing="12">
             <TextBlock Text="Order columns" FontSize="20" FontWeight="SemiBold" />
             <atom:DataGrid x:Name="Orders" x:DataType="local:OrderRow" Height="290"
-                           IsReadOnly="True" AutoGenerateColumns="False" IsFrameBorderVisible="True"
-                           LeftFrozenColumnCount="1" HorizontalScrollBarVisibility="Visible" CanUserResizeColumns="True">
+                           IsReadOnly="True" IsColumnAutoGenerationEnabled="False" IsFrameBorderVisible="True"
+                           LeftFrozenColumnCount="1" HorizontalScrollBarVisibility="Visible" IsUserColumnResizingEnabled="True">
                 <atom:DataGrid.ColumnGroups>
                     <atom:DataGridTextColumn Header="Order" Width="120" FieldId="{x:Static local:OrderRow.NumberField}"
                                              Binding="{Binding OrderNumber}" />

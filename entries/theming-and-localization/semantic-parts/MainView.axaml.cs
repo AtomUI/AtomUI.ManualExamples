@@ -80,7 +80,7 @@ public sealed partial class MainView : UserControl
 
     private void AddReview(string label) => ReviewStatus.Text = $"Reviews: {++_reviewCount} · {label}";
 
-    // The standalone Browser host uses Avalonia 12.2.1's popup overlay layer.
+    // The standalone Browser host uses Avalonia 12.2.2's popup overlay layer.
     [DynamicDependency(DynamicallyAccessedMemberTypes.NonPublicProperties, typeof(VisualLayerManager))]
     private void EnableBrowserPopupLayer()
     {

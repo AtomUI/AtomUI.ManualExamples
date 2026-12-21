@@ -72,7 +72,7 @@ AtomUIManualExamples/
 
 ## 构建和运行
 
-- SDK 和工作负载集由 [global.json](../global.json) 选择，目标框架为 `net11.0-browser`，RID 为 `browser-wasm`。保持单线程。当前控件与生成器使用 6.3.5，Avalonia.Browser 使用 12.2.1。
+- SDK 和工作负载集由 [global.json](../global.json) 选择，目标框架为 `net11.0-browser`，RID 为 `browser-wasm`。保持单线程。当前控件与生成器使用 6.4.0-preview.1，Avalonia.Browser 使用 12.2.2。
 - 本机有多个 SDK 时，可将独立安装目录放到仓库根的 `.dotnet/`，也可将该路径链接到本机的 SDK 目录。根配置优先在这里解析 SDK，再从系统安装查找。该路径由 Git 忽略。查验独立安装的工作负载时，直接执行 `.dotnet/dotnet workload list`。在 CI 和容器中可直接使用镜像内的 SDK。
 - 每项提交自己的 `packages.lock.json`。有意升级依赖时，在相同 SDK 下对受影响项目执行 `dotnet restore --force-evaluate`，审阅锁文件差异，再执行 `./scripts/build-entry.sh <EntryKey>`。不要用解锁还原掩盖工具链漂移。
 - Browser 页面包含 `#out`，模块从相对路径加载 `_framework/dotnet.js`。保留 `AtomUI.Native.lib.module.js`。应用启动进入 `Program.Main`，完成注册后挂载视图。保留加载和启动失败提示。

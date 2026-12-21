@@ -7,8 +7,8 @@
             <StackPanel Spacing="14">
                 <TextBlock Text="Confirm a dispatch action" FontSize="20" FontWeight="SemiBold" />
                 <atom:PopupConfirm HorizontalAlignment="Left" Placement="RightEdgeAlignedTop"
-                                   ShouldUseOverlayPopup="True" IsArrowVisible="True"
-                                   Title="Archive this draft?" ConfirmContent="The active list will remove ORD-1001."
+                                   PopupHostMode="Overlay" IsArrowVisible="True"
+                                   Title="Archive this draft?" Description="The active list will remove ORD-1001."
                                    OkText="Archive" CancelText="Keep draft"
                                    Confirmed="ArchiveDraft" Cancelled="KeepDraft">
                     <atom:Button Content="Archive draft" />

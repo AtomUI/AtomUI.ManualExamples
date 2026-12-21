@@ -24,13 +24,13 @@ public sealed partial class MainView : UserControl
             {
                 Position = NotificationPosition.TopCenter,
                 MaxItems = 2,
-                IsPauseOnHover = false
+                HoverPauseMode = FeedbackHoverPauseMode.None
             };
             _notices = new WindowNotificationManager(host)
             {
                 Position = NotificationPosition.BottomRight,
                 MaxItems = 1,
-                IsPauseOnHover = false
+                HoverPauseMode = FeedbackHoverPauseMode.None
             };
         }
     }
@@ -46,11 +46,12 @@ public sealed partial class MainView : UserControl
 
     private void ShowMessage(object? sender, RoutedEventArgs e)
     {
-        _messages?.Show(new Message("ORD-1001 saved", type: MessageType.Success,
-            expiration: TimeSpan.FromSeconds(4), onClose: () =>
-            {
-                ClosedMessages.Text = $"Messages closed: {++_messageCount}";
-            }));
+        _messages?.Show(new Message("ORD-1001 saved")
+        {
+            Type = MessageType.Success,
+            Expiration = TimeSpan.FromSeconds(4),
+            OnClose = () => ClosedMessages.Text = $"Messages closed: {++_messageCount}"
+        });
     }
 
     private void ShowReviewNotice(object? sender, RoutedEventArgs e)
@@ -61,15 +62,23 @@ public sealed partial class MainView : UserControl
             ReviewState.Text = "Review complete";
             _notices?.DestroyAll();
         };
-        _notices?.Show(new Notification("Dispatch review", "Confirm the seal for ORD-1001.",
-            expiration: TimeSpan.Zero, actions: review, onClose: OnNoticeClosed));
+        _notices?.Show(new Notification("Dispatch review", "Confirm the seal for ORD-1001.")
+        {
+            Expiration = TimeSpan.Zero,
+            Actions = review,
+            OnClose = OnNoticeClosed
+        });
     }
 
     private void ShowTimedNotice(object? sender, RoutedEventArgs e)
     {
-        _notices?.Show(new Notification("Manifest exported", "ORD-1001 is ready to hand off.",
-            type: NotificationType.Success, expiration: TimeSpan.FromSeconds(4),
-            showProgress: true, onClose: OnNoticeClosed));
+        _notices?.Show(new Notification("Manifest exported", "ORD-1001 is ready to hand off.")
+        {
+            Type = NotificationType.Success,
+            Expiration = TimeSpan.FromSeconds(4),
+            IsProgressBarEnabled = true,
+            OnClose = OnNoticeClosed
+        });
     }
 
     private void OnNoticeClosed() => ClosedNotices.Text = $"Notices closed: {++_noticeCount}";

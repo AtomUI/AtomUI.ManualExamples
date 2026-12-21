@@ -18,8 +18,6 @@ namespace AtomUI.ManualExamples.ThemingAndLocalization.DesignLanguages;
 
 internal static class Program
 {
-    internal static bool FollowsSystemAtStartup { get; private set; }
-
     public static Task Main() => AppBuilder.Configure<App>()
         .WithFontAlibabaSans()
         .With(new FontManagerOptions { DefaultFamilyName = AlibabaSansFontConstants.FontFamily })
@@ -31,7 +29,6 @@ internal static class Program
             builder.UsePrimeNG(language => language.AddDesktopControls());
             builder.UseShadcn(language => language.AddDesktopControls());
             var initial = ThemePreference.Read() ?? ThemePreference.Initial;
-            FollowsSystemAtStartup = initial.FollowSystem;
             builder.WithInitialTheme(initial);
         })
         .LogToTrace()

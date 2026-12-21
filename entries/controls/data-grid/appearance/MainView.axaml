@@ -27,7 +27,7 @@
             <TextBlock Text="Order grid appearance" FontSize="20" FontWeight="SemiBold" />
             <atom:Button x:Name="ToggleButton" Content="Accent header and cells" HorizontalAlignment="Left" Click="ToggleStyles" />
             <atom:DataGrid x:Name="Orders" x:DataType="local:OrderRow" Height="278" Title="Dispatch orders"
-                           IsReadOnly="True" AutoGenerateColumns="False" IsFrameBorderVisible="True">
+                           IsReadOnly="True" IsColumnAutoGenerationEnabled="False" IsFrameBorderVisible="True">
                 <atom:DataGrid.Columns>
                     <atom:DataGridTextColumn Header="Order" Width="152" FieldId="{x:Static local:OrderRow.NumberField}"
                                              Binding="{Binding OrderNumber}" />

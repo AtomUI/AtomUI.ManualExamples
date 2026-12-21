@@ -8,7 +8,7 @@
             <StackPanel Grid.Row="1" Spacing="6">
                 <TextBlock FontWeight="SemiBold" Text="LineEdit / prefix outside the input" />
                 <atom:LineEdit x:Name="Order" Width="330" HorizontalAlignment="Left" LeftAddOn="ORD-"
-                               PlaceholderText="Order number" Text="1001" IsAllowClear="True" />
+                               PlaceholderText="Order number" Text="1001" IsClearButtonEnabled="True" />
                 <TextBlock x:Name="OrderValue" />
             </StackPanel>
             <StackPanel Grid.Row="2" Spacing="6">
@@ -22,7 +22,7 @@
             </StackPanel>
             <StackPanel Grid.Row="3" Spacing="6">
                 <TextBlock FontWeight="SemiBold" Text="TextArea / two rows, 60-character limit" />
-                <atom:TextArea Width="385" HorizontalAlignment="Left" Lines="2"
+                <atom:TextArea Width="385" HorizontalAlignment="Left" PreferredLines="2"
                                Text="Check the carton.&#10;Confirm its label." MaxLength="60" IsShowCount="True" />
             </StackPanel>
         </Grid>

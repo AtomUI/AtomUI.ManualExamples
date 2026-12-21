@@ -23,7 +23,7 @@
                             <TextBlock x:Name="NoteStatus" Text="Note host: closed" Margin="0,99,0,0"
                                        AutomationProperties.LiveSetting="Polite" />
                             <atom:Popup x:Name="NotePopup" PlacementTarget="{Binding #NoteAnchor}"
-                                        RequestedPlacement="BottomEdgeAlignedLeft" MarginToAnchor="6"
+                                        Placement="BottomEdgeAlignedLeft" MarginToAnchor="6"
                                         ShouldUseOverlayLayer="True" IsLightDismissEnabled="False"
                                         MotionDuration="0:0:1.2">
                                 <atom:Popup.OpenMotion>

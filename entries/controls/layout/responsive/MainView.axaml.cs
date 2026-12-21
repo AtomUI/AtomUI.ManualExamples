@@ -15,6 +15,10 @@ public sealed partial class MainView : UserControl
     }
 
     private void SetNarrow(object? sender, RoutedEventArgs e) => Scope.MaxWidth = 400;
+    private void HandleCompactClick(object? sender, RoutedEventArgs e) => Scope.MaxWidth = 504;
+    private void HandleEditClick(object? sender, RoutedEventArgs e) =>
+        Dispatch.Text = Dispatch.Text == "Dispatch order" ? "Editing shipment" : "Dispatch order";
+
     private void SetWide(object? sender, RoutedEventArgs e) => Scope.MaxWidth = 720;
 
     private void OnScopeSizeChanged(object? sender, SizeChangedEventArgs e)

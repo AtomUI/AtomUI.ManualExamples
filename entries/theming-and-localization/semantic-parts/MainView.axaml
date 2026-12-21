@@ -108,10 +108,10 @@
                     <TextBlock x:Name="FocusStatus" Text="Use Tab to reach a review button." />
                 </StackPanel>
                 <atom:PopupConfirm x:Name="Confirmation" Classes="review-confirmation"
-                                   HorizontalAlignment="Left" Trigger="Click"
-                                   Placement="RightEdgeAlignedTop" ShouldUseOverlayPopup="True"
+                                   HorizontalAlignment="Left" TriggerType="Click"
+                                   Placement="RightEdgeAlignedTop" PopupHostMode="Overlay"
                                    IsArrowVisible="False" Title="Mark this order reviewed?"
-                                   ConfirmContent="Update the review status for ORD-1001."
+                                   Description="Update the review status for ORD-1001."
                                    OkText="Confirm review" CancelText="Cancel"
                                    Confirmed="ConfirmReview" Cancelled="CancelReview">
                     <atom:Button Content="Open confirmation" />

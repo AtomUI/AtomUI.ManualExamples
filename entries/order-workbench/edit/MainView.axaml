@@ -14,7 +14,7 @@
                         <atom:SearchEdit x:Name="OrderSearch"
                                          PlaceholderText="Order ID or name"
                                          AutomationProperties.Name="Order ID or name"
-                                         SearchButtonText="Search" SearchButtonStyle="Primary"
+                                         SearchButtonContent="Search" SearchButtonStyle="Primary"
                                          SearchRequested="OnSearchRequested" />
                         <atom:RangeDatePicker Grid.Column="1" x:Name="OrderDates"
                                               PlaceholderText="Start date" SecondaryPlaceholderText="End date"
@@ -29,7 +29,7 @@
                     </StackPanel>
 
                     <atom:DataGrid x:Name="OrdersGrid" Grid.Row="3" x:DataType="models:Order"
-                                   IsReadOnly="True" AutoGenerateColumns="False" IsFrameBorderVisible="True">
+                                   IsReadOnly="True" IsColumnAutoGenerationEnabled="False" IsFrameBorderVisible="True">
                         <atom:DataGrid.Columns>
                             <atom:DataGridTextColumn Header="Order number" Width="160"
                                                      FieldId="{x:Static local:MainView.NumberField}"
@@ -73,13 +73,13 @@
                 </Grid>
 
                 <atom:Drawer x:Name="OrderDrawer" Title="Edit order" Placement="Right"
-                             OpenOn="{Binding #DrawerScope}" DialogSize="360" IsShowMask="False"
+                             OpenOn="{Binding #DrawerScope}" DialogSize="360" IsMaskVisible="False"
                              Opened="OnOrderDrawerOpened" Closed="OnOrderDrawerClosed">
                     <ScrollViewer x:Name="DrawerBody" VerticalScrollBarVisibility="Auto"
                                   HorizontalScrollBarVisibility="Disabled">
                         <StackPanel Spacing="16">
                             <TextBlock x:Name="EditOrderInfo" />
-                            <atom:Form x:Name="OrderForm" FormLayout="Vertical" IsShowColon="False"
+                            <atom:Form x:Name="OrderForm" FormLayout="Vertical" IsColonVisible="False"
                                        ValidateTrigger="OnSubmit" Submitted="OnOrderSubmitted"
                                        SubmitFailed="OnOrderSubmitFailed">
                                 <atom:FormItem x:Name="OrderNameItem" FieldName="name"
@@ -96,7 +96,7 @@
                                 </atom:FormItem>
                                 <atom:FormItem FieldName="note" LabelText="Review notes"
                                                IsVisible="{Binding #IncludeNotes.IsChecked}">
-                                    <atom:TextArea Lines="12" AutomationProperties.Name="Review notes" />
+                                    <atom:TextArea PreferredLines="12" AutomationProperties.Name="Review notes" />
                                 </atom:FormItem>
                             </atom:Form>
                             <TextBlock IsVisible="{Binding #IncludeNotes.IsChecked}"

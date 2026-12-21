@@ -12,7 +12,7 @@
         <StackPanel Spacing="12">
             <TextBlock Text="Order selection" FontSize="20" FontWeight="SemiBold" />
             <atom:DataGrid x:Name="Orders" x:DataType="local:OrderRow" Height="220"
-                           IsReadOnly="True" AutoGenerateColumns="False" IsFrameBorderVisible="True"
+                           IsReadOnly="True" IsColumnAutoGenerationEnabled="False" IsFrameBorderVisible="True"
                            SelectionMode="Extended" SelectTriggerType="SelectIndicator"
                            ClipboardCopyMode="IncludeHeader" CurrentCellChanged="ReadState" SelectionChanged="ReadSelection">
                 <atom:DataGrid.Columns>

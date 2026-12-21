@@ -2,12 +2,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:atom="https://atomui.net"
              x:Class="AtomUI.ManualExamples.AISupport.ConversationStream.MainView">
-    <UserControl.Styles>
-        <!-- Keep pointer focus on the editor in the published 6.3.5 theme. -->
-        <Style Selector="atom|LineEdit:not(:disabled) /template/ :is(Control)#PART_AddOnDecoratedBox">
-            <Setter Property="Focusable" Value="False" />
-        </Style>
-    </UserControl.Styles>
     <Border Padding="22" Background="{atom:SharedTokenResource ColorBgContainer}">
         <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" RowSpacing="12">
             <Grid ColumnDefinitions="*,Auto">

@@ -9,8 +9,8 @@
 <p align="center">使用 C# 和 AXAML，在浏览器中体验 AtomUI 控件与交互。</p>
 
 <p align="center">
-  <a href="https://github.com/AtomUI/AtomUI"><img src="https://img.shields.io/badge/AtomUI-6.3.5-cc1730?style=flat-square" alt="AtomUI 6.3.5" /></a>
-  <a href="https://github.com/AvaloniaUI/Avalonia"><img src="https://img.shields.io/badge/Avalonia-12.2.1-6D56CF?style=flat-square" alt="Avalonia 12.2.1" /></a>
+  <a href="https://github.com/AtomUI/AtomUI"><img src="https://img.shields.io/badge/AtomUI-6.4.0--preview.1-cc1730?style=flat-square" alt="AtomUI 6.4.0-preview.1" /></a>
+  <a href="https://github.com/AvaloniaUI/Avalonia"><img src="https://img.shields.io/badge/Avalonia-12.2.2-6D56CF?style=flat-square" alt="Avalonia 12.2.2" /></a>
   <a href="global.json"><img src="https://img.shields.io/badge/.NET_SDK-11-512BD4?style=flat-square" alt=".NET SDK 11" /></a>
   <a href="catalog.json"><img src="https://img.shields.io/badge/WASM-1677ff?style=flat-square" alt="WebAssembly" /></a>
 </p>

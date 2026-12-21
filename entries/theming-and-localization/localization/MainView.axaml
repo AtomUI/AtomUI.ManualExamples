@@ -67,7 +67,7 @@
                                          Content="{orders:OrderLangResource ShowDetails}"
                                          HorizontalAlignment="Left" Click="OpenDetails" />
                             <atom:Popup x:Name="DetailsPopup" PlacementTarget="{Binding #DetailsAnchor}"
-                                        RequestedPlacement="BottomEdgeAlignedLeft" MarginToAnchor="6"
+                                        Placement="BottomEdgeAlignedLeft" MarginToAnchor="6"
                                         ShouldUseOverlayLayer="True" IsLightDismissEnabled="False">
                                 <Border Width="244" Padding="12" CornerRadius="8" BorderThickness="1"
                                         Background="{atom:SharedTokenResource ColorBgElevated}"

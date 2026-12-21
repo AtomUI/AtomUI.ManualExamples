@@ -13,7 +13,7 @@
                                 HorizontalAlignment="Left">
                             <atom:MarqueeLabel x:Name="Marquee" Width="200" ClipToBounds="True"
                                                Text="Warehouse 4 - Dock B - Confirm seal before loading"
-                                               MoveSpeed="64" StartDelay="0:0:0.3" />
+                                               ScrollSpeed="64" StartDelay="0:0:0.3" />
                         </Border>
                     </StackPanel>
                     <StackPanel Spacing="6">

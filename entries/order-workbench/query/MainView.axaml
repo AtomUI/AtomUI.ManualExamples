@@ -13,7 +13,7 @@
                     <atom:SearchEdit x:Name="OrderSearch"
                                      PlaceholderText="Order number or name"
                                      AutomationProperties.Name="Order number or name"
-                                     SearchButtonText="Search" SearchButtonStyle="Primary"
+                                     SearchButtonContent="Search" SearchButtonStyle="Primary"
                                      SearchRequested="OnSearchRequested" />
                     <atom:RangeDatePicker Grid.Column="1" x:Name="OrderDates"
                                            PlaceholderText="Start date" SecondaryPlaceholderText="End date"
@@ -28,7 +28,7 @@
                 </StackPanel>
 
                 <atom:DataGrid x:Name="OrdersGrid" Grid.Row="3" x:DataType="models:Order"
-                               IsReadOnly="True" AutoGenerateColumns="False" IsFrameBorderVisible="True">
+                               IsReadOnly="True" IsColumnAutoGenerationEnabled="False" IsFrameBorderVisible="True">
                     <atom:DataGrid.Columns>
                         <atom:DataGridTextColumn Header="Order number" Width="176"
                                                  FieldId="{x:Static local:MainView.NumberField}"

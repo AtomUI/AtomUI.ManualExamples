@@ -23,7 +23,7 @@
                         <TextBlock x:Name="OrderStatus" Text="Office supplies · Dock B" />
                     </StackPanel>
                 </Border>
-                <atom:Tour x:Name="Guide" IsShowMask="True" Placement="BottomLeft" IsDisabledInteraction="True">
+                <atom:Tour x:Name="Guide" IsMaskVisible="True" Placement="BottomLeft" IsInteractive="False">
                     <atom:TourStep x:Name="FindStep" Title="Find the dispatch order"
                                    Description="Use the order key ORD-1001 to locate the dispatch." />
                     <atom:TourStep x:Name="ReviewStep" Title="Review the seal"

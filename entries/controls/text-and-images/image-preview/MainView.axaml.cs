@@ -28,7 +28,7 @@ public sealed partial class MainView : UserControl
     [DynamicDependency(DynamicallyAccessedMemberTypes.NonPublicProperties, typeof(VisualLayerManager))]
     private void EnableBrowserPopupLayer()
     {
-        // Avalonia 12.2.1 has no native popup windows in Browser. Use the same
+        // Avalonia 12.2.2 has no native popup windows in Browser. Use the same
         // popup-layer setup as AtomUI's standalone Browser Gallery host.
         var property = typeof(VisualLayerManager).GetProperty("EnablePopupOverlayLayer",
             BindingFlags.Instance | BindingFlags.NonPublic);

@@ -12,7 +12,7 @@
                         <atom:LineEdit x:Name="OrderNumber" Text="ORD-1001" Width="200"
                                        HorizontalAlignment="Left" AutomationProperties.Name="Order number" />
                         <Border Background="White" Padding="24" HorizontalAlignment="Left">
-                            <atom:QRCode Value="{Binding #OrderNumber.Text}" Size="126" Color="Black"
+                            <atom:QRCode Value="{Binding #OrderNumber.Text}" Size="126" CodeBrush="Black"
                                          CornerRadius="0" IsBordered="False" />
                         </Border>
                     </StackPanel>

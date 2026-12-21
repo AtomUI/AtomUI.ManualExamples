@@ -6,7 +6,7 @@
         <Border Background="{atom:SharedTokenResource ColorBgContainer}" Padding="24">
             <StackPanel Spacing="14">
                 <TextBlock FontSize="20" FontWeight="SemiBold" Text="Order commands" />
-                <atom:Menu ShouldUseOverlayPopup="True">
+                <atom:Menu PopupHostMode="Overlay">
                     <atom:MenuItem Header="Orders">
                         <atom:MenuItem Header="Review">
                             <atom:MenuItem Header="Open draft" Click="RunMenuAction" />
@@ -22,7 +22,7 @@
                 <atom:Button x:Name="OrderRow" Content="ORD-1001 / right-click for actions"
                              AutomationProperties.Name="Order ORD-1001 context actions" HorizontalAlignment="Left">
                     <atom:Button.ContextMenu>
-                        <atom:ContextMenu ShouldUseOverlayPopup="True">
+                        <atom:ContextMenu PopupHostMode="Overlay">
                             <atom:MenuItem Header="Inspect ORD-1001" Click="RunContextAction" />
                             <atom:MenuSeparator />
                             <atom:MenuItem Header="Rename draft" Click="RunContextAction" />

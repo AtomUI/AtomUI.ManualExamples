@@ -22,11 +22,11 @@
                     <atom:LineEdit x:Name="Term" Text="Order" Width="180" HorizontalAlignment="Left"
                                    AutomationProperties.Name="Match term" />
                     <atom:HighlightableTextBlock Text="Order received · Order ready"
-                                                 HighlightWords="{Binding #Term.Text}"
+                                                 HighlightText="{Binding #Term.Text}"
                                                  HighlightBackground="#f9dc7d" HighlightForeground="#322600" />
                 </StackPanel>
                 <StackPanel Spacing="4">
-                    <atom:HyperLinkTextBlock Text="Open order details" HorizontalAlignment="Left"
+                    <atom:HyperLinkTextBlock Content="Open order details" HorizontalAlignment="Left"
                                              Click="ShowOrderDetails" />
                     <TextBlock x:Name="LinkStatus" Text="No order opened." />
                 </StackPanel>

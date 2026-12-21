@@ -10,7 +10,7 @@
                     <StackPanel Spacing="10">
                         <TextBlock Text="Cascader / dropdown" FontWeight="SemiBold" />
                         <atom:Cascader x:Name="PopupPicker" PlaceholderText="Choose a delivery area"
-                                       HorizontalAlignment="Stretch" ShouldUseOverlayPopup="True"
+                                       HorizontalAlignment="Stretch" PopupHostMode="Overlay"
                                        IsAllowSelectParent="False" />
                         <TextBlock x:Name="PopupPath" Margin="0,206,0,0" />
                     </StackPanel>

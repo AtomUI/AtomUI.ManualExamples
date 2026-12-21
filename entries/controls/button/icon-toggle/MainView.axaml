@@ -18,7 +18,7 @@
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="12">
                 <atom:ToggleIconButton Width="42" Height="36" IconWidth="20" IconHeight="20"
-                                       UnCheckedIcon="{icons:AntDesignIconProvider StarOutlined}"
+                                       UncheckedIcon="{icons:AntDesignIconProvider StarOutlined}"
                                        CheckedIcon="{icons:AntDesignIconProvider StarFilled}"
                                        AutomationProperties.Name="Pin order" ToolTip.Tip="Pin order"
                                        IsChecked="{Binding IsPinned, Mode=TwoWay}" />

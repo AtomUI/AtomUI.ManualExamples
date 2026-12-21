@@ -15,7 +15,7 @@ public sealed partial class MainView : UserControl
         Day.MinDate = Window.MinDate = first;
         Day.MaxDate = Window.MaxDate = last;
         Day.Value = new DateTime(2026, 12, 3);
-        Window.Value = new DateViewerRange(new DateTime(2026, 12, 5), new DateTime(2026, 12, 8));
+        Window.Value = new DateTimeRange(new DateTime(2026, 12, 5), new DateTime(2026, 12, 8));
         Day.ValueChanged += (_, _) => ShowState();
         Window.ValueChanged += (_, _) => ShowState();
         ShowState();

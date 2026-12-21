@@ -7,7 +7,7 @@
             <TextBlock Text="Order attachments" FontSize="20" FontWeight="SemiBold" />
             <TextBlock Text="This sample transport reads file content locally." />
 
-            <atom:Upload x:Name="Attachments" AutoUpload="True" IsMultipleEnabled="True"
+            <atom:Upload x:Name="Attachments" IsAutoUploadEnabled="True" IsMultipleEnabled="True"
                          MaxCount="3" MaxConcurrentUploads="2"
                          ListMaxHeight="160" ListScrollBarVisibility="Auto">
                 <atom:Upload.TriggerContent>

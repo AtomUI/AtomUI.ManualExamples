@@ -30,7 +30,7 @@
                     </Grid>
                     <StackPanel Spacing="8">
                         <TextBlock Text="Reviewers" FontWeight="SemiBold" />
-                        <atom:AvatarGroup Size="40" MaxDisplayCount="2" FoldAvatarFlyoutTriggerType="Click"
+                        <atom:AvatarGroup Size="40" MaxVisibleCount="2" OverflowTrigger="Click"
                                           HorizontalAlignment="Left">
                             <atom:Avatar Text="LC" Background="#d7eaff" Foreground="#173963" />
                             <atom:Avatar Text="MS" Background="#d3f4e8" Foreground="#155145" />

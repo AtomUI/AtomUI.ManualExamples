@@ -10,7 +10,7 @@
                     <StackPanel Spacing="10">
                         <TextBlock Text="ComboBox / editable text" FontWeight="SemiBold" />
                         <atom:ComboBox x:Name="Combo" IsEditable="True" IsFilterEnabled="True" SelectedIndex="0"
-                                       ShouldUseOverlayPopup="True" HorizontalAlignment="Stretch">
+                                       PopupHostMode="Overlay" HorizontalAlignment="Stretch">
                             <atom:ComboBoxItem Content="North dock" Tag="north" />
                             <atom:ComboBoxItem Content="East dock" Tag="east" />
                             <atom:ComboBoxItem Content="West annex" Tag="west" />
@@ -18,8 +18,8 @@
                     </StackPanel>
                     <StackPanel Grid.Column="1" Spacing="10">
                         <TextBlock Text="Select / search existing options" FontWeight="SemiBold" />
-                        <atom:Select x:Name="Picker" Mode="Single" HorizontalAlignment="Stretch" IsFilterEnabled="True"
-                                     ShouldUseOverlayPopup="True" />
+                        <atom:Select x:Name="Picker" Mode="Single" HorizontalAlignment="Stretch" IsSearchEnabled="True"
+                                     PopupHostMode="Overlay" />
                     </StackPanel>
                 </Grid>
                 <Grid Margin="0,150,0,0" ColumnDefinitions="*,*" ColumnSpacing="24">

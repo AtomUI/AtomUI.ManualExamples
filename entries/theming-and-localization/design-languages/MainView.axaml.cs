@@ -6,7 +6,6 @@ using AtomUI.Theme.Languages;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Platform;
 
 namespace AtomUI.ManualExamples.ThemingAndLocalization.DesignLanguages;
 
@@ -29,22 +28,13 @@ public sealed partial class MainView : UserControl
     protected override void OnLoaded(RoutedEventArgs e)
     {
         base.OnLoaded(e);
-        ThemeManager.ThemeChanged += OnThemeChanged;
-        // AtomUI subscribes during startup only if the initial selection follows the system.
-        if (!Program.FollowsSystemAtStartup && Application.Current?.PlatformSettings is { } settings)
-        {
-            settings.ColorValuesChanged += OnSystemColorsChanged;
-        }
+        ThemeManager.ThemeChanged += HandleThemeChanged;
         ShowCurrentTheme();
     }
 
     protected override void OnUnloaded(RoutedEventArgs e)
     {
-        ThemeManager.ThemeChanged -= OnThemeChanged;
-        if (!Program.FollowsSystemAtStartup && Application.Current?.PlatformSettings is { } settings)
-        {
-            settings.ColorValuesChanged -= OnSystemColorsChanged;
-        }
+        ThemeManager.ThemeChanged -= HandleThemeChanged;
         base.OnUnloaded(e);
     }
 
@@ -139,15 +129,7 @@ public sealed partial class MainView : UserControl
         return false;
     }
 
-    private void OnThemeChanged(object? sender, ThemeChangedEventArgs e) => ShowCurrentTheme();
-
-    private async void OnSystemColorsChanged(object? sender, PlatformColorValues colors)
-    {
-        if (ActiveSelection is { FollowSystem: true } selection)
-        {
-            await ApplyAsync(selection);
-        }
-    }
+    private void HandleThemeChanged(object? sender, ThemeChangedEventArgs e) => ShowCurrentTheme();
 
     private void ShowCurrentTheme()
     {
