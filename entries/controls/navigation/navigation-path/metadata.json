@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "key": "NavMenu_Path",
   "title": "Navigation paths",
-  "description": "Compare sidebar expansion with top navigation and inspect the selected destination.",
+  "description": "Separate the catalog from outbound orders and compare sidebar and top navigation.",
   "entryControlType": "AtomUI.ManualExamples.Controls.Navigation.NavigationPath.MainView",
   "preview": {
     "width": 740,

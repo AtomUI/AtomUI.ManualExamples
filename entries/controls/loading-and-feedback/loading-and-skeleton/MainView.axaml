@@ -12,7 +12,7 @@
                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
                         <Border Height="150" Padding="16" CornerRadius="8"
                                 Background="{atom:SharedTokenResource ColorFillQuaternary}">
-                                <StackPanel Spacing="8" VerticalAlignment="Top">
+                            <StackPanel Spacing="8" VerticalAlignment="Top">
                                 <TextBlock Text="Order ORD-1001" FontWeight="SemiBold" />
                                 <TextBlock x:Name="RefreshDetail" Text="Office supplies · Dock B" />
                             </StackPanel>
@@ -34,8 +34,30 @@
                     </Border>
                 </StackPanel>
             </Grid>
+            <TextBlock Text="Packing label" FontWeight="SemiBold" />
+            <Grid Height="112" ColumnDefinitions="112,*,116" ColumnSpacing="16">
+                <Grid x:Name="Pending" Grid.ColumnSpan="3" ColumnDefinitions="112,*,116" ColumnSpacing="16" IsVisible="False">
+                    <atom:SkeletonImage Width="100" Height="100" />
+                    <StackPanel Grid.Column="1" Spacing="12" VerticalAlignment="Center">
+                        <atom:SkeletonNode Width="120" Height="24" HorizontalAlignment="Left" />
+                        <atom:SkeletonInput Width="224" HorizontalAlignment="Left" />
+                    </StackPanel>
+                    <atom:SkeletonButton Grid.Column="2" Width="104" VerticalAlignment="Center" />
+                </Grid>
+                <Grid x:Name="LabelContent" Grid.ColumnSpan="3" ColumnDefinitions="112,*,116" ColumnSpacing="16">
+                    <atom:QRCode Value="ORD-1001" Size="100" CodeBrush="Black" Background="White" />
+                    <StackPanel Grid.Column="1" Spacing="12" VerticalAlignment="Center">
+                        <TextBlock Text="Destination" Height="24" />
+                        <atom:LineEdit x:Name="Dock" Text="Dock B" Width="224" HorizontalAlignment="Left" />
+                    </StackPanel>
+                    <atom:Button Grid.Column="2" Width="104" VerticalAlignment="Center"
+                                 Content="Confirm" Click="HandleConfirmClick" />
+                </Grid>
+            </Grid>
             <StackPanel Orientation="Horizontal" Spacing="12">
                 <atom:Button x:Name="Toggle" Content="Start loading" Click="ToggleLoading" />
+                <atom:CheckBox x:Name="UseText" Content="Text indicator" VerticalAlignment="Center"
+                               IsCheckedChanged="HandleIndicatorChanged" />
                 <TextBlock x:Name="Status" Text="Order is ready." VerticalAlignment="Center" />
             </StackPanel>
         </StackPanel>

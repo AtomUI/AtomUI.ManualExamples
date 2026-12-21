@@ -17,11 +17,15 @@
                         </Border>
                     </StackPanel>
                     <StackPanel Spacing="8">
-                        <TextBlock Text="Watermarked area" FontWeight="SemiBold" />
-                        <Border x:Name="Draft" Width="280" Height="132" HorizontalAlignment="Left"
-                                Padding="16" Background="{atom:SharedTokenResource ColorFillQuaternary}">
-                            <TextBlock Text="Packing draft" FontWeight="SemiBold" />
-                        </Border>
+                        <Grid x:Name="Regions" ColumnDefinitions="*,*" RowDefinitions="Auto,132" RowSpacing="8"
+                              ColumnSpacing="12" Width="416" HorizontalAlignment="Left">
+                            <TextBlock Text="Text / DRAFT" FontWeight="SemiBold" />
+                            <TextBlock Grid.Column="1" Text="Image / parcel" FontWeight="SemiBold" />
+                            <Border x:Name="Draft" Grid.Row="1" ClipToBounds="True"
+                                    Background="{atom:SharedTokenResource ColorFillQuaternary}" />
+                            <Border Grid.Column="1" x:Name="Stamped" Grid.Row="1" ClipToBounds="True"
+                                    Background="{atom:SharedTokenResource ColorFillQuaternary}" />
+                        </Grid>
                         <atom:Button Content="Resize region" Click="ResizeRegion" HorizontalAlignment="Left" />
                     </StackPanel>
                 </StackPanel>

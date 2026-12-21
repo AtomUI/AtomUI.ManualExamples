@@ -22,6 +22,7 @@ public sealed partial class MainView : UserControl
         _outbound.Entries.Add(_packing);
         var workspace = new NavGroup { Header = "Workspace" };
         workspace.Entries.Add(_outbound);
+        workspace.Entries.Add(new NavDivider());
         workspace.Entries.Add(new NavNode { Header = "Catalog", ItemKey = "catalog" });
         Side.ItemsSource = new INavEntry[] { workspace };
         Side.SetNodeExpanded(_outbound, true);

@@ -6,7 +6,11 @@
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="24" MaxWidth="592" Spacing="16">
                 <TextBlock Text="Order fields" FontSize="20" FontWeight="SemiBold" />
-                <atom:Button x:Name="WidthButton" Content="Narrow layout" HorizontalAlignment="Left" Click="ChangeWidth" />
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <atom:Button x:Name="WidthButton" Content="Narrow layout" Click="ChangeWidth" />
+                    <atom:Button x:Name="CarrierButton" Content="Add carrier" Click="HandleCarrierClick" />
+                    <TextBlock x:Name="FieldCount" VerticalAlignment="Center" />
+                </StackPanel>
                 <atom:Descriptions x:Name="Details" Header="Shipment details" ColumnInfo="2" IsBordered="True"
                                    Layout="Vertical" MaxWidth="560" HorizontalAlignment="Left">
                     <atom:DescriptionItem Label="Order" Content="ORD-1001" />

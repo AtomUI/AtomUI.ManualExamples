@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "key": "Cascader_SelectPath",
   "title": "Choose a delivery area",
-  "description": "Compare a dropdown path with an inline cascade.",
+  "description": "Choose independent paths and replace the inline delivery options.",
   "entryControlType": "AtomUI.ManualExamples.Controls.Selection.Cascader.MainView",
   "preview": {
     "width": 760,

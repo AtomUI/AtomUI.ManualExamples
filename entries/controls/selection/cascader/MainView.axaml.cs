@@ -3,17 +3,20 @@ using System.Reflection;
 using Avalonia.Controls.Primitives;
 using AtomUI.Desktop.Controls;
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 
 namespace AtomUI.ManualExamples.Controls.Selection.Cascader;
 
 public sealed partial class MainView : UserControl
 {
+    private bool _isEastDock;
+
     public MainView()
     {
         InitializeComponent();
         EnableBrowserPopupLayer();
         PopupPicker.OptionsSource = CreateAreas();
-        InlinePicker.OptionsSource = CreateAreas();
+        UpdateInlineOptions();
         PopupPicker.PropertyChanged += (_, change) =>
         {
             if (change.Property == AtomUI.Desktop.Controls.Cascader.SelectedOptionProperty)
@@ -31,6 +34,23 @@ public sealed partial class MainView : UserControl
         ShowPaths();
     }
 
+    private void HandleRouteClick(object? sender, RoutedEventArgs e)
+    {
+        _isEastDock = !_isEastDock;
+        // Replace the source as a unit. An old leaf cannot identify a row in the new tree.
+        InlinePicker.SelectedOption = null;
+        UpdateInlineOptions();
+        RouteButton.Content = _isEastDock ? "Restore Harbor" : "Use East dock";
+        ShowPaths();
+    }
+
+    private void UpdateInlineOptions()
+    {
+        var areas = CreateAreas(_isEastDock);
+        InlinePicker.OptionsSource = areas;
+        FirstStop.DataContext = areas[0].Children.First();
+    }
+
     private void ShowPaths()
     {
         PopupPath.Text = $"Dropdown path: {Describe(PopupPicker.SelectedOption)}";
@@ -41,14 +61,18 @@ public sealed partial class MainView : UserControl
         ? "none"
         : $"{option.ParentNode?.Header} / {option.Header}";
 
-    private static ICascaderOption[] CreateAreas() =>
+    private static ICascaderOption[] CreateAreas(bool eastDock = false) =>
     [
-        new CascaderOption
+        new BindableCascaderOption
         {
             Header = "Coastal", Value = "coastal",
             Children =
             [
-                new CascaderOption { Header = "Harbor", Value = "harbor" },
+                new BindableCascaderOption
+                {
+                    Header = eastDock ? "East dock" : "Harbor",
+                    Value = eastDock ? "east" : "harbor"
+                },
                 new CascaderOption { Header = "Riverside", Value = "riverside" },
             ],
         },

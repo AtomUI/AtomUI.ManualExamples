@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "key": "Descriptions_FieldLayout",
   "title": "Order fields",
-  "description": "Compare a two-column description list with the same fields in a narrow layout.",
+  "description": "Insert and remove the carrier field, then compare wide and narrow layouts.",
   "entryControlType": "AtomUI.ManualExamples.Controls.ContentDisplay.Descriptions.MainView",
   "preview": {
     "width": 640,

@@ -21,7 +21,12 @@
                         <TextBlock x:Name="InlinePath" />
                     </StackPanel>
                 </Grid>
-                <TextBlock Text="Expand Coastal, then choose Harbor or Riverside." />
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <atom:Button x:Name="RouteButton" Content="Use East dock" Click="HandleRouteClick" />
+                    <TextBlock VerticalAlignment="Center" Text="First stop under Coastal" />
+                    <TextBlock x:Name="FirstStop" VerticalAlignment="Center" FontWeight="SemiBold"
+                               x:DataType="atom:BindableCascaderOption" Text="{Binding Header}" />
+                </StackPanel>
             </StackPanel>
         </Border>
     </VisualLayerManager>

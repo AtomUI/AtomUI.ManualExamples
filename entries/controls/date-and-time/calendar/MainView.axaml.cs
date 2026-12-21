@@ -5,6 +5,7 @@ using AtomUI.Desktop.Controls;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
+using Avalonia.Interactivity;
 
 namespace AtomUI.ManualExamples.Controls.DateAndTime.Calendar;
 
@@ -23,7 +24,13 @@ public sealed partial class MainView : UserControl
                 ? new Avalonia.Controls.TextBlock { Text = "Audit", FontSize = 11 }
                 : null);
 
-        Solar.ValueChanged += (_, _) => ShowState();
+        Solar.PropertyChanged += (_, change) =>
+        {
+            if (change.Property == AtomUI.Desktop.Controls.Calendar.ValueProperty)
+            {
+                ShowState();
+            }
+        };
         Lunar.PropertyChanged += (_, change) =>
         {
             if (change.Property == LunarCalendar.SelectedLunarDateInfoProperty)
@@ -34,8 +41,14 @@ public sealed partial class MainView : UserControl
         ShowState();
     }
 
+    private void HandleMonthClick(object? sender, RoutedEventArgs e)
+    {
+        Solar.Value = Solar.Value.Month == 3 ? AuditDay : new DateTime(2026, 3, 2);
+    }
+
     private void ShowState()
     {
+        MonthButton.Content = Solar.Value.Month == 3 ? "Show February" : "Show March";
         var lunar = Lunar.SelectedLunarDateInfo;
         SolarState.Text = $"Solar: {Solar.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}";
         LunarState.Text = $"Lunar: month {lunar.LunarMonth}, day {lunar.LunarDay}";

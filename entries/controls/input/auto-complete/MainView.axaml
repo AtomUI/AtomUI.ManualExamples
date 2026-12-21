@@ -10,9 +10,13 @@
                 <StackPanel Grid.Row="1" Spacing="10">
                     <TextBlock FontWeight="SemiBold" Text="AutoComplete / response order" />
                     <TextBlock Text="Type p, wait for the request, then type a." />
-                    <atom:AutoComplete x:Name="Queued" HorizontalAlignment="Stretch" IsCompletionEnabled="False"
-                                       PopupHostMode="Overlay" PlaceholderText="Type p then a"
-                                       QueryDelay="0:0:0" QueryTimeout="0:1:0" />
+                    <atom:CompactSpace HorizontalAlignment="Stretch">
+                        <atom:CompactSpaceAddOn Content="Order" />
+                        <atom:AutoComplete x:Name="Queued" atom:CompactSpace.ItemSize="1*"
+                                           HorizontalAlignment="Stretch" IsCompletionEnabled="False"
+                                           PopupHostMode="Overlay" PlaceholderText="Type p then a"
+                                           QueryDelay="0:0:0" QueryTimeout="0:1:0" />
+                    </atom:CompactSpace>
                     <StackPanel Margin="0,106,0,0" Spacing="6">
                         <TextBlock x:Name="Requested" Text="Requested: none" />
                         <TextBlock x:Name="Returned" Text="Returned: none" />

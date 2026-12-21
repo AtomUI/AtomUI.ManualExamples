@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "key": "LoadingAndSkeleton_State",
   "title": "Load a dispatch order",
-  "description": "Refresh existing dispatch data and compare a first-load skeleton in a side-by-side panel.",
+  "description": "Compare a refresh with skeletons for a label, image, input and button.",
   "entryControlType": "AtomUI.ManualExamples.Controls.LoadingAndFeedback.LoadingAndSkeleton.MainView",
   "preview": {
     "width": 640,
-    "height": 355,
+    "height": 505,
     "supportsDarkMode": true
   },
   "sources": [

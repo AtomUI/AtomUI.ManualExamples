@@ -240,7 +240,7 @@
     {
       "key": "NavMenu_Path",
       "title": "Navigation paths",
-      "description": "Compare sidebar expansion with top navigation and inspect the selected destination.",
+      "description": "Separate the catalog from outbound orders and compare sidebar and top navigation.",
       "category": "Navigation",
       "project": "entries/controls/navigation/navigation-path/AtomUI.ManualExamples.Controls.Navigation.NavigationPath.csproj",
       "preview": {
@@ -366,7 +366,7 @@
     {
       "key": "AutoComplete_Commit",
       "title": "Out-of-order suggestions",
-      "description": "Deliver two suggestion requests in reverse order and confirm a candidate.",
+      "description": "Commit suggestions in a compact group and compare out-of-order responses, search and notes.",
       "category": "Input",
       "project": "entries/controls/input/auto-complete/AtomUI.ManualExamples.Controls.Input.AutoComplete.csproj",
       "preview": {
@@ -547,7 +547,7 @@
     {
       "key": "Cascader_SelectPath",
       "title": "Choose a delivery area",
-      "description": "Compare a dropdown path with an inline cascade.",
+      "description": "Choose independent paths and replace the inline delivery options.",
       "category": "Selection",
       "project": "entries/controls/selection/cascader/AtomUI.ManualExamples.Controls.Selection.Cascader.csproj",
       "preview": {
@@ -655,7 +655,7 @@
     {
       "key": "Calendar_Month",
       "title": "Compare calendar views",
-      "description": "Browse the same month in Calendar and LunarCalendar with a custom audit cell.",
+      "description": "Follow a stocktake across February and March and compare an audit cell with lunar dates.",
       "category": "Date and Time",
       "project": "entries/controls/date-and-time/calendar/AtomUI.ManualExamples.Controls.DateAndTime.Calendar.csproj",
       "preview": {
@@ -854,7 +854,7 @@
     {
       "key": "QrAndWatermark_Render",
       "title": "Order QR code and draft watermark",
-      "description": "Change the encoded order number and resize the area covered by the draft watermark.",
+      "description": "Change an order QR code and resize text and parcel image watermarks side by side.",
       "category": "Text and Images",
       "project": "entries/controls/text-and-images/qr-and-watermark/AtomUI.ManualExamples.Controls.TextAndImages.QrAndWatermark.csproj",
       "preview": {
@@ -890,7 +890,7 @@
     {
       "key": "CardAndGroup_Content",
       "title": "Packing review",
-      "description": "Toggle the order notes, mark the card as reviewed, and move the title of the input group.",
+      "description": "Review an order, reposition a group title, resize grid columns and switch card tabs.",
       "category": "Content Display",
       "project": "entries/controls/content-display/card-and-group-box/AtomUI.ManualExamples.Controls.ContentDisplay.CardAndGroupBox.csproj",
       "preview": {
@@ -908,7 +908,7 @@
     {
       "key": "Descriptions_FieldLayout",
       "title": "Order fields",
-      "description": "Compare a two-column description list with the same fields in a narrow layout.",
+      "description": "Insert and remove the carrier field, then compare wide and narrow layouts.",
       "category": "Content Display",
       "project": "entries/controls/content-display/descriptions/AtomUI.ManualExamples.Controls.ContentDisplay.Descriptions.csproj",
       "preview": {
@@ -1260,12 +1260,12 @@
     {
       "key": "LoadingAndSkeleton_State",
       "title": "Load a dispatch order",
-      "description": "Refresh existing dispatch data and compare a first-load skeleton in a side-by-side panel.",
+      "description": "Compare a refresh with skeletons for a label, image, input and button.",
       "category": "Loading and Feedback",
       "project": "entries/controls/loading-and-feedback/loading-and-skeleton/AtomUI.ManualExamples.Controls.LoadingAndFeedback.LoadingAndSkeleton.csproj",
       "preview": {
         "minWidth": 640,
-        "minHeight": 355
+        "minHeight": 505
       },
       "source": {
         "primary": "entries/controls/loading-and-feedback/loading-and-skeleton/MainView.axaml",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "key": "Calendar_Month",
   "title": "Compare calendar views",
-  "description": "Browse the same month in Calendar and LunarCalendar with a custom audit cell.",
+  "description": "Follow a stocktake across February and March and compare an audit cell with lunar dates.",
   "entryControlType": "AtomUI.ManualExamples.Controls.DateAndTime.Calendar.MainView",
   "preview": {
     "width": 970,

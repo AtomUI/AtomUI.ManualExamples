@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "key": "AutoComplete_Commit",
   "title": "Out-of-order suggestions",
-  "description": "Deliver two suggestion requests in reverse order and confirm a candidate.",
+  "description": "Commit suggestions in a compact group and compare out-of-order responses, search and notes.",
   "entryControlType": "AtomUI.ManualExamples.Controls.Input.AutoComplete.MainView",
   "preview": {
     "width": 740,

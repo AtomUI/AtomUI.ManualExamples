@@ -1,6 +1,6 @@
 # QrAndWatermark_Render
 
-Change the encoded order number and resize the area covered by the draft watermark.
+Change an order QR code and resize text and parcel image watermarks side by side.
 
 Edit the order number and check the QR code. Click Resize region and compare watermark coverage.
 

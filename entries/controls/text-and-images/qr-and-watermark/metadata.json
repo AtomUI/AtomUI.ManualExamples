@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "key": "QrAndWatermark_Render",
   "title": "Order QR code and draft watermark",
-  "description": "Change the encoded order number and resize the area covered by the draft watermark.",
+  "description": "Change an order QR code and resize text and parcel image watermarks side by side.",
   "entryControlType": "AtomUI.ManualExamples.Controls.TextAndImages.QrAndWatermark.MainView",
   "preview": {
     "width": 640,

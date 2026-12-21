@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "key": "CardAndGroup_Content",
   "title": "Packing review",
-  "description": "Toggle the order notes, mark the card as reviewed, and move the title of the input group.",
+  "description": "Review an order, reposition a group title, resize grid columns and switch card tabs.",
   "entryControlType": "AtomUI.ManualExamples.Controls.ContentDisplay.CardAndGroupBox.MainView",
   "preview": {
     "width": 640,
